@@ -155,17 +155,19 @@ def decode_png(data: bytes) -> Image:
 
 
 def build(recipe: Recipe, check: bool) -> list[Path]:
-    """Exports every sheet, or with check=True lists the stale files instead."""
+    """Lists the sheets whose pixels differ from the source; unless check is
+    True, also rewrites them. Unchanged files are left alone, so a rebuild
+    only touches what an edit actually changed."""
     sprite = read(recipe.source)
     stale: list[Path] = []
     for sheet in recipe.sheets:
         for tag in sprite.tags:
             image = strip(sprite, sheet.layers, tag.from_frame, tag.to_frame)
             path = sheet.directory / f"{tag.name}.png"
-            if check:
-                if not path.exists() or decode_png(path.read_bytes()) != image:
-                    stale.append(path)
-            else:
+            if path.exists() and decode_png(path.read_bytes()) == image:
+                continue
+            stale.append(path)
+            if not check:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(encode_png(image))
     return stale
@@ -194,8 +196,11 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print("All sprite sheets match their source.")
         return 0
-    count = len(recipe.sheets)
-    print(f"Exported {count} sheets from {recipe.source.relative_to(REPO_ROOT)}.")
+    for path in stale:
+        print(f"wrote: {path.relative_to(REPO_ROOT)}")
+    print(
+        f"{len(stale)} sheet file(s) updated from {recipe.source.relative_to(REPO_ROOT)}."
+    )
     return 0
 
 
