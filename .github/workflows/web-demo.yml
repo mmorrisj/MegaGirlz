@@ -28,6 +28,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check sprite sheets match their Aseprite source
+        run: python3 -m unittest discover -s tools/sprites -v
+
       - name: Cache Godot and web export templates
         id: cache
         uses: actions/cache@v4
