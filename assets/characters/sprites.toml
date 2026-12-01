@@ -3,15 +3,20 @@
 #
 # Layers are drawn bottom to top in the order they appear in the .aseprite
 # file, whatever order they are listed in here. Shared layers: "body" (all
-# sisters), "base hair" (the pack's original braid), "sword". Each sister's
-# own art lives on a layer named after her.
+# sisters), "base hair" (the pack's original braid; only Evie keeps it),
+# "sword". Each sister's own art lives on a layer named after her.
 
 source = "sisters.aseprite"
 
 [[sheet]]
-name = "Lucy (and the default sprite)"
+name = "Original pack look (the default sprite)"
 dir = "sister_base"
-layers = ["body", "base hair", "sword", "lucy"]
+layers = ["body", "base hair", "sword"]
+
+[[sheet]]
+name = "Lucy"
+dir = "lucy/body"
+layers = ["body", "sword", "lucy"]
 
 [[sheet]]
 name = "Gigi"

@@ -12,7 +12,7 @@ The sisters fight through a series of stages to recover something lost (story TB
 | Evie | Shuriken (ranged); slide (ability button) | Magenta |
 | Lucy | Sword; double jump, then attack for a smash (plunge + shockwave) | Amber |
 
-Abilities are not designed yet. They will be tuned to fit each sister's personality. Each sister has her own palette and an emissive element (core, visor, or arm cannon) in her signature color, so the player always knows who is on stage. The prototype uses one base sprite (the Magic Cliffs heroine) recolored per sister: outfit and sword slash in her signature color, plus her own hair color. Distinct hairstyles per sister are a planned art pass.
+Abilities are not designed yet. They will be tuned to fit each sister's personality. Each sister has her own palette and an emissive element (core, visor, or arm cannon) in her signature color, so the player always knows who is on stage. The prototype uses one base sprite (the Magic Cliffs heroine) recolored per sister: outfit and sword slash in her signature color, plus her own hair color. Each sister also has her own hairstyle so she reads by silhouette, not just color: Gigi long loose hair, Evie a braid with bangs, Lucy a short bob.
 
 ## Core design decisions
 
@@ -79,13 +79,13 @@ All three sisters come from one layered source file, `assets/characters/sisters.
 | Layer | Used by | What it holds |
 |---|---|---|
 | `body` | all | Everything the sisters share |
-| `base hair` | Evie, Lucy | The pack's original braid (Gigi's hair replaces it) |
+| `base hair` | Evie | The pack's original braid (Gigi and Lucy have their own hair) |
 | `sword` | Gigi, Lucy | The blade (Evie throws shuriken instead) |
-| `lucy`, `gigi`, `evie` | that sister | Her own hair and other edits |
+| `lucy`, `gigi`, `evie` | that sister | Her own hair and other edits (Lucy: short bob) |
 | `evie bangs` | Evie | Exported separately, drawn over her body by a `SpriteOverlay` |
 | `slash glow` | sword users | Emissive overlay for the slash |
 
-`assets/characters/sprites.toml` lists which layers make up each exported sheet. A fix to a shared layer (say, the `body` run cycle) reaches every sister on the next build.
+`assets/characters/sprites.toml` lists which layers make up each exported sheet. `sister_base` (body, base hair, sword) is the pack's original look and the default `SpriteFrames`; each sister overrides it with her own sheets via `body_frames`. A fix to a shared layer (say, the `body` run cycle) reaches every sister on the next build.
 
 **Workflow:**
 1. Edit `sisters.aseprite` in Aseprite. Toggle layer visibility to preview one sister; visibility does not affect the export.
