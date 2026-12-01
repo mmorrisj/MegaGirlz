@@ -57,6 +57,42 @@ class CommittedSheetsTest(unittest.TestCase):
         )
 
 
+class PoseArtTest(unittest.TestCase):
+    """Checks on exported poses that the game relies on."""
+
+    CHARACTERS = DEFAULT_RECIPE.parent
+    SLASH_COLORS = {(250, 253, 255), (156, 255, 253)}
+
+    def frames(self, path: Path) -> list[list[tuple[int, int]]]:
+        """Opaque pixel positions of each 128x96 frame in a strip."""
+        image = decode_png(path.read_bytes())
+        return [
+            [
+                (x - i * 128, y)
+                for y in range(image.height)
+                for x in range(i * 128, (i + 1) * 128)
+                if image.get(x, y)[3]
+            ]
+            for i in range(image.width // 128)
+        ]
+
+    def test_throw_has_no_sword_slash(self) -> None:
+        image = decode_png((self.CHARACTERS / "evie/body/throw.png").read_bytes())
+        slash = [p for p in image.pixels if p[3] and p[:3] in self.SLASH_COLORS]
+        self.assertEqual(
+            slash, [], "Evie throws shuriken; her throw must not show a slash arc"
+        )
+
+    def test_slide_lies_on_the_ground_and_stays_low(self) -> None:
+        for sheet in ("evie/body", "gigi/body", "lucy/body"):
+            for frame in self.frames(self.CHARACTERS / sheet / "slide.png"):
+                ys = [y for _, y in frame]
+                self.assertEqual(max(ys), 95, f"{sheet}: slide should touch the ground")
+                self.assertLessEqual(
+                    max(ys) - min(ys) + 1, 26, f"{sheet}: slide too tall"
+                )
+
+
 class AsepriteFileTest(unittest.TestCase):
     def test_round_trip_keeps_layers_tags_and_pixels(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

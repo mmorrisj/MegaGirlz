@@ -74,7 +74,7 @@ Purchased assets are **not** redistributable. Before committing any art or audio
 
 ## Sister sprites
 
-All three sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag (idle, run, jump, fall, attack, hurt). The layers, bottom to top:
+All three sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash (Gigi), slide and throw (Evie). Animations such as `air_slash` and `smash` reuse frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. The layers, bottom to top:
 
 | Layer | Used by | What it holds |
 |---|---|---|
