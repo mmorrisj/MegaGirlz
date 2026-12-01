@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scripts/components/abilities/slide_ability.gd" id="24_slide"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/gigi/gigi_frames.tres" id="25_gigi_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_frames.tres" id="26_evie_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
 
 [node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "spawn_point")]
 script = ExtResource("1_88ina")
@@ -89,6 +90,7 @@ body_frames = ExtResource("26_evie_frames")
 position = Vector2(45, 140)
 signature_color = Color(1, 0.64, 0, 1)
 hair_color = Color(0.4, 0.24, 0.14, 1)
+body_frames = ExtResource("27_lucy_frames")
 
 [node name="Party" type="Node" parent="." unique_id=556762509 node_paths=PackedStringArray("members")]
 script = ExtResource("8_nlvay")

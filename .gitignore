@@ -20,3 +20,7 @@ Thumbs.db
 
 # Downloaded asset archives (extract what you need into assets/)
 *.zip
+
+# Python
+__pycache__/
+*.pyc

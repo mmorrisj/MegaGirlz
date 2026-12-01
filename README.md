@@ -12,7 +12,7 @@ The sisters fight through a series of stages to recover something lost (story TB
 | Evie | Shuriken (ranged); slide (ability button) | Magenta |
 | Lucy | Sword; double jump, then attack for a smash (plunge + shockwave) | Amber |
 
-Abilities are not designed yet. They will be tuned to fit each sister's personality. Each sister has her own palette and an emissive element (core, visor, or arm cannon) in her signature color, so the player always knows who is on stage. The prototype uses one base sprite (the Magic Cliffs heroine) recolored per sister: outfit and sword slash in her signature color, plus her own hair color. Distinct hairstyles per sister are a planned art pass.
+Abilities are not designed yet. They will be tuned to fit each sister's personality. Each sister has her own palette and an emissive element (core, visor, or arm cannon) in her signature color, so the player always knows who is on stage. The prototype uses one base sprite (the Magic Cliffs heroine) recolored per sister: outfit and sword slash in her signature color, plus her own hair color. Each sister also has her own hairstyle so she reads by silhouette, not just color: Gigi long loose hair, Evie a braid with bangs, Lucy a short bob.
 
 ## Core design decisions
 
@@ -38,7 +38,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 - Engine: Godot 4.x (stable), GDScript
 - Renderer: **Forward+** (HDR 2D requires Forward+ or Mobile)
 - Map editor: Godot's built-in `TileMapLayer` (Tiled optional)
-- Sprite editing: Aseprite
+- Sprite editing: Aseprite, plus a small Python build script (see *Sister sprites*)
 - Input: keyboard or game controller (per-player input layer, ready for co-op later)
 
 ## Roadmap
@@ -72,6 +72,28 @@ Purchased assets are **not** redistributable. Before committing any art or audio
 
 **Keep this repository private** while it contains purchased assets, or store them outside git (e.g. a private asset bucket or Git LFS in a private repo). Raw purchased files must not be extractable from a public repo.
 
+## Sister sprites
+
+All three sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag (idle, run, jump, fall, attack, hurt). The layers, bottom to top:
+
+| Layer | Used by | What it holds |
+|---|---|---|
+| `body` | all | Everything the sisters share |
+| `base hair` | Evie | The pack's original braid (Gigi and Lucy have their own hair) |
+| `sword` | Gigi, Lucy | The blade (Evie throws shuriken instead) |
+| `lucy`, `gigi`, `evie` | that sister | Her own hair and other edits (Lucy: short bob) |
+| `evie bangs` | Evie | Exported separately, drawn over her body by a `SpriteOverlay` |
+| `slash glow` | sword users | Emissive overlay for the slash |
+
+`assets/characters/sprites.toml` lists which layers make up each exported sheet. `sister_base` (body, base hair, sword) is the pack's original look and the default `SpriteFrames`; each sister overrides it with her own sheets via `body_frames`. A fix to a shared layer (say, the `body` run cycle) reaches every sister on the next build.
+
+**Workflow:**
+1. Edit `sisters.aseprite` in Aseprite. Toggle layer visibility to preview one sister; visibility does not affect the export.
+2. Save, then from the repo root run `python tools/sprites/build_sprites.py` (Python 3.11+, standard library only). It rewrites the PNG strips in `assets/characters/`.
+3. Commit the `.aseprite` file and the PNGs together.
+
+Never edit the exported PNGs by hand; the next build overwrites them. `python -m unittest discover -s tools/sprites` (also run in CI) fails if any PNG no longer matches the source. Keep pixels fully opaque or fully transparent, layers at Normal blend and 100% opacity, and the sprite in RGB color mode; the script stops with an error otherwise.
+
 ## Suggested project layout
 
 ```
@@ -95,6 +117,7 @@ scripts/
   levels/
   projectiles/
   systems/        # input, swapping, camera, game state
+tools/            # Python dev tools (sprite build); ignored by Godot
 licenses/
 CREDITS.md
 ```

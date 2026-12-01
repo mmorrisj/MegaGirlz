@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/components/abilities/slide_ability.gd" id="24_slide"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/gigi/gigi_frames.tres" id="25_gigi_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_frames.tres" id="26_evie_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
 
 [node name="TestRoom" type="Node2D" unique_id=1247231533]
 
@@ -62,6 +63,7 @@ script = ExtResource("24_slide")
 position = Vector2(80, 220)
 signature_color = Color(1, 0.64, 0, 1)
 hair_color = Color(0.4, 0.24, 0.14, 1)
+body_frames = ExtResource("27_lucy_frames")
 
 [node name="DoubleJump" type="Node" parent="Lucy" unique_id=745890674]
 script = ExtResource("22_double_jump")

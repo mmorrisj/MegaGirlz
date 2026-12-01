@@ -1,0 +1,39 @@
+# Which layers of sisters.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# Layers are drawn bottom to top in the order they appear in the .aseprite
+# file, whatever order they are listed in here. Shared layers: "body" (all
+# sisters), "base hair" (the pack's original braid; only Evie keeps it),
+# "sword". Each sister's own art lives on a layer named after her.
+
+source = "sisters.aseprite"
+
+[[sheet]]
+name = "Original pack look (the default sprite)"
+dir = "sister_base"
+layers = ["body", "base hair", "sword"]
+
+[[sheet]]
+name = "Lucy"
+dir = "lucy/body"
+layers = ["body", "sword", "lucy"]
+
+[[sheet]]
+name = "Gigi"
+dir = "gigi/body"
+layers = ["body", "sword", "gigi"]
+
+[[sheet]]
+name = "Evie"
+dir = "evie/body"
+layers = ["body", "base hair", "evie"]
+
+[[sheet]]
+name = "Evie's bangs (drawn over her body by a SpriteOverlay)"
+dir = "evie/bangs"
+layers = ["evie bangs"]
+
+[[sheet]]
+name = "Sword slash glow (emissive overlay)"
+dir = "sister_base/slash_glow"
+layers = ["slash glow"]

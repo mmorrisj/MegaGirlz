@@ -89,12 +89,11 @@ func test_each_sister_has_her_own_palette(ctx: TestContext) -> void:
 		"Each sister should get a distinct main color, got %s" % [colors])
 
 
-func test_gigi_and_evie_have_their_own_frames(ctx: TestContext) -> void:
+func test_each_sister_has_her_own_frames(ctx: TestContext) -> void:
 	var room: Node = ctx.load_room()
 	await ctx.physics_frames(2)
-	var lucy: AnimatedSprite2D = room.get_node("Lucy/SquashPivot/Visual/Sprite")
-	var base: SpriteFrames = lucy.sprite_frames
-	for sister_name in ["Gigi", "Evie"]:
+	var base: SpriteFrames = load("res://assets/characters/sister_base/sister_frames.tres")
+	for sister_name in ["Gigi", "Evie", "Lucy"]:
 		var sprite: AnimatedSprite2D = room.get_node("%s/SquashPivot/Visual/Sprite" % sister_name)
 		ctx.check(sprite.sprite_frames != base, "%s should use her own frames" % sister_name)
 		var ok: bool = true
