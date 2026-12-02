@@ -28,12 +28,19 @@ signal released
 @export var max_swing_speed: float = 380.0
 ## Above 1.0 so the rope glows with HDR glow.
 @export var rope_brightness: float = 1.6
-## Where the rope leaves her, relative to her center, when facing right.
-@export var hand_offset: Vector2 = Vector2(5, -14)
+## How long the rope-throw pose shows after the rope catches.
+@export var throw_time: float = 0.12
+## Where the rope leaves her, relative to her center when facing right: the
+## raised front hand of the swing pose.
+@export var hand_offset: Vector2 = Vector2(12, -25)
+## The hand flung back in the rope-throw pose.
+@export var throw_hand_offset: Vector2 = Vector2(-22, -17)
 
 var _attached: bool = false
 var _anchor: Vector2 = Vector2.ZERO
 var _length: float = 0.0
+## Seconds left in the rope-throw pose.
+var _throw_left: float = 0.0
 var _rope: Line2D
 
 
@@ -81,6 +88,7 @@ func process_movement(delta: float) -> bool:
 		_detach()
 		body.carry_momentum(body.velocity.x)
 		return false
+	_throw_left -= delta
 	_swing(delta, input.get_move_axis())
 	_update_rope()
 	return true
@@ -92,8 +100,9 @@ func try_attack() -> bool:
 
 
 func get_animation_override() -> StringName:
-	# Placeholder pose until the swing frames exist.
-	return &"fall" if _attached else &""
+	if not _attached:
+		return &""
+	return &"rope_throw" if _throw_left > 0.0 else &"swing"
 
 
 func cancel() -> void:
@@ -118,6 +127,7 @@ func _try_attach() -> void:
 	_attached = true
 	_anchor = best.global_position
 	_length = maxf(best_distance, min_length)
+	_throw_left = throw_time
 	body.cancel_other_abilities(self)
 	_rope.visible = true
 	_update_rope()
@@ -150,7 +160,8 @@ func _swing(delta: float, axis: float) -> void:
 
 
 func _update_rope() -> void:
-	var hand: Vector2 = body.global_position + Vector2(hand_offset.x * body.facing, hand_offset.y)
+	var offset: Vector2 = throw_hand_offset if _throw_left > 0.0 else hand_offset
+	var hand: Vector2 = body.global_position + Vector2(offset.x * body.facing, offset.y)
 	_rope.points = PackedVector2Array([hand, _anchor])
 
 
