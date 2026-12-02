@@ -137,3 +137,83 @@ func test_grabbing_the_rope_ends_a_smash(ctx: TestContext) -> void:
 	ctx.check(grapple.is_attached(), "The rope should catch during a smash")
 	ctx.check(not double_jump.is_smashing(), "Catching the rope should end the smash")
 	ctx.release_key(KEY_L)
+
+
+func test_letting_go_kicks_her_upward(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	var grapple: GrappleAbility = lucy.get_node("Grapple")
+	await _jump_and_grab(ctx)
+	await ctx.physics_frames(30)
+	var vy_before: float = lucy.velocity.y
+	ctx.release_key(KEY_L)
+	# The release reaches the game one physics frame later; two frames of
+	# gravity add ~40 px/s, still well under the 80 px/s kick.
+	await ctx.physics_frames(2)
+	ctx.check(not grapple.is_attached(), "Letting go of L should drop the rope")
+	ctx.check(lucy.velocity.y < vy_before - grapple.release_lift * 0.5, "Letting go should kick her upward (vy %.0f -> %.0f)" % [vy_before, lucy.velocity.y])
+	ctx.release_key(KEY_SPACE)
+
+
+func test_fast_swing_leaves_afterimages(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	await _jump_and_grab(ctx)
+	var room: Node = lucy.get_parent()
+	var seen: bool = false
+	for i in 40:
+		await ctx.physics_frames(1)
+		seen = seen or room.get_children().any(func(n: Node) -> bool: return n is Sprite2D and n.material is ShaderMaterial)
+	ctx.check(seen, "A fast swing should leave afterimages")
+
+
+func test_catching_sparks_at_the_point(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	await _jump_and_grab(ctx)
+	var sparks: Array = lucy.get_parent().get_children().filter(
+		func(n: Node) -> bool: return n is CPUParticles2D and n.global_position.distance_to(LEFT_POINT) < 1.0)
+	ctx.check(not sparks.is_empty(), "Catching the rope should spark at the grapple point")
+
+
+## Magic Cliffs: from standing at start_x, jump right, grab, and let go on
+## the upswing. Returns where she lands, or Vector2.INF if she never does.
+func _swing_across(ctx: TestContext, start: Vector2) -> Vector2:
+	var room: Node = ctx.load_room("res://scenes/levels/magic_cliffs.tscn")
+	var lucy: Sister = room.get_node("Lucy")
+	var grapple: GrappleAbility = lucy.get_node("Grapple")
+	await ctx.physics_frames(20)
+	await ctx.tap_key(KEY_Q)
+	await ctx.physics_frames(10)
+	lucy.global_position = start
+	await ctx.physics_frames(20)
+	ctx.press_key(KEY_D)
+	ctx.press_key(KEY_SPACE)
+	await ctx.physics_frames(12)
+	ctx.press_key(KEY_L)
+	await ctx.physics_frames(2)
+	ctx.check(grapple.is_attached(), "The rope should catch the point from a normal jump")
+	var released: bool = false
+	for i in 150:
+		await ctx.physics_frames(1)
+		var upswing: bool = lucy.velocity.x > 60.0 and lucy.velocity.y < -20.0
+		if grapple.is_attached() and upswing and lucy.global_position.x > grapple.get_anchor().x:
+			ctx.release_key(KEY_L)
+			released = true
+		if released and lucy.is_on_floor():
+			ctx.release_key(KEY_D)
+			ctx.release_key(KEY_SPACE)
+			return lucy.global_position
+	ctx.release_key(KEY_D)
+	ctx.release_key(KEY_SPACE)
+	ctx.release_key(KEY_L)
+	return Vector2.INF
+
+
+func test_magic_cliffs_rope_swings_over_the_pit(ctx: TestContext) -> void:
+	# The pit is at x 856-887; solid ground resumes at x 920.
+	var landing: Vector2 = await _swing_across(ctx, Vector2(836, 100))
+	ctx.check(landing.x > 920.0 and landing.x < 976.0, "She should land past the pit (landed at %s)" % landing)
+
+
+func test_magic_cliffs_rope_reaches_the_plateau(ctx: TestContext) -> void:
+	# From the low ledge (top y 187) up onto the plateau (top y 112, x >= 1048).
+	var landing: Vector2 = await _swing_across(ctx, Vector2(1012, 150))
+	ctx.check(landing.x > 1048.0 and landing.y < 100.0, "She should land on the plateau (landed at %s)" % landing)
