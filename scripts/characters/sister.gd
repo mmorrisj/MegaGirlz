@@ -2,9 +2,10 @@ class_name Sister
 extends CharacterBody2D
 ## A playable sister: run, jump, and fight with her weapon (sword or shuriken).
 ##
-## Shared by Gigi, Evie, and Lucy. Each sister's signature ability is a
-## SisterAbility child component (e.g. Gigi's dash), not a subclass. Game-feel effects listen to
-## this node's signals instead of living in this script.
+## Shared by Gigi, Evie, and Lucy. Each sister's abilities are SisterAbility
+## child components (e.g. Gigi's dash), not subclasses; she can have several.
+## Game-feel effects listen to this node's signals instead of living in this
+## script.
 
 signal jumped
 ## fall_speed is the downward speed just before touching the ground.
@@ -85,8 +86,9 @@ var attack_kind: AttackKind = AttackKind.GROUND
 
 ## Seconds since the current slash started, or -1 when not attacking.
 var _attack_time: float = -1.0
-## This sister's signature ability, if she has one (a SisterAbility child).
-var _ability: SisterAbility = null
+## This sister's abilities (SisterAbility children), in child order. Each
+## hook asks them in this order; see _ready() for how they share a frame.
+var _abilities: Array[SisterAbility] = []
 
 @onready var _visual: Node2D = $SquashPivot/Visual
 @onready var _sprite: AnimatedSprite2D = $SquashPivot/Visual/Sprite
@@ -108,14 +110,18 @@ func _ready() -> void:
 	_hairstyle.sprite_frames = hairstyle_frames
 	_hairstyle.visible = hairstyle_frames != null
 	_hairstyle.sync()
+	# Movement: the first ability that takes control owns the frame, and the
+	# ones after it wait (so a second ability can't fire mid-dash). Air jump
+	# and attack: the first that handles it wins. Animation: the first
+	# non-empty override wins. Leaving the stage cancels them all.
 	for child in get_children():
 		if child is SisterAbility:
-			_ability = child
+			_abilities.append(child)
 
 
 func _physics_process(delta: float) -> void:
 	_update_timers(delta)
-	var ability_moving: bool = _ability != null and _ability.process_movement(delta)
+	var ability_moving: bool = _process_ability_movement(delta)
 	if not ability_moving:
 		_apply_gravity(delta)
 	_update_attack(delta)
@@ -141,8 +147,8 @@ func set_active(active: bool) -> void:
 	if not active:
 		input = null
 		_end_attack()
-		if _ability:
-			_ability.cancel()
+		for ability in _abilities:
+			ability.cancel()
 
 
 func is_attacking() -> bool:
@@ -160,7 +166,27 @@ func get_collision_shape() -> CollisionShape2D:
 ## Animation the ability wants shown instead of movement (e.g. the dash pose),
 ## or empty.
 func get_ability_animation() -> StringName:
-	return _ability.get_animation_override() if _ability else &""
+	for ability in _abilities:
+		var animation: StringName = ability.get_animation_override()
+		if not animation.is_empty():
+			return animation
+	return &""
+
+
+func _process_ability_movement(delta: float) -> bool:
+	for ability in _abilities:
+		if ability.process_movement(delta):
+			return true
+	return false
+
+
+# any() stops at the first true, so later abilities are not asked.
+func _try_air_jump(ability: SisterAbility) -> bool:
+	return ability.try_air_jump()
+
+
+func _try_attack(ability: SisterAbility) -> bool:
+	return ability.try_attack()
 
 
 ## Jumps straight up. height_scale 1.0 is a full jump; holding jump still
@@ -241,7 +267,7 @@ func _handle_jump() -> void:
 		_jump_buffer_timer = jump_buffer_time
 	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
 		perform_jump(1.0)
-	elif input.is_jump_just_pressed() and _ability and _ability.try_air_jump():
+	elif input.is_jump_just_pressed() and _abilities.any(_try_air_jump):
 		pass
 	elif _is_rising_from_jump and not input.is_jump_held():
 		velocity.y *= jump_cut_multiplier
@@ -251,7 +277,7 @@ func _handle_jump() -> void:
 func _handle_attack() -> void:
 	if not input.is_attack_just_pressed() or is_attacking():
 		return
-	if _ability and _ability.try_attack():
+	if _abilities.any(_try_attack):
 		return
 	if weapon == Weapon.SHURIKEN:
 		if not _thrower.can_throw():
