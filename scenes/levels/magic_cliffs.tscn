@@ -18,6 +18,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/gigi/gigi_frames.tres" id="25_gigi_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_frames.tres" id="26_evie_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
+[ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
 
 [node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "spawn_point")]
 script = ExtResource("1_88ina")
@@ -114,6 +115,9 @@ script = ExtResource("21_dash")
 
 [node name="Slide" type="Node" parent="Evie"]
 script = ExtResource("24_slide")
+
+[node name="Grapple" type="Node" parent="Lucy"]
+script = ExtResource("28_grapple")
 
 [node name="DoubleJump" type="Node" parent="Lucy"]
 script = ExtResource("22_double_jump")

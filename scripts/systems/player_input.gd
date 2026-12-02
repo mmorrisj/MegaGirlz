@@ -55,3 +55,7 @@ func is_swap_prev_just_pressed() -> bool:
 
 func is_ability_just_pressed() -> bool:
 	return Input.is_action_just_pressed(_ability)
+
+
+func is_ability_held() -> bool:
+	return Input.is_action_pressed(_ability)
