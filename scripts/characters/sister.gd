@@ -40,6 +40,9 @@ enum AttackKind { GROUND, AIR, THROW }
 
 @export_group("Run")
 @export var run_speed: float = 140.0
+## How fast air speed from a launch (e.g. letting go of Lucy's rope) fades
+## toward the run speed the player is holding, in px/s per second.
+@export var launch_drag: float = 300.0
 
 @export_group("Jump")
 ## Peak height of a full (held) jump, in pixels.
@@ -84,6 +87,8 @@ var _is_rising_from_jump: bool = false
 ## Which slash is playing; only meaningful while is_attacking().
 var attack_kind: AttackKind = AttackKind.GROUND
 
+## Horizontal speed carried from a launch, or 0. Ends on landing.
+var _launch_speed: float = 0.0
 ## Seconds since the current slash started, or -1 when not attacking.
 var _attack_time: float = -1.0
 ## This sister's abilities (SisterAbility children), in child order. Each
@@ -127,7 +132,7 @@ func _physics_process(delta: float) -> void:
 	_update_attack(delta)
 	if input:
 		if not ability_moving:
-			_handle_run()
+			_handle_run(delta)
 			_handle_jump()
 		_handle_attack()
 	elif not ability_moving:
@@ -171,6 +176,25 @@ func get_ability_animation() -> StringName:
 		if not animation.is_empty():
 			return animation
 	return &""
+
+
+## Cancels every ability except keep. Called by an ability that takes over
+## mid-move (e.g. Lucy's rope ends a smash).
+func cancel_other_abilities(keep: SisterAbility) -> void:
+	for ability in _abilities:
+		if ability != keep:
+			ability.cancel()
+
+
+## Keeps horizontal speed_x in the air until she lands or the player steers
+## it away (see launch_drag), instead of the usual instant air control.
+func carry_momentum(speed_x: float) -> void:
+	_launch_speed = speed_x
+
+
+## Downward pull for abilities that move her themselves (e.g. the rope swing).
+func get_gravity_strength() -> float:
+	return _get_rise_gravity()
 
 
 func _process_ability_movement(delta: float) -> bool:
@@ -254,10 +278,19 @@ func _apply_gravity(delta: float) -> void:
 		_is_rising_from_jump = false
 
 
-func _handle_run() -> void:
+func _handle_run(delta: float) -> void:
 	var axis: float = input.get_move_axis()
 	# Digital, Mega Man style: full speed or none, even on an analog stick.
-	velocity.x = signf(axis) * run_speed
+	var target: float = signf(axis) * run_speed
+	if not is_zero_approx(_launch_speed) and not is_on_floor():
+		# Launched (e.g. off the rope): keep the speed, fading toward the input.
+		_launch_speed = move_toward(_launch_speed, target, launch_drag * delta)
+		velocity.x = _launch_speed
+		if is_equal_approx(_launch_speed, target):
+			_launch_speed = 0.0
+	else:
+		_launch_speed = 0.0
+		velocity.x = target
 	if axis != 0.0:
 		_set_facing(int(signf(axis)))
 

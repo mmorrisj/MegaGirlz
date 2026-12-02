@@ -13,6 +13,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/gigi/gigi_frames.tres" id="25_gigi_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_frames.tres" id="26_evie_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
+[ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="29_grapple_point"]
+[ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
 
 [node name="TestRoom" type="Node2D" unique_id=1247231533]
 
@@ -65,8 +67,17 @@ signature_color = Color(1, 0.64, 0, 1)
 hair_color = Color(0.4, 0.24, 0.14, 1)
 body_frames = ExtResource("27_lucy_frames")
 
+[node name="Grapple" type="Node" parent="Lucy"]
+script = ExtResource("28_grapple")
+
 [node name="DoubleJump" type="Node" parent="Lucy" unique_id=745890674]
 script = ExtResource("22_double_jump")
+
+[node name="GrapplePointLeft" parent="." instance=ExtResource("29_grapple_point")]
+position = Vector2(96, 40)
+
+[node name="GrapplePointHigh" parent="." instance=ExtResource("29_grapple_point")]
+position = Vector2(304, 24)
 
 [node name="Party" type="Node" parent="." unique_id=137656589 node_paths=PackedStringArray("members")]
 script = ExtResource("5_knmjg")
