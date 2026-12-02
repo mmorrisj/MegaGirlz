@@ -1,8 +1,9 @@
 class_name SisterAbility
 extends Node
-## Base for a sister's signature ability. Add one ability as a direct child
-## of a Sister; she calls these hooks from her physics step, so abilities run
-## in a fixed order relative to her own movement.
+## Base for a sister's ability. Add abilities as direct children of a Sister
+## (she can have several); she calls these hooks from her physics step, so
+## abilities run in a fixed order relative to her own movement. With several,
+## child order decides who goes first (see Sister._ready).
 
 var body: Sister
 
