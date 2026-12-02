@@ -34,6 +34,21 @@ func test_rope_catches_a_point_in_reach(ctx: TestContext) -> void:
 	ctx.check(grapple.get_rope().visible, "The rope should be drawn while attached")
 
 
+func test_rope_throw_pose_then_swing_pose(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	var grapple: GrappleAbility = lucy.get_node("Grapple")
+	var sprite: AnimatedSprite2D = lucy.get_sprite()
+	ctx.press_key(KEY_SPACE)
+	await ctx.physics_frames(16)
+	ctx.press_key(KEY_L)
+	await ctx.physics_frames(2)
+	ctx.check(sprite.animation == &"rope_throw", "Catching the rope should show the throw pose, got %s" % sprite.animation)
+	await ctx.physics_frames(12)
+	ctx.check(sprite.animation == &"swing", "Then the swing pose should show, got %s" % sprite.animation)
+	var hand: Vector2 = lucy.global_position + Vector2(grapple.hand_offset.x * lucy.facing, grapple.hand_offset.y)
+	ctx.check(grapple.get_rope().points[0].distance_to(hand) < 1.0, "While swinging, the rope should start at her raised hand")
+
+
 func test_rope_length_holds_while_swinging(ctx: TestContext) -> void:
 	var lucy: Sister = await _lucy_at(ctx, 56)
 	var grapple: GrappleAbility = lucy.get_node("Grapple")
