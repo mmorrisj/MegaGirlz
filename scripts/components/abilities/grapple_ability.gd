@@ -12,6 +12,8 @@ extends SisterAbility
 
 ## Emitted when the rope catches a point.
 signal attached
+
+const SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
 ## Emitted when she lets go (or the rope drops for any other reason).
 signal released
 
@@ -28,6 +30,21 @@ signal released
 @export var max_swing_speed: float = 380.0
 ## Above 1.0 so the rope glows with HDR glow.
 @export var rope_brightness: float = 1.6
+@export_group("Release")
+## Upward kick when she lets go, so a release at the bottom of the swing
+## still carries her up and onto ledges.
+@export var release_lift: float = 80.0
+## Her horizontal speed is multiplied by this when she lets go.
+@export var release_speed_scale: float = 1.15
+
+@export_group("Effects")
+## Above this speed the swing leaves afterimages.
+@export var afterimage_speed: float = 120.0
+@export var afterimage_interval: float = 0.05
+## Above 1.0 so afterimages glow with HDR glow.
+@export var afterimage_brightness: float = 1.9
+
+@export_group("Pose")
 ## How long the rope-throw pose shows after the rope catches.
 @export var throw_time: float = 0.12
 ## Where the rope leaves her, relative to her center when facing right: the
@@ -41,6 +58,7 @@ var _anchor: Vector2 = Vector2.ZERO
 var _length: float = 0.0
 ## Seconds left in the rope-throw pose.
 var _throw_left: float = 0.0
+var _afterimage_timer: float = 0.0
 var _rope: Line2D
 
 
@@ -86,11 +104,12 @@ func process_movement(delta: float) -> bool:
 		return false
 	if input == null or not input.is_ability_held():
 		_detach()
-		body.carry_momentum(body.velocity.x)
+		_launch()
 		return false
 	_throw_left -= delta
 	_swing(delta, input.get_move_axis())
 	_update_rope()
+	_update_afterimages(delta)
 	return true
 
 
@@ -131,6 +150,7 @@ func _try_attach() -> void:
 	body.cancel_other_abilities(self)
 	_rope.visible = true
 	_update_rope()
+	_spawn_spark(_anchor)
 	attached.emit()
 
 
@@ -163,6 +183,31 @@ func _update_rope() -> void:
 	var offset: Vector2 = throw_hand_offset if _throw_left > 0.0 else hand_offset
 	var hand: Vector2 = body.global_position + Vector2(offset.x * body.facing, offset.y)
 	_rope.points = PackedVector2Array([hand, _anchor])
+
+
+## Letting go: keep the swing's speed, a little faster, with a kick upward.
+func _launch() -> void:
+	body.velocity.x *= release_speed_scale
+	body.velocity.y -= release_lift
+	body.carry_momentum(body.velocity.x)
+
+
+func _update_afterimages(delta: float) -> void:
+	_afterimage_timer -= delta
+	if body.velocity.length() < afterimage_speed or _afterimage_timer > 0.0:
+		return
+	_afterimage_timer = afterimage_interval
+	Afterimage.spawn(body, afterimage_brightness, 0.15)
+
+
+func _spawn_spark(at: Vector2) -> void:
+	var spark: CPUParticles2D = SPARK_SCENE.instantiate()
+	var color: Color = body.signature_color
+	spark.color = Color(color.r * 1.4, color.g * 1.4, color.b * 1.4)
+	spark.amount = 8
+	spark.gravity = Vector2.ZERO
+	body.get_parent().add_child(spark)
+	spark.global_position = at
 
 
 func _detach() -> void:

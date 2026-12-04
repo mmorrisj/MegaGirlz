@@ -19,6 +19,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_frames.tres" id="26_evie_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
 [ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
+[ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="29_grapple_point"]
 
 [node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "spawn_point")]
 script = ExtResource("1_88ina")
@@ -121,6 +122,12 @@ script = ExtResource("28_grapple")
 
 [node name="DoubleJump" type="Node" parent="Lucy"]
 script = ExtResource("22_double_jump")
+
+[node name="GrapplePointPit" parent="." instance=ExtResource("29_grapple_point")]
+position = Vector2(880, 16)
+
+[node name="GrapplePointPlateau" parent="." instance=ExtResource("29_grapple_point")]
+position = Vector2(1024, 40)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("23_glow")
