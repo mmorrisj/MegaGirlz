@@ -128,7 +128,7 @@ CREDITS.md
 2. Clone the repo and open `project.godot` in Godot.
 3. Press F5 to run. The entry scene is `scenes/levels/magic_cliffs.tscn`, a horizontal scrolling stage with parallax layers. `scenes/levels/test_room.tscn` is a single-screen room for testing mechanics (open it and press F6).
 
-Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, overhead slash in the air; Evie: throws shuriken, up to 3 in flight), ability **Shift/L** (Gigi: dash, once per jump in the air; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point, left/right to pump, let go to fly off. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), swap sister **E/O** (next) and **Q/U** (previous). Controller bindings: A jump, X attack, B ability, RB/LB swap.
+Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, overhead slash in the air; Evie: throws shuriken, up to 3 in flight), ability **Shift/L** (Gigi: dash, once per jump in the air; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point (it glows brighter and pulses when she can catch it), left/right to pump, let go to fly off. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), swap sister **E/O** (next) and **Q/U** (previous). Controller bindings: A jump, X attack, B ability, RB/LB swap.
 
 Movement feel is tuned through `@export` values on the `Sister` node (Inspector panel): run speed, jump height, time to apex, coyote time, jump buffer, max shots.
 

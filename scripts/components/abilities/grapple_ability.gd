@@ -59,6 +59,8 @@ var _length: float = 0.0
 ## Seconds left in the rope-throw pose.
 var _throw_left: float = 0.0
 var _afterimage_timer: float = 0.0
+## The point glowing because she could catch it right now, or null.
+var _highlighted: GrapplePoint = null
 var _rope: Line2D
 
 
@@ -95,8 +97,13 @@ func get_rope() -> Line2D:
 func process_movement(delta: float) -> bool:
 	var input: PlayerInput = body.input
 	if not _attached:
-		if input and input.is_ability_just_pressed() and not body.is_on_floor():
-			_try_attach()
+		# The glow and the grab use the same target, so the hint never lies.
+		var target: GrapplePoint = null
+		if input and not body.is_on_floor():
+			target = _find_target()
+		_set_highlight(target)
+		if target and input.is_ability_just_pressed():
+			_attach(target)
 		if not _attached:
 			return false
 	if body.is_on_floor():
@@ -125,10 +132,13 @@ func get_animation_override() -> StringName:
 
 
 func cancel() -> void:
+	_set_highlight(null)
 	_detach()
 
 
-func _try_attach() -> void:
+## The point the rope would catch now: the nearest one in reach, above her,
+## not too far behind her, with a clear line. Null if there is none.
+func _find_target() -> GrapplePoint:
 	var best: GrapplePoint = null
 	var best_distance: float = max_range
 	for node in get_tree().get_nodes_in_group(GrapplePoint.GROUP):
@@ -141,11 +151,14 @@ func _try_attach() -> void:
 			continue
 		best = point
 		best_distance = distance
-	if best == null:
-		return
+	return best
+
+
+func _attach(point: GrapplePoint) -> void:
+	_set_highlight(null)
 	_attached = true
-	_anchor = best.global_position
-	_length = maxf(best_distance, min_length)
+	_anchor = point.global_position
+	_length = maxf(body.global_position.distance_to(_anchor), min_length)
 	_throw_left = throw_time
 	body.cancel_other_abilities(self)
 	_rope.visible = true
@@ -183,6 +196,16 @@ func _update_rope() -> void:
 	var offset: Vector2 = throw_hand_offset if _throw_left > 0.0 else hand_offset
 	var hand: Vector2 = body.global_position + Vector2(offset.x * body.facing, offset.y)
 	_rope.points = PackedVector2Array([hand, _anchor])
+
+
+func _set_highlight(point: GrapplePoint) -> void:
+	if point == _highlighted:
+		return
+	if is_instance_valid(_highlighted):
+		_highlighted.set_highlighted(false)
+	_highlighted = point
+	if point:
+		point.set_highlighted(true)
 
 
 ## Letting go: keep the swing's speed, a little faster, with a kick upward.

@@ -217,3 +217,40 @@ func test_magic_cliffs_rope_reaches_the_plateau(ctx: TestContext) -> void:
 	# From the low ledge (top y 187) up onto the plateau (top y 112, x >= 1048).
 	var landing: Vector2 = await _swing_across(ctx, Vector2(1012, 150))
 	ctx.check(landing.x > 1048.0 and landing.y < 100.0, "She should land on the plateau (landed at %s)" % landing)
+
+
+func test_point_glows_exactly_when_she_could_catch_it(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	var grapple: GrappleAbility = lucy.get_node("Grapple")
+	var point: GrapplePoint = lucy.get_parent().get_node("GrapplePointLeft")
+	# Wide enough to reach from the ground, so only the "in the air" rule
+	# keeps it dark there.
+	grapple.max_range = 400.0
+	await ctx.physics_frames(2)
+	ctx.check(not point.is_highlighted(), "On the ground she can't catch it, so it shouldn't glow")
+	ctx.press_key(KEY_SPACE)
+	await ctx.physics_frames(16)
+	ctx.check(point.is_highlighted(), "In the air and in reach, the point should glow")
+	ctx.press_key(KEY_L)
+	await ctx.physics_frames(2)
+	ctx.check(not point.is_highlighted(), "Once caught, the rope shows instead of the glow")
+
+
+func test_no_glow_out_of_range(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	var grapple: GrappleAbility = lucy.get_node("Grapple")
+	var point: GrapplePoint = lucy.get_parent().get_node("GrapplePointLeft")
+	grapple.max_range = 40.0
+	ctx.press_key(KEY_SPACE)
+	await ctx.physics_frames(16)
+	ctx.check(not point.is_highlighted(), "A point she can't reach should not glow")
+
+
+func test_glow_clears_when_swapped_out(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	var point: GrapplePoint = lucy.get_parent().get_node("GrapplePointLeft")
+	ctx.press_key(KEY_SPACE)
+	await ctx.physics_frames(16)
+	ctx.check(point.is_highlighted(), "Setup: the point should glow")
+	await ctx.tap_key(KEY_E)
+	ctx.check(not point.is_highlighted(), "Swapping Lucy out should clear the glow")
