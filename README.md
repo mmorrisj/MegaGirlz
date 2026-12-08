@@ -141,6 +141,6 @@ godot --headless --import --path .
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-The first command imports the project (needed once after cloning or adding files). The runner executes every `test_*` method in `tests/test_*.gd` and exits with code 1 if any check fails. Shared helpers (`TestContext`: checks, rooms, fake keyboard and controller input) are in `tests/support/`. On Windows, `godot` is the `*_console.exe` build.
+The first command imports the project (needed once after cloning or adding files). The runner executes every `test_*` method in `tests/test_*.gd` and exits with code 1 if any test fails. A test fails if a check fails or if Godot reports any error while it runs (a script error, `push_error()`, or an engine error), since a script error ends the test early and would otherwise look like a pass. A test file that does not load also fails. Shared helpers (`TestContext`: checks, rooms, fake keyboard and controller input) are in `tests/support/`. On Windows, `godot` is the `*_console.exe` build.
 
 `project.godot` already sets the pixel-art defaults: 480×270 viewport, `viewport` stretch mode with integer scaling, nearest-neighbor texture filtering, 2D pixel snapping, and HDR 2D on the Forward+ renderer. Change them only in Project Settings, not by hand-editing the file.
