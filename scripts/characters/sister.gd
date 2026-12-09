@@ -178,6 +178,20 @@ func get_hurtbox() -> Hurtbox:
 	return _hurtbox
 
 
+## Puts her at `at`, standing still, safe for `invulnerable_time`, with the
+## arrival beam (a respawn or a hand-over after a knock-out).
+func arrive_at(at: Vector2, invulnerable_time: float) -> void:
+	global_position = at
+	velocity = Vector2.ZERO
+	_stun_left = 0.0
+	_launch_speed = 0.0
+	_end_attack()
+	for ability in _abilities:
+		ability.cancel()
+	_hurtbox.make_invulnerable(invulnerable_time)
+	swapped_in.emit()
+
+
 ## True for a moment after a hit, while she can't act.
 func is_stunned() -> bool:
 	return _stun_left > 0.0
