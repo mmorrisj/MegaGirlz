@@ -41,7 +41,7 @@ size = Vector2(10, 10)
 
 [node name="Shuriken" type="Area2D"]
 collision_layer = 8
-collision_mask = 1
+collision_mask = 5
 script = ExtResource("1_projectile")
 speed = 300.0
 impact_shake = 0.0

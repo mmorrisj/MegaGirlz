@@ -50,10 +50,10 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 4. Controller support for the single player (auto-detect the first connected controller).
 5. Camera: horizontal scrolling sections (done in the Magic Cliffs stage) and fixed-screen rooms with transitions.
 6. Visual pass: HDR glow, one dynamic light, parallax background. (Done: glow on slashes, beams, afterimages, sparks, and shuriken, which also carry a light. Desktop only; the web build has no glow.)
-7. One enemy type (with hit flash and hit-stop) and each sister's signature ability.
+7. One enemy type (with hit flash and hit-stop) and each sister's signature ability. (Done: the patrol bot, placeholder art drawn in code; every sister attack damages it through reusable `Hitbox`, `Hurtbox`, and `HealthComponent` nodes.)
 
 ### Later
-- Health, damage, and respawn
+- Sister health, damage from enemies, and respawn (enemies already take damage)
 - Local co-op for 2–3 players (drop-in/drop-out, catch-up rule for players left behind)
 - Bosses, more stages, stage select
 - Commissioned sister sprites
@@ -107,15 +107,19 @@ assets/
   audio/
 scenes/
   characters/
+  enemies/
   levels/
   projectiles/
+  props/          # grapple points and other level pieces
   vfx/
   ui/
 scripts/
   characters/
-  components/     # reusable child-node components
+  components/     # reusable child-node components (abilities, Hitbox, Hurtbox, HealthComponent)
+  enemies/
   levels/
   projectiles/
+  props/
   systems/        # input, swapping, camera, game state
 tools/            # Python dev tools (sprite build); ignored by Godot
 licenses/

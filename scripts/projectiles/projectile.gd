@@ -1,13 +1,15 @@
 class_name Projectile
 extends Area2D
-## Straight-flying projectile (arm-cannon shot, shuriken). Disappears on
-## hitting the world or leaving the screen.
+## Straight-flying projectile (arm-cannon shot, shuriken). Damages the first
+## Hurtbox it touches (when its collision mask includes that layer), and
+## disappears on any hit or when it leaves the screen.
 
 const IMPACT_SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
 
 @export var speed: float = 360.0
 ## Safety net in case the shot never leaves the screen or hits anything.
 @export var max_lifetime: float = 2.0
+@export var damage: int = 1
 ## Screen-shake trauma added when the shot hits something (0 to disable).
 @export_range(0.0, 1.0) var impact_shake: float = 0.5
 
@@ -21,6 +23,7 @@ var _age: float = 0.0
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_area_entered)
 	_screen_notifier.screen_exited.connect(queue_free)
 
 
@@ -31,7 +34,17 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
+func _on_area_entered(area: Area2D) -> void:
+	var hurtbox := area as Hurtbox
+	if hurtbox and hurtbox.receive_hit(damage, global_position):
+		_impact()
+
+
 func _on_body_entered(_body: Node2D) -> void:
+	_impact()
+
+
+func _impact() -> void:
 	_spawn_impact_spark()
 	ShakeCamera.shake(get_tree(), impact_shake)
 	queue_free()

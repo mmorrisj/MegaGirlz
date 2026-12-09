@@ -26,13 +26,13 @@ const POSE_DROP: float = 12.0
 var _slide_left: float = 0.0
 var _cooldown_left: float = 0.0
 var _afterimage_timer: float = 0.0
-var _hitbox: Area2D
+var _hitbox: Hitbox
 var _standing_height: float = 0.0
 
 
 func _ready() -> void:
 	super()
-	_hitbox = Area2D.new()
+	_hitbox = Hitbox.new()
 	_hitbox.name = "SlideHitbox"
 	_hitbox.collision_layer = 8  # player_attacks
 	_hitbox.collision_mask = 4  # enemies

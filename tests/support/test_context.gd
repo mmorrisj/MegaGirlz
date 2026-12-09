@@ -79,6 +79,8 @@ func reset() -> void:
 	if is_instance_valid(_room):
 		_room.queue_free()
 	_room = null
+	# A hit-stop still running must not slow down the next test.
+	Engine.time_scale = 1.0
 	await physics_frames(2)
 
 
