@@ -6,10 +6,20 @@ extends Area2D
 signal hit_landed(hurtbox: Hurtbox)
 
 @export var damage: int = 1
+## Keep hitting whatever it still overlaps, not just on first touch (e.g. an
+## enemy's body). The hurtbox's invulnerability spaces the hits out.
+@export var continuous: bool = false
 
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
+
+
+func _physics_process(_delta: float) -> void:
+	if not continuous or not monitoring:
+		return
+	for area in get_overlapping_areas():
+		_on_area_entered(area)
 
 
 func _on_area_entered(area: Area2D) -> void:

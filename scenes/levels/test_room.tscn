@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="29_grapple_point"]
 [ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/patrol_bot.tscn" id="30_patrol_bot"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_hud.tscn" id="31_health_hud"]
 
 [node name="TestRoom" type="Node2D" unique_id=1247231533]
 
@@ -86,6 +87,9 @@ position = Vector2(296, 138)
 [node name="Party" type="Node" parent="." unique_id=137656589 node_paths=PackedStringArray("members")]
 script = ExtResource("5_knmjg")
 members = [NodePath("../Gigi"), NodePath("../Evie"), NodePath("../Lucy")]
+
+[node name="HealthHud" parent="." node_paths=PackedStringArray("party") instance=ExtResource("31_health_hud")]
+party = NodePath("../Party")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2114111257]
 environment = ExtResource("23_glow")

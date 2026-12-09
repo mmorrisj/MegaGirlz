@@ -29,6 +29,9 @@ func _restart(animation: StringName) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if body.is_stunned():
+		_play(&"hurt")
+		return
 	if body.is_attacking():
 		return
 	var ability_animation: StringName = body.get_ability_animation()

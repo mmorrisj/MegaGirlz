@@ -18,6 +18,8 @@ signal air_attacked
 signal threw
 ## Emitted when this sister takes over from another during a swap.
 signal swapped_in
+## Emitted when she takes a hit (before any knock-out).
+signal hurt
 
 enum Weapon { SWORD, SHURIKEN }
 enum AttackKind { GROUND, AIR, THROW }
@@ -72,6 +74,13 @@ enum AttackKind { GROUND, AIR, THROW }
 @export var air_attack_active_start: float = 0.08
 @export var air_attack_active_end: float = 0.24
 
+@export_group("Hurt")
+## Speed she is thrown back (away from the hit) and up when hurt.
+@export var hurt_knockback: Vector2 = Vector2(110.0, -150.0)
+## Seconds she can't act after a hit.
+@export var hurt_stun_time: float = 0.3
+@export_range(0.0, 1.0) var hurt_shake: float = 0.35
+
 @export_group("Throw")
 ## How long the throwing pose holds before she can throw again.
 @export var throw_duration: float = 0.2
@@ -87,6 +96,8 @@ var _is_rising_from_jump: bool = false
 ## Which slash is playing; only meaningful while is_attacking().
 var attack_kind: AttackKind = AttackKind.GROUND
 
+## Seconds left before she can act again after a hit.
+var _stun_left: float = 0.0
 ## Horizontal speed carried from a launch, or 0. Ends on landing.
 var _launch_speed: float = 0.0
 ## Seconds since the current slash started, or -1 when not attacking.
@@ -104,6 +115,8 @@ var _abilities: Array[SisterAbility] = []
 @onready var _slash_arc: SlashArc = $SquashPivot/Visual/SlashArc
 @onready var _hairstyle: SpriteOverlay = $SquashPivot/Visual/Hairstyle
 @onready var _thrower: ShurikenThrower = $SquashPivot/Visual/ShurikenThrower
+@onready var _health: HealthComponent = $Health
+@onready var _hurtbox: Hurtbox = $Hurtbox
 
 
 func _ready() -> void:
@@ -122,10 +135,19 @@ func _ready() -> void:
 	for child in get_children():
 		if child is SisterAbility:
 			_abilities.append(child)
+	_hurtbox.hit.connect(_on_hurt)
+	_hurtbox.guard = _is_protected_by_ability
 
 
 func _physics_process(delta: float) -> void:
 	_update_timers(delta)
+	_stun_left -= delta
+	if is_stunned():
+		# Knocked back: no control until the stun ends; the push slides out.
+		_apply_gravity(delta)
+		velocity.x = move_toward(velocity.x, 0.0, hurt_knockback.x * 2.0 * delta)
+		_move_and_report_landing()
+		return
 	var ability_moving: bool = _process_ability_movement(delta)
 	if not ability_moving:
 		_apply_gravity(delta)
@@ -137,6 +159,10 @@ func _physics_process(delta: float) -> void:
 		_handle_attack()
 	elif not ability_moving:
 		velocity.x = 0.0
+	_move_and_report_landing()
+
+
+func _move_and_report_landing() -> void:
 	var was_on_floor: bool = is_on_floor()
 	var fall_speed: float = velocity.y
 	move_and_slide()
@@ -144,12 +170,46 @@ func _physics_process(delta: float) -> void:
 		landed.emit(fall_speed)
 
 
+func get_health() -> HealthComponent:
+	return _health
+
+
+func get_hurtbox() -> Hurtbox:
+	return _hurtbox
+
+
+## True for a moment after a hit, while she can't act.
+func is_stunned() -> bool:
+	return _stun_left > 0.0
+
+
+func _is_protected_by_ability() -> bool:
+	return _abilities.any(func(ability: SisterAbility) -> bool: return ability.is_invulnerable())
+
+
+func _on_hurt(_damage: int, from: Vector2) -> void:
+	_end_attack()
+	for ability in _abilities:
+		ability.cancel()
+	_launch_speed = 0.0
+	var away: float = signf(global_position.x - from.x)
+	if away == 0.0:
+		away = float(-facing)
+	velocity = Vector2(away * hurt_knockback.x, hurt_knockback.y)
+	_stun_left = hurt_stun_time
+	ShakeCamera.shake(get_tree(), hurt_shake)
+	hurt.emit()
+
+
 ## Puts this sister on stage (visible, colliding, processing) or takes her off.
 func set_active(active: bool) -> void:
 	visible = active
 	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	_collision.disabled = not active
+	# Off stage she can't be hit. Deferred: this can run during physics.
+	_hurtbox.set_deferred(&"monitorable", active)
 	if not active:
+		_stun_left = 0.0
 		input = null
 		_end_attack()
 		for ability in _abilities:

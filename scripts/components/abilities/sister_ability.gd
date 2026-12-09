@@ -36,6 +36,12 @@ func get_animation_override() -> StringName:
 	return &""
 
 
+## True while this ability's move protects her from hits (e.g. an attack
+## move that plows through enemies, like Lucy's smash).
+func is_invulnerable() -> bool:
+	return false
+
+
 ## Called when the sister leaves the stage (swapped out).
 func cancel() -> void:
 	pass

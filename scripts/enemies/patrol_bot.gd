@@ -4,7 +4,7 @@ extends CharacterBody2D
 ## walls and at ledges. A hit flashes it, freezes the game for a moment
 ## (hit-stop), and knocks it back; at zero health it bursts into sparks.
 ##
-## Harmless to touch for now: the sisters have no health yet.
+## Touching it hurts the active sister (its ContactHitbox).
 
 ## Emitted just before it disappears.
 signal destroyed

@@ -11,6 +11,10 @@ signal hit(damage: int, from: Vector2)
 @export var health: HealthComponent
 @export var invulnerable_time: float = 0.25
 
+## Optional check the owner sets; while it returns true, hits are ignored
+## (e.g. a sister's smash or slide).
+var guard: Callable
+
 var _invulnerable_left: float = 0.0
 
 
@@ -18,9 +22,20 @@ func _physics_process(delta: float) -> void:
 	_invulnerable_left = maxf(_invulnerable_left - delta, 0.0)
 
 
+func is_invulnerable() -> bool:
+	return _invulnerable_left > 0.0
+
+
+## Ignores hits for `seconds` (e.g. right after a respawn).
+func make_invulnerable(seconds: float) -> void:
+	_invulnerable_left = maxf(_invulnerable_left, seconds)
+
+
 ## Returns true if the hit counted.
 func receive_hit(damage: int, from: Vector2) -> bool:
 	if _invulnerable_left > 0.0 or (health and health.is_dead()):
+		return false
+	if guard.is_valid() and guard.call():
 		return false
 	_invulnerable_left = invulnerable_time
 	hit.emit(damage, from)
