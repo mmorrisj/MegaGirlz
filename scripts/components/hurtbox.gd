@@ -1,0 +1,29 @@
+class_name Hurtbox
+extends Area2D
+## Where something can be hit. Hitboxes and projectiles call receive_hit();
+## the hit goes to the linked HealthComponent. After a hit it ignores more
+## hits for invulnerable_time, so one swing (whose hitbox stays live for
+## several frames) counts once.
+
+## from is where the hit came from, e.g. for knockback.
+signal hit(damage: int, from: Vector2)
+
+@export var health: HealthComponent
+@export var invulnerable_time: float = 0.25
+
+var _invulnerable_left: float = 0.0
+
+
+func _physics_process(delta: float) -> void:
+	_invulnerable_left = maxf(_invulnerable_left - delta, 0.0)
+
+
+## Returns true if the hit counted.
+func receive_hit(damage: int, from: Vector2) -> bool:
+	if _invulnerable_left > 0.0 or (health and health.is_dead()):
+		return false
+	_invulnerable_left = invulnerable_time
+	hit.emit(damage, from)
+	if health:
+		health.take_damage(damage)
+	return true

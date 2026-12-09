@@ -21,6 +21,8 @@ const SHOCKWAVE_SCENE: PackedScene = preload("res://scenes/vfx/shockwave.tscn")
 ## How long the impact hitbox stays live.
 @export var smash_hit_time: float = 0.12
 @export var smash_hit_radius: float = 36.0
+## The smash hits harder than a slash.
+@export var smash_damage: int = 2
 ## She holds the chop pose, frozen, this long after impact to sell the weight.
 @export var smash_recovery: float = 0.2
 @export var afterimage_brightness: float = 1.9
@@ -32,12 +34,13 @@ var _smashing: bool = false
 var _hit_time_left: float = 0.0
 var _recovery_left: float = 0.0
 var _afterimage_timer: float = 0.0
-var _hitbox: Area2D
+var _hitbox: Hitbox
 
 
 func _ready() -> void:
 	super()
-	_hitbox = Area2D.new()
+	_hitbox = Hitbox.new()
+	_hitbox.damage = smash_damage
 	_hitbox.name = "SmashHitbox"
 	_hitbox.collision_layer = 8  # player_attacks
 	_hitbox.collision_mask = 4  # enemies

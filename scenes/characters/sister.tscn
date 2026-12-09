@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/components/sprite_overlay.gd" id="9_overlay"]
 [ext_resource type="Script" path="res://scripts/components/shuriken_thrower.gd" id="10_thrower"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/sister_base/slash_glow_frames.tres" id="11_slash_glow"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="20_hitbox"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
 resource_local_to_scene = true
@@ -61,6 +62,7 @@ source = NodePath("../Sprite")
 collision_layer = 8
 collision_mask = 4
 monitoring = false
+script = ExtResource("20_hitbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SquashPivot/Visual/SwordHitbox"]
 position = Vector2(26, -8)
@@ -70,6 +72,7 @@ shape = SubResource("RectangleShape2D_sword")
 collision_layer = 8
 collision_mask = 4
 monitoring = false
+script = ExtResource("20_hitbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SquashPivot/Visual/AirSlashHitbox"]
 position = Vector2(9, -16)
