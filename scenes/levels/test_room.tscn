@@ -15,6 +15,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
 [ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="29_grapple_point"]
 [ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/patrol_bot.tscn" id="30_patrol_bot"]
 
 [node name="TestRoom" type="Node2D" unique_id=1247231533]
 
@@ -78,6 +79,9 @@ position = Vector2(96, 40)
 
 [node name="GrapplePointHigh" parent="." instance=ExtResource("29_grapple_point")]
 position = Vector2(304, 24)
+
+[node name="PatrolBot" parent="." instance=ExtResource("30_patrol_bot")]
+position = Vector2(296, 138)
 
 [node name="Party" type="Node" parent="." unique_id=137656589 node_paths=PackedStringArray("members")]
 script = ExtResource("5_knmjg")

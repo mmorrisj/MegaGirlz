@@ -20,6 +20,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
 [ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
 [ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="29_grapple_point"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/patrol_bot.tscn" id="30_patrol_bot"]
 
 [node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "spawn_point")]
 script = ExtResource("1_88ina")
@@ -93,6 +94,12 @@ position = Vector2(45, 140)
 signature_color = Color(1, 0.64, 0, 1)
 hair_color = Color(0.4, 0.24, 0.14, 1)
 body_frames = ExtResource("27_lucy_frames")
+
+[node name="PatrolBotStart" parent="." instance=ExtResource("30_patrol_bot")]
+position = Vector2(300, 154)
+
+[node name="PatrolBotPlateau" parent="." instance=ExtResource("30_patrol_bot")]
+position = Vector2(1250, 106)
 
 [node name="Party" type="Node" parent="." unique_id=556762509 node_paths=PackedStringArray("members")]
 script = ExtResource("8_nlvay")
