@@ -10,6 +10,7 @@ extends CharacterBody2D
 signal destroyed
 
 const SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
+const PICKUP_SCENE: PackedScene = preload("res://scenes/props/health_pickup.tscn")
 
 @export var walk_speed: float = 30.0
 @export var gravity: float = 900.0
@@ -23,6 +24,8 @@ const SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
 @export var hit_stop_time: float = 0.06
 @export_range(0.0, 1.0) var hit_shake: float = 0.25
 @export_range(0.0, 1.0) var death_shake: float = 0.4
+## Chance it leaves a health pickup when destroyed.
+@export_range(0.0, 1.0) var drop_chance: float = 0.3
 
 var _stun_left: float = 0.0
 
@@ -80,5 +83,10 @@ func _on_died() -> void:
 	get_parent().add_child(spark)
 	spark.global_position = global_position
 	ShakeCamera.shake(get_tree(), death_shake)
+	if randf() < drop_chance:
+		var pickup: HealthPickup = PICKUP_SCENE.instantiate()
+		pickup.position = global_position + Vector2(0, -4)
+		# Deferred: adding an Area2D during a physics callback is not allowed.
+		get_parent().add_child.call_deferred(pickup)
 	destroyed.emit()
 	queue_free()
