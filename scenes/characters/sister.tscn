@@ -11,6 +11,9 @@
 [ext_resource type="Script" path="res://scripts/components/shuriken_thrower.gd" id="10_thrower"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/sister_base/slash_glow_frames.tres" id="11_slash_glow"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="20_hitbox"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="21_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="22_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/invulnerability_blink.gd" id="23_blink"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
 resource_local_to_scene = true
@@ -98,6 +101,26 @@ offset_top = -76.0
 offset_right = 7.0
 offset_bottom = 20.0
 mouse_filter = 2
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("21_health")
+max_health = 4
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("22_hurtbox")
+health = NodePath("../Health")
+invulnerable_time = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Blink" type="Node" parent="." node_paths=PackedStringArray("hurtbox", "target")]
+script = ExtResource("23_blink")
+hurtbox = NodePath("../Hurtbox")
+target = NodePath("../SquashPivot/Visual")
 
 [node name="SquashStretch" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("2_squash")

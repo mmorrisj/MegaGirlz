@@ -21,11 +21,12 @@
 [ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
 [ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="29_grapple_point"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/patrol_bot.tscn" id="30_patrol_bot"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_hud.tscn" id="31_health_hud"]
+[ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="32_checkpoint"]
 
-[node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "spawn_point")]
+[node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party")]
 script = ExtResource("1_88ina")
 party = NodePath("Party")
-spawn_point = NodePath("SpawnPoint")
 
 [node name="Background" type="Node2D" parent="." unique_id=877325699]
 
@@ -101,6 +102,12 @@ position = Vector2(300, 154)
 [node name="PatrolBotPlateau" parent="." instance=ExtResource("30_patrol_bot")]
 position = Vector2(1250, 106)
 
+[node name="CheckpointHills" parent="." instance=ExtResource("32_checkpoint")]
+position = Vector2(760, 128)
+
+[node name="CheckpointPlateau" parent="." instance=ExtResource("32_checkpoint")]
+position = Vector2(1100, 112)
+
 [node name="Party" type="Node" parent="." unique_id=556762509 node_paths=PackedStringArray("members")]
 script = ExtResource("8_nlvay")
 members = [NodePath("../Gigi"), NodePath("../Evie"), NodePath("../Lucy")]
@@ -135,6 +142,9 @@ position = Vector2(880, 16)
 
 [node name="GrapplePointPlateau" parent="." instance=ExtResource("29_grapple_point")]
 position = Vector2(1024, 40)
+
+[node name="HealthHud" parent="." node_paths=PackedStringArray("party") instance=ExtResource("31_health_hud")]
+party = NodePath("../Party")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("23_glow")

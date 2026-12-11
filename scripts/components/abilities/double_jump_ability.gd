@@ -110,6 +110,13 @@ func try_attack() -> bool:
 	return true
 
 
+## The plunge goes through enemies instead of being stopped by them. The
+## protection lasts through the impact and recovery too: landing on an
+## enemy must not hurt her and cancel the impact hitbox before it lands.
+func is_invulnerable() -> bool:
+	return _smashing or _hit_time_left > 0.0 or _recovery_left > 0.0
+
+
 func get_animation_override() -> StringName:
 	return &"smash" if _smashing or _recovery_left > 0.0 else &""
 

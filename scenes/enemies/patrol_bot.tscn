@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="5_flash"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="6_hitbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 12)
@@ -36,6 +37,16 @@ health = NodePath("../Health")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_hurt")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("6_hitbox")
+continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+shape = SubResource("RectangleShape2D_body")
 
 [node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
 script = ExtResource("5_flash")

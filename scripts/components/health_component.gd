@@ -5,6 +5,7 @@ extends Node
 
 signal damaged(amount: int, remaining: int)
 signal died
+signal restored
 
 @export var max_health: int = 3
 
@@ -17,6 +18,12 @@ func _ready() -> void:
 
 func is_dead() -> bool:
 	return health <= 0
+
+
+## Back to full health (e.g. on respawn).
+func restore() -> void:
+	health = max_health
+	restored.emit()
 
 
 func take_damage(amount: int) -> void:

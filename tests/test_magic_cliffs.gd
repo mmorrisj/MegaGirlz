@@ -16,6 +16,10 @@ func test_camera_scrolls_and_layers_move_at_different_speeds(ctx: TestContext) -
 	var level: Node = ctx.load_room(LEVEL)
 	var gigi: Sister = level.get_node("Gigi")
 	var camera: Camera2D = level.get_node("Camera2D")
+	# This test is about scrolling: clear the enemies from Gigi's path.
+	for node in level.get_children():
+		if node is PatrolBot:
+			node.queue_free()
 	await ctx.physics_frames(40)
 	var start_view: float = camera.get_screen_center_position().x
 	var start_x: float = gigi.global_position.x
@@ -64,3 +68,4 @@ func test_falling_into_a_pit_respawns(ctx: TestContext) -> void:
 	await ctx.physics_frames(2)
 	ctx.check(gigi.global_position.distance_to(spawn.global_position) < 10.0,
 		"Falling out of the stage should return Gigi to the spawn point")
+	ctx.check(gigi.get_health().health == gigi.get_health().max_health - 1, "A fall should cost 1 health")

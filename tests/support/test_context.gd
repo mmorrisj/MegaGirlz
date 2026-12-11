@@ -58,7 +58,7 @@ func joy_button(device: int, button: JoyButton, pressed: bool) -> void:
 	event.device = device
 	event.button_index = button
 	event.pressed = pressed
-	Input.parse_input_event(event)
+	_send(event)
 
 
 func joy_axis(device: int, axis: JoyAxis, value: float) -> void:
@@ -66,7 +66,7 @@ func joy_axis(device: int, axis: JoyAxis, value: float) -> void:
 	event.device = device
 	event.axis = axis
 	event.axis_value = value
-	Input.parse_input_event(event)
+	_send(event)
 
 
 ## Called by the runner after each test: releases input, frees the room,
@@ -88,4 +88,12 @@ func _send_key(key: Key, pressed: bool) -> void:
 	var event := InputEventKey.new()
 	event.physical_keycode = key
 	event.pressed = pressed
+	_send(event)
+
+
+## Applies a fake input event right away. parse_input_event() only queues
+## it until Godot next flushes input, which in headless runs can fall either
+## side of the next physics frame, so a press sometimes landed a frame late.
+func _send(event: InputEvent) -> void:
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()

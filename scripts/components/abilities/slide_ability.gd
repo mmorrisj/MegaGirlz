@@ -93,6 +93,11 @@ func process_movement(delta: float) -> bool:
 	return true
 
 
+## The slide is her attack: it hits enemies instead of being hurt by them.
+func is_invulnerable() -> bool:
+	return is_sliding()
+
+
 ## Attacks are swallowed while sliding: the slide is her attack.
 func try_attack() -> bool:
 	return is_sliding()

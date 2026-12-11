@@ -87,13 +87,16 @@ func test_smash_hits_harder(ctx: TestContext) -> void:
 	await ctx.physics_frames(20)
 	await ctx.tap_key(KEY_Q)
 	await ctx.physics_frames(15)
-	var bot: PatrolBot = _spawn_bot(room, Vector2(lucy.global_position.x + 10.0, FLOOR_Y))
 	await ctx.tap_key(KEY_SPACE, 10)
 	await ctx.tap_key(KEY_SPACE, 2)
+	# Spawned beneath her once she is in the air: touching it on the ground
+	# would hurt her before the smash.
+	var bot: PatrolBot = _spawn_bot(room, Vector2(lucy.global_position.x, FLOOR_Y))
 	await ctx.tap_key(KEY_J)
 	await ctx.physics_frames(40)
 	var smash_damage: int = (lucy.get_node("DoubleJump") as DoubleJumpAbility).smash_damage
 	ctx.check(bot.get_health().health == bot.get_health().max_health - smash_damage, "The smash should deal %d damage (health %d)" % [smash_damage, bot.get_health().health])
+	ctx.check(lucy.get_health().health == lucy.get_health().max_health, "Smashing onto the bot should not hurt Lucy")
 
 
 func test_bot_turns_at_a_wall(ctx: TestContext) -> void:
