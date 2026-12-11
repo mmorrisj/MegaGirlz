@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/patrol_bot.tscn" id="30_patrol_bot"]
 [ext_resource type="PackedScene" path="res://scenes/ui/health_hud.tscn" id="31_health_hud"]
 [ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="32_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/props/health_pickup.tscn" id="33_health_pickup"]
 
 [node name="TestRoom" type="Node2D" unique_id=1247231533]
 
@@ -87,6 +88,9 @@ position = Vector2(296, 138)
 
 [node name="Checkpoint" parent="." instance=ExtResource("32_checkpoint")]
 position = Vector2(352, 240)
+
+[node name="HealthPickup" parent="." instance=ExtResource("33_health_pickup")]
+position = Vector2(168, 166)
 
 [node name="Party" type="Node" parent="." unique_id=137656589 node_paths=PackedStringArray("members")]
 script = ExtResource("5_knmjg")

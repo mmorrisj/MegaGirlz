@@ -53,7 +53,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 7. One enemy type (with hit flash and hit-stop) and each sister's signature ability. (Done: the patrol bot, placeholder art drawn in code; every sister attack damages it through reusable `Hitbox`, `Hurtbox`, and `HealthComponent` nodes.)
 
 ### Later
-- ~~Sister health, damage from enemies, and respawn~~ Done: each sister has her own health (pips top-left); a knocked-out sister drops out and the next takes over; a full team wipe respawns at the last checkpoint at full health; pits cost 1 health and return you to the checkpoint
+- ~~Sister health, damage from enemies, and respawn~~ Done: each sister has her own health (pips top-left); a knocked-out sister drops out and the next takes over; a full team wipe respawns at the last checkpoint at full health; pits cost 1 health and return you to the checkpoint; floating hearts restore 1 health (left alone at full health), and defeated bots sometimes drop one
 - Local co-op for 2–3 players (drop-in/drop-out, catch-up rule for players left behind)
 - Bosses, more stages, stage select
 - Commissioned sister sprites
