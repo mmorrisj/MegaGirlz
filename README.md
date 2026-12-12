@@ -84,6 +84,7 @@ All three sisters come from one layered source file, `assets/characters/sisters.
 | `lucy`, `gigi`, `evie` | that sister | Her own hair and other edits (Lucy: short bob) |
 | `evie bangs` | Evie | Exported separately, drawn over her body by a `SpriteOverlay` |
 | `slash glow` | sword users | Emissive overlay for the slash |
+| `robot glow` | everyone | Emissive overlay: visor across the eyes and a chest core, white in the file and tinted with each sister's signature color in game |
 
 `assets/characters/sprites.toml` lists which layers make up each exported sheet. `sister_base` (body, base hair, sword) is the pack's original look and the default `SpriteFrames`; each sister overrides it with her own sheets via `body_frames`. A fix to a shared layer (say, the `body` run cycle) reaches every sister on the next build.
 

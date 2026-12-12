@@ -37,3 +37,8 @@ layers = ["evie bangs"]
 name = "Sword slash glow (emissive overlay)"
 dir = "sister_base/slash_glow"
 layers = ["slash glow"]
+
+[[sheet]]
+name = "Robot glow: visor and chest core (emissive overlay, tinted per sister)"
+dir = "sister_base/robot_glow"
+layers = ["robot glow"]
