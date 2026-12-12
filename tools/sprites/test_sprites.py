@@ -83,6 +83,15 @@ class PoseArtTest(unittest.TestCase):
             slash, [], "Evie throws shuriken; her throw must not show a slash arc"
         )
 
+    def test_robot_visor_glows_in_every_idle_and_run_frame(self) -> None:
+        for animation in ("idle", "run"):
+            for frame in self.frames(
+                self.CHARACTERS / "sister_base/robot_glow" / f"{animation}.png"
+            ):
+                self.assertTrue(
+                    frame, f"every {animation} frame should have robot glow pixels"
+                )
+
     def test_slide_lies_on_the_ground_and_stays_low(self) -> None:
         for sheet in ("evie/body", "gigi/body", "lucy/body"):
             for frame in self.frames(self.CHARACTERS / sheet / "slide.png"):

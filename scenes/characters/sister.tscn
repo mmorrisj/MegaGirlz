@@ -14,6 +14,13 @@
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="21_health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="22_hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/invulnerability_blink.gd" id="23_blink"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/sister_base/robot_glow_frames.tres" id="24_robot_glow"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/jump.tres" id="sfx_jump"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/slash.tres" id="sfx_slash"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/throw.tres" id="sfx_throw"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/sister_hurt.tres" id="sfx_sister_hurt"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/swap.tres" id="sfx_swap"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
 resource_local_to_scene = true
@@ -58,6 +65,12 @@ source = NodePath("../Sprite")
 [node name="Hairstyle" type="AnimatedSprite2D" parent="SquashPivot/Visual" node_paths=PackedStringArray("source")]
 visible = false
 position = Vector2(0, -28)
+script = ExtResource("9_overlay")
+source = NodePath("../Sprite")
+
+[node name="RobotGlow" type="AnimatedSprite2D" parent="SquashPivot/Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("24_robot_glow")
 script = ExtResource("9_overlay")
 source = NodePath("../Sprite")
 
@@ -131,6 +144,28 @@ script = ExtResource("4_animator")
 body = NodePath("..")
 sprite = NodePath("../SquashPivot/Visual/Sprite")
 
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Jump" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_jump")
+
+[node name="Slash" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_slash")
+
+[node name="Throw" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_throw")
+
+[node name="Hurt" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_sister_hurt")
+
+[node name="Swap" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_swap")
+
 [connection signal="jumped" from="." to="SquashStretch" method="play_jump"]
 [connection signal="landed" from="." to="SquashStretch" method="play_land"]
 [connection signal="attacked" from="." to="Animator" method="play_attack"]
@@ -138,3 +173,9 @@ sprite = NodePath("../SquashPivot/Visual/Sprite")
 [connection signal="air_attacked" from="." to="SquashPivot/Visual/SlashArc" method="play"]
 [connection signal="threw" from="." to="Animator" method="play_throw"]
 [connection signal="swapped_in" from="." to="SquashPivot/Visual/SwapBeam" method="play"]
+[connection signal="jumped" from="." to="Sounds/Jump" method="play"]
+[connection signal="attacked" from="." to="Sounds/Slash" method="play"]
+[connection signal="air_attacked" from="." to="Sounds/Slash" method="play"]
+[connection signal="threw" from="." to="Sounds/Throw" method="play"]
+[connection signal="hurt" from="." to="Sounds/Hurt" method="play"]
+[connection signal="swapped_in" from="." to="Sounds/Swap" method="play"]
