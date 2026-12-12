@@ -55,7 +55,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 ### Later
 - ~~Sister health, damage from enemies, and respawn~~ Done: each sister has her own health (pips top-left); a knocked-out sister drops out and the next takes over; a full team wipe respawns at the last checkpoint at full health; pits cost 1 health and return you to the checkpoint; floating hearts restore 1 health (left alone at full health), and defeated bots sometimes drop one
 - Local co-op for 2–3 players (drop-in/drop-out, catch-up rule for players left behind)
-- Bosses, more stages, stage select
+- Bosses, more stages, stage select (a second enemy is in: the turret bot, which charges and fires slow pellets)
 - Commissioned sister sprites
 - Audio, menus, save state
 - Export builds (desktop first; web is lower priority because the web build uses the Compatibility renderer, which does not support HDR 2D glow)

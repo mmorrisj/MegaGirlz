@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/health_hud.tscn" id="31_health_hud"]
 [ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="32_checkpoint"]
 [ext_resource type="PackedScene" path="res://scenes/props/health_pickup.tscn" id="33_health_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/turret_bot.tscn" id="34_turret_bot"]
 
 [node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party")]
 script = ExtResource("1_88ina")
@@ -114,6 +115,12 @@ position = Vector2(948, 130)
 
 [node name="HealthPickupPlateau" parent="." instance=ExtResource("33_health_pickup")]
 position = Vector2(1400, 102)
+
+[node name="TurretBotHills" parent="." instance=ExtResource("34_turret_bot")]
+position = Vector2(660, 137)
+
+[node name="TurretBotPlateau" parent="." instance=ExtResource("34_turret_bot")]
+position = Vector2(1440, 106)
 
 [node name="Party" type="Node" parent="." unique_id=556762509 node_paths=PackedStringArray("members")]
 script = ExtResource("8_nlvay")
