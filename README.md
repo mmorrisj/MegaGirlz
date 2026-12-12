@@ -57,7 +57,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 - Local co-op for 2–3 players (drop-in/drop-out, catch-up rule for players left behind)
 - Bosses, more stages, stage select (a second enemy is in: the turret bot, which charges and fires slow pellets)
 - Commissioned sister sprites
-- Audio, menus, save state
+- Audio (sound effects started: each is an `SfxRecipe` in `assets/audio/sfx/`, a few sfxr-style numbers synthesized in code, so there are no audio files to license and every sound is tunable in the Inspector; an `SfxPlayer` node plays one when a signal fires), music, menus, save state
 - Export builds (desktop first; web is lower priority because the web build uses the Compatibility renderer, which does not support HDR 2D glow)
 
 ## Assets and licensing

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SfxRecipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sfx_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+wave = 0
+start_hz = 330.0
+end_hz = 150.0
+duration = 0.08
+volume = 0.4

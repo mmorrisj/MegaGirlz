@@ -6,6 +6,10 @@
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="5_flash"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="6_hitbox"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="sfx_enemy_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/explosion.tres" id="sfx_explosion"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_shot.tres" id="sfx_enemy_shot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 12)
@@ -65,3 +69,21 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
 position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_sight")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Hit" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_enemy_hit")
+
+[node name="Explode" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_explosion")
+
+[node name="Shot" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_enemy_shot")
+
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=2]
+[connection signal="destroyed" from="." to="Sounds/Explode" method="play"]
+[connection signal="fired" from="." to="Sounds/Shot" method="play" unbinds=1]
