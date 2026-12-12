@@ -55,7 +55,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 ### Later
 - ~~Sister health, damage from enemies, and respawn~~ Done: each sister has her own health (pips top-left); a knocked-out sister drops out and the next takes over; a full team wipe respawns at the last checkpoint at full health; pits cost 1 health and return you to the checkpoint; floating hearts restore 1 health (left alone at full health), and defeated bots sometimes drop one
 - Local co-op for 2–3 players (drop-in/drop-out, catch-up rule for players left behind)
-- Bosses, more stages, stage select (a second enemy is in: the turret bot, which charges and fires slow pellets)
+- Bosses, more stages, stage select (a second enemy is in: the turret bot, which charges and fires slow pellets; Magic Cliffs now ends in a boss room on the bridge and tree island: walking in seals the gates and wakes the Guardian, which alternates pellet volleys with leaps and gets faster below half health; a team wipe resets the fight, and beating it shows Stage clear)
 - Commissioned sister sprites
 - Audio (sound effects started: each is an `SfxRecipe` in `assets/audio/sfx/`, a few sfxr-style numbers synthesized in code, so there are no audio files to license and every sound is tunable in the Inspector; an `SfxPlayer` node plays one when a signal fires), music, menus, save state
 - Export builds (desktop first; web is lower priority because the web build uses the Compatibility renderer, which does not support HDR 2D glow)
