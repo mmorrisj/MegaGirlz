@@ -45,3 +45,15 @@ func is_invulnerable() -> bool:
 ## Called when the sister leaves the stage (swapped out).
 func cancel() -> void:
 	pass
+
+
+## Plays `recipe` each time `cue` fires. Abilities build their sound players
+## in code, like their hitboxes, so every level that gives a sister an
+## ability gets its sounds without wiring anything.
+func add_sound(cue: Signal, recipe: SfxRecipe) -> SfxPlayer:
+	var player := SfxPlayer.new()
+	player.name = String(cue.get_name()).to_pascal_case() + "Sound"
+	player.recipe = recipe
+	add_child(player)
+	cue.connect(player.play)
+	return player

@@ -4,6 +4,10 @@ extends SisterAbility
 ## her color. Gravity pauses while dashing; it works once per jump in the air,
 ## and jumping cancels it.
 
+## Emitted when a dash starts.
+signal dashed
+
+@export var sound: SfxRecipe = preload("res://assets/audio/sfx/dash.tres")
 @export var dash_speed: float = 330.0
 @export var dash_time: float = 0.18
 ## Wait after a dash ends before the next one.
@@ -20,6 +24,11 @@ var _dash_left: float = 0.0
 var _cooldown_left: float = 0.0
 var _air_dash_used: bool = false
 var _afterimage_timer: float = 0.0
+
+
+func _ready() -> void:
+	super()
+	add_sound(dashed, sound)
 
 
 func is_dashing() -> bool:
@@ -55,6 +64,7 @@ func process_movement(delta: float) -> bool:
 	body.velocity = Vector2(body.facing * dash_speed, 0.0)
 	_set_glowing(true)
 	_spawn_afterimage()
+	dashed.emit()
 	return true
 
 

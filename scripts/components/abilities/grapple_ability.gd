@@ -53,6 +53,10 @@ signal released
 ## The hand flung back in the rope-throw pose.
 @export var throw_hand_offset: Vector2 = Vector2(-22, -17)
 
+@export_group("Sounds")
+@export var attach_sound: SfxRecipe = preload("res://assets/audio/sfx/grapple_attach.tres")
+@export var release_sound: SfxRecipe = preload("res://assets/audio/sfx/grapple_release.tres")
+
 var _attached: bool = false
 var _anchor: Vector2 = Vector2.ZERO
 var _length: float = 0.0
@@ -76,6 +80,8 @@ func _ready() -> void:
 	# Under a plain Node the line isn't moved by the sister, so its points are
 	# in world coordinates.
 	add_child(_rope)
+	add_sound(attached, attach_sound)
+	add_sound(released, release_sound)
 
 
 func is_attached() -> bool:

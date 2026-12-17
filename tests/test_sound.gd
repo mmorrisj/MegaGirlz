@@ -70,3 +70,67 @@ func test_collecting_a_heart_chimes(ctx: TestContext) -> void:
 	room.add_child(pickup)
 	await ctx.physics_frames(3)
 	ctx.check(_playing(ctx, "res://assets/audio/sfx/pickup.tres") == 1, "Collecting a heart should chime")
+
+
+## Counts how often the ability's sound player for `cue` plays.
+func _count_plays(ability: Node, sound_name: String) -> Array[int]:
+	var count: Array[int] = [0]
+	var player: SfxPlayer = ability.get_node(sound_name)
+	player.played.connect(func() -> void: count[0] += 1)
+	return count
+
+
+func test_dash_and_slide_make_sounds(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	await ctx.physics_frames(20)
+	var dashes: Array[int] = _count_plays(room.get_node("Gigi/Dash"), "DashedSound")
+	await ctx.tap_key(KEY_L)
+	ctx.check(dashes[0] == 1, "Gigi's dash should play its sound once (played %d)" % dashes[0])
+	await ctx.physics_frames(30)
+	await ctx.tap_key(KEY_E)
+	await ctx.physics_frames(10)
+	var slides: Array[int] = _count_plays(room.get_node("Evie/Slide"), "SlidSound")
+	await ctx.tap_key(KEY_L)
+	ctx.check(slides[0] == 1, "Evie's slide should play its sound once (played %d)" % slides[0])
+
+
+func test_lucy_air_jump_plunge_and_smash_make_sounds(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	await ctx.physics_frames(30)
+	await ctx.tap_key(KEY_Q)
+	await ctx.physics_frames(15)
+	var kit: Node = room.get_node("Lucy/DoubleJump")
+	var air_jumps: Array[int] = _count_plays(kit, "AirJumpedSound")
+	var plunges: Array[int] = _count_plays(kit, "PlungedSound")
+	var smashes: Array[int] = _count_plays(kit, "SmashedSound")
+	await ctx.tap_key(KEY_SPACE, 15)
+	await ctx.physics_frames(4)
+	await ctx.tap_key(KEY_SPACE, 6)
+	ctx.check(air_jumps[0] == 1, "The air jump should play its sound (played %d)" % air_jumps[0])
+	await ctx.tap_key(KEY_X)
+	ctx.check(plunges[0] == 1, "Starting the smash should play the plunge sound")
+	await ctx.physics_frames(40)
+	ctx.check(smashes[0] == 1, "Hitting the ground should play the smash sound (played %d)" % smashes[0])
+
+
+func test_grapple_catch_and_release_make_sounds(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	var lucy: Sister = room.get_node("Lucy")
+	await ctx.physics_frames(30)
+	await ctx.tap_key(KEY_Q)
+	await ctx.physics_frames(15)
+	lucy.global_position = Vector2(56, 220)
+	await ctx.physics_frames(5)
+	var grapple: Node = lucy.get_node("Grapple")
+	var catches: Array[int] = _count_plays(grapple, "AttachedSound")
+	var releases: Array[int] = _count_plays(grapple, "ReleasedSound")
+	ctx.press_key(KEY_SPACE)
+	await ctx.physics_frames(16)
+	ctx.press_key(KEY_L)
+	await ctx.physics_frames(3)
+	ctx.check(catches[0] == 1, "Catching a point should play the catch sound (played %d)" % catches[0])
+	ctx.check(releases[0] == 0, "Nothing should play the release sound yet")
+	ctx.release_key(KEY_L)
+	await ctx.physics_frames(4)
+	ctx.check(releases[0] == 1, "Letting go should play the release sound (played %d)" % releases[0])
+	ctx.release_key(KEY_SPACE)

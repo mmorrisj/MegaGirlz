@@ -5,8 +5,12 @@ extends SisterAbility
 ## there's room to stand), and a low hitbox in front of her hits for the whole
 ## slide. Jumping cancels it.
 
+## Emitted when a slide starts.
+signal slid
+
 const DUST_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
 
+@export var sound: SfxRecipe = preload("res://assets/audio/sfx/slide.tres")
 @export var slide_speed: float = 260.0
 @export var slide_time: float = 0.35
 ## Wait after a slide ends before the next one.
@@ -32,6 +36,7 @@ var _standing_height: float = 0.0
 
 func _ready() -> void:
 	super()
+	add_sound(slid, sound)
 	_hitbox = Hitbox.new()
 	_hitbox.name = "SlideHitbox"
 	_hitbox.collision_layer = 8  # player_attacks
@@ -127,6 +132,7 @@ func _start_slide() -> void:
 	body.get_sprite().self_modulate = Color(slide_glow, slide_glow, slide_glow)
 	_hitbox.monitoring = true
 	body.velocity = Vector2(body.facing * slide_speed, 10.0)
+	slid.emit()
 	_spawn_dust()
 
 
