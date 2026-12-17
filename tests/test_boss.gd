@@ -121,3 +121,42 @@ func test_team_wipe_resets_the_fight(ctx: TestContext) -> void:
 	ctx.check(boss.state == GuardianBot.State.DORMANT, "The boss should go back to sleep")
 	ctx.check(boss.get_health().health == boss.get_health().max_health, "The boss should be back to full health")
 	ctx.check(boss.global_position.distance_to(home) < 2.0, "The boss should be back where it started")
+
+
+func test_sprites_follow_the_fight(ctx: TestContext) -> void:
+	var setup: Array = await _at_arena(ctx)
+	var boss: GuardianBot = setup[3]
+	var body: AnimatedSprite2D = boss.get_node("Visual/Body")
+	var stripes: AnimatedSprite2D = boss.get_node("Visual/Stripes")
+	var glow: AnimatedSprite2D = boss.get_node("Visual/Glow")
+	ctx.check(body.animation == &"idle", "Asleep, it should idle (got %s)" % body.animation)
+	var calm_glow: float = glow.self_modulate.r
+	var calm_stripes: Color = stripes.self_modulate
+	await _enter(ctx)
+	var seen: Dictionary = {}
+	var brightest: float = 0.0
+	for i in 300:
+		await ctx.physics_frames(1)
+		seen[body.animation] = true
+		brightest = maxf(brightest, glow.self_modulate.r)
+		ctx.check(stripes.animation == body.animation and glow.animation == body.animation,
+			"The overlays should show the body's animation")
+		if boss.state == GuardianBot.State.LEAP and boss.velocity.y > 0.0:
+			break
+	for pose in [&"charge", &"fire", &"rise", &"fall"]:
+		ctx.check(seen.has(pose), "The fight should show the %s pose (saw %s)" % [pose, seen.keys()])
+	ctx.check(brightest > calm_glow * 1.5, "The glow should brighten while a volley charges")
+	ctx.check(stripes.self_modulate == calm_stripes, "Calm, the stripes keep their color")
+	boss.get_health().take_damage(boss.get_health().max_health / 2)
+	await ctx.physics_frames(1)
+	ctx.check(stripes.self_modulate != calm_stripes and stripes.self_modulate.r > stripes.self_modulate.b,
+		"Angry, the shoulder stripes should turn red")
+
+
+func test_hits_flash_the_boss_sprite(ctx: TestContext) -> void:
+	var setup: Array = await _at_arena(ctx)
+	var boss: GuardianBot = setup[3]
+	var body: AnimatedSprite2D = boss.get_node("Visual/Body")
+	await _enter(ctx)
+	boss.get_node("Hurtbox").receive_hit(1, Vector2.ZERO)
+	ctx.check(body.self_modulate.r > 1.5, "A hit should flash the boss sprite")

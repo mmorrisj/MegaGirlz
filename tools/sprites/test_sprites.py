@@ -22,6 +22,7 @@ from aseprite import (  # noqa: E402
 )
 from build_sprites import (
     DEFAULT_RECIPE,
+    all_recipes,
     build,
     decode_png,
     encode_png,
@@ -49,7 +50,7 @@ def two_layer_sprite(top_pixel: tuple[int, int, int, int] = BLUE) -> Sprite:
 
 class CommittedSheetsTest(unittest.TestCase):
     def test_sheets_match_aseprite_source(self) -> None:
-        stale = build(load_recipe(DEFAULT_RECIPE), check=True)
+        stale = [p for r in all_recipes() for p in build(load_recipe(r), check=True)]
         self.assertEqual(
             stale,
             [],

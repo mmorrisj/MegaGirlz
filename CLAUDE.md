@@ -51,7 +51,7 @@ The game is single player for now, but keep the input layer co-op ready so local
 - Never commit purchased assets to a public repo. The repo should stay private while it contains them.
 - When adding a pack, also add `licenses/<pack-name>/` and an entry in `CREDITS.md`.
 - Pixel art: nearest-neighbor filtering, integer scaling.
-- Sister sprites have one source: `assets/characters/sisters.aseprite` (shared and per-sister layers) plus the recipe `assets/characters/sprites.toml`. Rebuild the PNG strips with `python tools/sprites/build_sprites.py`; never edit or generate the exported PNGs directly.
+- Sister sprites have one source: `assets/characters/sisters.aseprite` (shared and per-sister layers) plus the recipe `assets/characters/sprites.toml`. The boss works the same way (`assets/enemies/guardian_bot/guardian_bot.aseprite` and its `sprites.toml`). `python tools/sprites/build_sprites.py` rebuilds the PNG strips for every `sprites.toml` under `assets/`; never edit or generate the exported PNGs directly.
 - "Free" does not mean CC0. Verify each pack's license before committing it.
 
 ## Out of scope (unless explicitly requested)

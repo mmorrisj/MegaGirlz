@@ -39,7 +39,7 @@ const SHOCKWAVE_SCENE: PackedScene = preload("res://scenes/vfx/shockwave.tscn")
 ## Seconds between pellets in a volley.
 @export var volley_gap: float = 0.35
 ## Where pellets leave the cannon, relative to its center, facing right.
-@export var muzzle_offset: Vector2 = Vector2(18, 6)
+@export var muzzle_offset: Vector2 = Vector2(20, -5)
 
 @export_group("Leap")
 @export var leap_speed: float = 380.0
@@ -94,6 +94,7 @@ func reset_fight() -> void:
 	_next_is_leap = false
 	_health.restore()
 	_visual.charge = 0.0
+	_visual.pose = &"idle"
 
 
 func _physics_process(delta: float) -> void:
@@ -125,6 +126,16 @@ func _physics_process(delta: float) -> void:
 			if was_airborne and is_on_floor() and velocity.y >= 0.0:
 				_land()
 	_visual.angry = is_angry()
+	_visual.pose = _pose()
+
+
+func _pose() -> StringName:
+	match state:
+		State.CHARGE, State.VOLLEY:
+			return &"charge"
+		State.LEAP:
+			return &"rise" if velocity.y < 0.0 else &"fall"
+	return &"idle"
 
 
 func rest_time_now() -> float:
@@ -185,6 +196,7 @@ func _fire() -> void:
 	pellet.direction = facing
 	pellet.position = global_position + Vector2(muzzle_offset.x * facing, muzzle_offset.y)
 	get_parent().add_child(pellet)
+	_visual.play_fire()
 	fired.emit(pellet)
 
 
