@@ -29,7 +29,7 @@ Side-scrolling, single-player 2D action platformer (Mega Man style) in **Godot 4
 
 The game is single player for now, but keep the input layer co-op ready so local co-op can be added later without a rewrite.
 
-- Each player slot is bound to a specific input device (keyboard or controller ID); today only slot 0 exists.
+- Each player slot is bound to specific input devices (keyboard and/or controller IDs); today only slot 0 exists, on the keyboard plus the first connected controller (`PlayerManager.bind_player_one`).
 - **Do not rely on default global input actions** (`ui_left`, etc.) for gameplay. They merge all devices. Use a per-player input layer that filters `InputEvent.device`, or generate per-player actions (e.g. `p1_move_left`).
 - Character control must be **decoupled from player identity**: a sister is controlled by whichever player slot is assigned to her. Swapping changes the assignment, never the character scene.
 - Drop-in/drop-out (a controller connecting or disconnecting mid-game) arrives with co-op.
