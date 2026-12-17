@@ -2,7 +2,7 @@ class_name BossArena
 extends Node2D
 ## A Mega Man style boss room inside a scrolling stage. When the active
 ## sister walks past the trigger, gates close on both sides, the camera
-## locks to the arena, the boss health bar appears, and the boss wakes up.
+## pans to frame the arena and stays there, the boss health bar appears, and the boss wakes up.
 ##
 ## A team wipe during the fight opens the room again and resets the boss, so
 ## the next attempt starts from the checkpoint outside. Beating the boss
@@ -28,12 +28,14 @@ var _saved_limits: Vector2i
 @onready var _gates: Array[ArenaGate] = [$LeftGate, $RightGate]
 @onready var _health_bar: BossHealthBar = $BossHealthBar
 @onready var _clear_banner: CanvasLayer = $ClearBanner
+@onready var _camera_pan: CameraLimitsPan = $CameraPan
 
 
 func _ready() -> void:
 	_trigger.body_entered.connect(_on_trigger_body_entered)
 	boss.defeated.connect(_on_boss_defeated)
 	party.team_respawned.connect(_on_team_respawned)
+	_camera_pan.camera = camera
 	_health_bar.health = boss.get_health()
 	_health_bar.hide()
 	_clear_banner.hide()
@@ -46,8 +48,7 @@ func _on_trigger_body_entered(body: Node2D) -> void:
 	for gate in _gates:
 		gate.close()
 	_saved_limits = Vector2i(camera.limit_left, camera.limit_right)
-	camera.limit_left = camera_left
-	camera.limit_right = camera_right
+	_camera_pan.pan_to(camera_left, camera_right)
 	_health_bar.show()
 	boss.start_fight()
 	fight_started.emit()
@@ -71,6 +72,5 @@ func _on_boss_defeated() -> void:
 func _open_room() -> void:
 	for gate in _gates:
 		gate.open()
-	camera.limit_left = _saved_limits.x
-	camera.limit_right = _saved_limits.y
+	_camera_pan.pan_to(_saved_limits.x, _saved_limits.y)
 	_health_bar.hide()
