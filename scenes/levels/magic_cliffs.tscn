@@ -27,6 +27,8 @@
 [ext_resource type="Resource" path="res://assets/audio/sfx/gate.tres" id="40_sfx_gate"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/stage_clear.tres" id="41_sfx_clear"]
 [ext_resource type="Script" path="res://scripts/systems/camera_limits_pan.gd" id="42_camera_pan"]
+[ext_resource type="Script" path="res://scripts/systems/room_camera.gd" id="44_room_camera"]
+[ext_resource type="Script" path="res://scripts/levels/camera_room.gd" id="45_camera_room"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="43_pixel_label"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_trigger"]
@@ -119,7 +121,7 @@ members = [NodePath("../Gigi"), NodePath("../Evie"), NodePath("../Lucy")]
 position = Vector2(240, 105)
 limit_left = 0
 limit_top = -30
-limit_right = 1700
+limit_right = 1128
 limit_bottom = 240
 script = ExtResource("9_v0nw6")
 
@@ -143,13 +145,10 @@ environment = ExtResource("23_glow")
 [node name="GuardianBot" parent="." instance=ExtResource("35_guardian_bot")]
 position = Vector2(1420, 96)
 
-[node name="BossArena" type="Node2D" parent="." node_paths=PackedStringArray("boss", "party", "camera")]
+[node name="BossArena" type="Node2D" parent="." node_paths=PackedStringArray("boss", "party")]
 script = ExtResource("36_boss_arena")
 boss = NodePath("../GuardianBot")
 party = NodePath("../Party")
-camera = NodePath("../Camera2D")
-camera_left = 996
-camera_right = 1476
 
 [node name="Trigger" type="Area2D" parent="BossArena"]
 position = Vector2(1180, 40)
@@ -190,9 +189,6 @@ text = "STAGE CLEAR"
 color = Color(2.2, 1.7, 0.8, 1)
 pixel_scale = 2
 
-[node name="CameraPan" type="Node" parent="BossArena"]
-script = ExtResource("42_camera_pan")
-
 [node name="Sounds" type="Node" parent="BossArena"]
 
 [node name="Gate" type="Node" parent="BossArena/Sounds"]
@@ -206,3 +202,25 @@ pitch_jitter = 0.0
 
 [connection signal="fight_started" from="BossArena" to="BossArena/Sounds/Gate" method="play"]
 [connection signal="cleared" from="BossArena" to="BossArena/Sounds/Clear" method="play"]
+
+[node name="RoomCamera" type="Node" parent="." node_paths=PackedStringArray("camera", "party")]
+script = ExtResource("44_room_camera")
+camera = NodePath("../Camera2D")
+party = NodePath("../Party")
+
+[node name="CameraPan" type="Node" parent="RoomCamera"]
+script = ExtResource("42_camera_pan")
+
+[node name="Cliffs" type="Node2D" parent="RoomCamera"]
+script = ExtResource("45_camera_room")
+area_left = -100
+area_right = 1128
+camera_left = 0
+camera_right = 1128
+
+[node name="BossRoom" type="Node2D" parent="RoomCamera"]
+script = ExtResource("45_camera_room")
+area_left = 1128
+area_right = 2000
+camera_left = 996
+camera_right = 1476
