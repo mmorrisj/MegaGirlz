@@ -4,6 +4,10 @@ extends SisterAbility
 ## when she lands. Attacking after an air jump starts a smash: she plunges
 ## straight down and hits the ground with a glowing shockwave.
 
+## Emitted on each air jump.
+signal air_jumped
+## Emitted when she starts plunging into a smash.
+signal plunged
 ## Emitted when a smash hits the ground.
 signal smashed
 
@@ -26,6 +30,11 @@ const SHOCKWAVE_SCENE: PackedScene = preload("res://scenes/vfx/shockwave.tscn")
 ## She holds the chop pose, frozen, this long after impact to sell the weight.
 @export var smash_recovery: float = 0.2
 @export var afterimage_brightness: float = 1.9
+
+@export_group("Sounds")
+@export var air_jump_sound: SfxRecipe = preload("res://assets/audio/sfx/air_jump.tres")
+@export var plunge_sound: SfxRecipe = preload("res://assets/audio/sfx/plunge.tres")
+@export var smash_sound: SfxRecipe = preload("res://assets/audio/sfx/smash.tres")
 
 var _air_jumps_left: int = 0
 ## True from an air jump until she lands: the window for a smash.
@@ -54,6 +63,9 @@ func _ready() -> void:
 	_hitbox.add_child(shape)
 	# The sister is still adding her children while this runs.
 	body.add_child.call_deferred(_hitbox)
+	add_sound(air_jumped, air_jump_sound)
+	add_sound(plunged, plunge_sound)
+	add_sound(smashed, smash_sound)
 
 
 func is_smashing() -> bool:
@@ -97,6 +109,7 @@ func try_air_jump() -> bool:
 	_used_air_jump = true
 	body.perform_jump(height_scale)
 	_spawn_puff()
+	air_jumped.emit()
 	return true
 
 
@@ -107,6 +120,7 @@ func try_attack() -> bool:
 	_afterimage_timer = 0.0
 	body.velocity = Vector2(0.0, smash_speed)
 	body.get_sprite().self_modulate = Color(1.1, 1.1, 1.1)
+	plunged.emit()
 	return true
 
 
