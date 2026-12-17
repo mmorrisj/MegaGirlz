@@ -26,6 +26,9 @@ enum AttackKind { GROUND, AIR, THROW }
 
 ## Identifies this sister: her outfit, sword slash, and swap beam use it.
 @export var signature_color: Color = Color.CYAN
+## Brightness of her robot visor and chest core (above 1.0 glows). They glow
+## in her signature color, mixed toward white so they read as lights.
+@export var robot_glow_brightness: float = 1.8
 ## Lightest hair shade; darker shades are derived from it. The boots share
 ## the hair colors in the base sprite.
 @export var hair_color: Color = Color(1.0, 0.663, 0.224)
@@ -114,6 +117,7 @@ var _abilities: Array[SisterAbility] = []
 @onready var _air_slash_hitbox: Area2D = $SquashPivot/Visual/AirSlashHitbox
 @onready var _slash_arc: SlashArc = $SquashPivot/Visual/SlashArc
 @onready var _hairstyle: SpriteOverlay = $SquashPivot/Visual/Hairstyle
+@onready var _robot_glow: SpriteOverlay = $SquashPivot/Visual/RobotGlow
 @onready var _thrower: ShurikenThrower = $SquashPivot/Visual/ShurikenThrower
 @onready var _health: HealthComponent = $Health
 @onready var _hurtbox: Hurtbox = $Hurtbox
@@ -123,6 +127,9 @@ func _ready() -> void:
 	_apply_palette()
 	_swap_beam.set_color(signature_color)
 	_slash_arc.set_color(signature_color)
+	var glow: Color = signature_color.lerp(Color.WHITE, 0.4) * robot_glow_brightness
+	glow.a = 1.0
+	_robot_glow.self_modulate = glow
 	if body_frames:
 		_sprite.sprite_frames = body_frames
 	_hairstyle.sprite_frames = hairstyle_frames

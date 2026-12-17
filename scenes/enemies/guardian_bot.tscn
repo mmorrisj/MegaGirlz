@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/guardian_bot.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/enemies/guardian_bot_visual.gd" id="2_visual"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="5_flash"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="6_hitbox"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="sfx_enemy_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/explosion.tres" id="sfx_explosion"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_shot.tres" id="sfx_enemy_shot"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/boss_leap.tres" id="sfx_boss_leap"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/boss_land.tres" id="sfx_boss_land"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(26, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(32, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sight"]
+size = Vector2(480, 200)
+
+[node name="GuardianBot" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_visual")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 16
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health = NodePath("../Health")
+invulnerable_time = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("6_hitbox")
+continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
+script = ExtResource("5_flash")
+health = NodePath("../Health")
+target = NodePath("../Visual")
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_sight")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Hit" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_enemy_hit")
+
+[node name="Explode" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_explosion")
+volume_db = 3.0
+
+[node name="Shot" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_enemy_shot")
+
+[node name="Leap" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_boss_leap")
+
+[node name="Land" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_boss_land")
+
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=2]
+[connection signal="defeated" from="." to="Sounds/Explode" method="play"]
+[connection signal="fired" from="." to="Sounds/Shot" method="play" unbinds=1]
+[connection signal="leapt" from="." to="Sounds/Leap" method="play"]
+[connection signal="landed" from="." to="Sounds/Land" method="play"]

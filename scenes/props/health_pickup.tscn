@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/props/health_pickup.gd" id="1_pickup"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/pickup.tres" id="sfx_pickup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
 size = Vector2(12, 12)
@@ -13,3 +15,11 @@ script = ExtResource("1_pickup")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_reach")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Chime" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_pickup")
+
+[connection signal="collected" from="." to="Sounds/Chime" method="play" unbinds=1]
