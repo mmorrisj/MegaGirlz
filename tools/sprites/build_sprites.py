@@ -1,13 +1,15 @@
-"""Builds the sisters' sprite sheets from the layered Aseprite source.
+"""Builds sprite sheets from layered Aseprite sources.
 
-The source file holds the shared body and each sister's own parts on separate
-layers. A recipe (TOML) lists which layers make up each exported sheet. For
+Each source file holds a character's parts on separate layers (the sisters'
+shared body and each sister's own parts; the boss and its glow). A recipe (TOML) lists which layers make up each exported sheet. For
 every sheet and every animation tag, this writes one horizontal PNG strip,
 <sheet dir>/<tag>.png, which the game's SpriteFrames resources point at.
 
 Usage (from the repository root):
-    python tools/sprites/build_sprites.py           # export all sheets
+    python tools/sprites/build_sprites.py           # export every recipe's sheets
     python tools/sprites/build_sprites.py --check   # fail if any sheet is stale
+
+Every assets/**/sprites.toml is a recipe; pass paths to build only some.
 
 Needs only the Python standard library (3.11+).
 """
@@ -28,6 +30,11 @@ from aseprite import AsepriteError, Image, Sprite, read  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RECIPE = REPO_ROOT / "assets" / "characters" / "sprites.toml"
+
+
+def all_recipes() -> list[Path]:
+    """Every recipe in the project: each assets/**/sprites.toml."""
+    return sorted((REPO_ROOT / "assets").rglob("sprites.toml"))
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
@@ -175,16 +182,17 @@ def build(recipe: Recipe, check: bool) -> list[Path]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("recipe", nargs="?", type=Path, default=DEFAULT_RECIPE)
+    parser.add_argument("recipes", nargs="*", type=Path, help="default: all recipes")
     parser.add_argument(
         "--check",
         action="store_true",
         help="only report sheets that differ from the source",
     )
     args = parser.parse_args(argv)
+    stale: list[Path] = []
     try:
-        recipe = load_recipe(args.recipe)
-        stale = build(recipe, args.check)
+        for path in args.recipes or all_recipes():
+            stale += build(load_recipe(path), args.check)
     except (AsepriteError, KeyError, OSError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -198,9 +206,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     for path in stale:
         print(f"wrote: {path.relative_to(REPO_ROOT)}")
-    print(
-        f"{len(stale)} sheet file(s) updated from {recipe.source.relative_to(REPO_ROOT)}."
-    )
+    print(f"{len(stale)} sheet file(s) updated.")
     return 0
 
 
