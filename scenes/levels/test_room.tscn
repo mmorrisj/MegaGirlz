@@ -1,20 +1,14 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://scenes/characters/sister.tscn" id="2_sister"]
+[ext_resource type="PackedScene" path="res://scenes/characters/gigi.tscn" id="sister_gigi"]
+[ext_resource type="PackedScene" path="res://scenes/characters/evie.tscn" id="sister_evie"]
+[ext_resource type="PackedScene" path="res://scenes/characters/lucy.tscn" id="sister_lucy"]
 [ext_resource type="Script" path="res://scripts/systems/shake_camera.gd" id="3_camera"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/bay_area/background.png" id="3_knmjg"]
 [ext_resource type="TileSet" path="res://assets/tiles/bay_area/bay_area_tileset.tres" id="4_asmw1"]
 [ext_resource type="Script" path="res://scripts/systems/party.gd" id="5_knmjg"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_bangs_frames.tres" id="20_bangs"]
-[ext_resource type="Script" path="res://scripts/components/abilities/dash_ability.gd" id="21_dash"]
-[ext_resource type="Script" path="res://scripts/components/abilities/double_jump_ability.gd" id="22_double_jump"]
 [ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="23_glow"]
-[ext_resource type="Script" path="res://scripts/components/abilities/slide_ability.gd" id="24_slide"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/gigi/gigi_frames.tres" id="25_gigi_frames"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_frames.tres" id="26_evie_frames"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="27_lucy_frames"]
 [ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="29_grapple_point"]
-[ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="28_grapple"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/patrol_bot.tscn" id="30_patrol_bot"]
 [ext_resource type="PackedScene" path="res://scenes/ui/health_hud.tscn" id="31_health_hud"]
 [ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="32_checkpoint"]
@@ -45,37 +39,14 @@ collision_enabled = false
 tile_map_data = PackedByteArray("AAAAAA8AAAADAAIAAAAAABAAAAABAAQAAAABAA8AAAAEAAIAAAABABAAAAABAAQAAAACAA8AAAADAAIAAAACABAAAAABAAQAAAADAA8AAAAEAAIAAAADABAAAAABAAQAAAAEAA8AAAADAAIAAAAEABAAAAABAAQAAAAFAA8AAAAEAAIAAAAFABAAAAABAAQAAAAGAA8AAAADAAIAAAAGABAAAAABAAQAAAAHAA8AAAAEAAIAAAAHABAAAAABAAQAAAAIAA8AAAADAAIAAAAIABAAAAABAAQAAAAJAA8AAAAEAAIAAAAJABAAAAABAAQAAAAKAA8AAAADAAIAAAAKABAAAAABAAQAAAALAA8AAAAEAAIAAAALABAAAAABAAQAAAAMAA8AAAADAAIAAAAMABAAAAABAAQAAAANAA8AAAAEAAIAAAANABAAAAABAAQAAAAOAA8AAAADAAIAAAAOABAAAAABAAQAAAAPAA8AAAAEAAIAAAAPABAAAAABAAQAAAAQAA8AAAADAAIAAAAQABAAAAABAAQAAAARAA8AAAAEAAIAAAARABAAAAABAAQAAAASAA8AAAADAAIAAAASABAAAAABAAQAAAATAA8AAAAEAAIAAAATABAAAAABAAQAAAAUAA8AAAADAAIAAAAUABAAAAABAAQAAAAVAA8AAAAEAAIAAAAVABAAAAABAAQAAAAWAA8AAAADAAIAAAAWABAAAAABAAQAAAAXAA8AAAAEAAIAAAAXABAAAAABAAQAAAAYAA8AAAADAAIAAAAYABAAAAABAAQAAAAZAA8AAAAEAAIAAAAZABAAAAABAAQAAAAaAA8AAAADAAIAAAAaABAAAAABAAQAAAAbAA8AAAAEAAIAAAAbABAAAAABAAQAAAAcAA8AAAADAAIAAAAcABAAAAABAAQAAAAdAA8AAAAEAAIAAAAdABAAAAABAAQAAAAAAAAAAAABAAIAAAABAAAAAAACAAIAAAAcAAAAAAABAAIAAAAdAAAAAAACAAIAAAAAAAEAAAABAAMAAAABAAEAAAACAAMAAAAcAAEAAAABAAMAAAAdAAEAAAACAAMAAAAAAAIAAAABAAIAAAABAAIAAAACAAIAAAAcAAIAAAABAAIAAAAdAAIAAAACAAIAAAAAAAMAAAABAAMAAAABAAMAAAACAAMAAAAcAAMAAAABAAMAAAAdAAMAAAACAAMAAAAAAAQAAAABAAIAAAABAAQAAAACAAIAAAAcAAQAAAABAAIAAAAdAAQAAAACAAIAAAAAAAUAAAABAAMAAAABAAUAAAACAAMAAAAcAAUAAAABAAMAAAAdAAUAAAACAAMAAAAAAAYAAAABAAIAAAABAAYAAAACAAIAAAAcAAYAAAABAAIAAAAdAAYAAAACAAIAAAAAAAcAAAABAAMAAAABAAcAAAACAAMAAAAcAAcAAAABAAMAAAAdAAcAAAACAAMAAAAAAAgAAAABAAIAAAABAAgAAAACAAIAAAAcAAgAAAABAAIAAAAdAAgAAAACAAIAAAAAAAkAAAABAAMAAAABAAkAAAACAAMAAAAcAAkAAAABAAMAAAAdAAkAAAACAAMAAAAAAAoAAAABAAIAAAABAAoAAAACAAIAAAAcAAoAAAABAAIAAAAdAAoAAAACAAIAAAAAAAsAAAABAAMAAAABAAsAAAACAAMAAAAcAAsAAAABAAMAAAAdAAsAAAACAAMAAAAAAAwAAAABAAIAAAABAAwAAAACAAIAAAAcAAwAAAABAAIAAAAdAAwAAAACAAIAAAAAAA0AAAABAAMAAAABAA0AAAACAAMAAAAcAA0AAAABAAMAAAAdAA0AAAACAAMAAAAAAA4AAAABAAIAAAABAA4AAAACAAIAAAAcAA4AAAABAAIAAAAdAA4AAAACAAIAAAAIAAwA//////////8JAAwA//////////8KAAwA//////////8LAAwA//////////8MAAwA//////////8QAAkAAAADAAIAAAARAAkAAAAEAAIAAAASAAkAAAADAAIAAAATAAkAAAAEAAIAAAAUAAkAAAADAAIAAAAYAA0AAAABAAMAAAAZAA0AAAACAAMAAAAYAA4AAAABAAIAAAAZAA4AAAACAAIAAAAIAAsAAAADAAIAAAAJAAsAAAAEAAIAAAAKAAsAAAADAAIAAAALAAsAAAAEAAIAAAAMAAsAAAADAAIAAAA=")
 tile_set = ExtResource("4_asmw1")
 
-[node name="Gigi" parent="." unique_id=2109402592 instance=ExtResource("2_sister")]
+[node name="Gigi" parent="." unique_id=2109402592 instance=ExtResource("sister_gigi")]
 position = Vector2(80, 220)
-signature_color = Color(0.2, 0.95, 1, 1)
-hair_color = Color(1, 0.8, 0.35, 1)
-body_frames = ExtResource("25_gigi_frames")
 
-[node name="Dash" type="Node" parent="Gigi" unique_id=1650628175]
-script = ExtResource("21_dash")
-
-[node name="Evie" parent="." unique_id=246288849 instance=ExtResource("2_sister")]
+[node name="Evie" parent="." unique_id=246288849 instance=ExtResource("sister_evie")]
 position = Vector2(80, 220)
-signature_color = Color(1, 0.3, 0.8, 1)
-hair_color = Color(0.6, 0.38, 0.2, 1)
-hairstyle_frames = ExtResource("20_bangs")
-weapon = 1
-body_frames = ExtResource("26_evie_frames")
 
-[node name="Slide" type="Node" parent="Evie" unique_id=37754573]
-script = ExtResource("24_slide")
-
-[node name="Lucy" parent="." unique_id=500803158 instance=ExtResource("2_sister")]
+[node name="Lucy" parent="." unique_id=500803158 instance=ExtResource("sister_lucy")]
 position = Vector2(80, 220)
-signature_color = Color(1, 0.64, 0, 1)
-hair_color = Color(0.4, 0.24, 0.14, 1)
-body_frames = ExtResource("27_lucy_frames")
-
-[node name="Grapple" type="Node" parent="Lucy"]
-script = ExtResource("28_grapple")
-
-[node name="DoubleJump" type="Node" parent="Lucy" unique_id=745890674]
-script = ExtResource("22_double_jump")
 
 [node name="GrapplePointLeft" parent="." instance=ExtResource("29_grapple_point")]
 position = Vector2(96, 40)

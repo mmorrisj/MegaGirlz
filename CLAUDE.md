@@ -22,7 +22,8 @@ Side-scrolling, single-player 2D action platformer (Mega Man style) in **Godot 4
 - Use **signals** for decoupled communication. Avoid `get_node` paths reaching up or across the tree.
 - Use autoloads sparingly, only for true global systems (e.g. `PlayerManager` for device-to-player assignment).
 - Use `@export` for tunable values so they can be adjusted in the editor.
-- Keep scenes and scripts paired by name: `scenes/characters/gigi.tscn` ↔ `scripts/characters/gigi.gd`.
+- Keep scenes and scripts paired by name: `scenes/enemies/patrol_bot.tscn` ↔ `scripts/enemies/patrol_bot.gd`.
+- Each sister is her own scene inheriting `scenes/characters/sister.tscn` (`gigi.tscn`, `evie.tscn`, `lucy.tscn`): it sets her colors, look, weapon and abilities. They share `sister.gd`; give a sister her own script only for behavior the others don't have. Levels place these scenes and set only their position.
 
 ## Input (keep co-op possible)
 
