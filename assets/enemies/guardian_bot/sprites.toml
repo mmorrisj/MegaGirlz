@@ -1,0 +1,24 @@
+# Which layers of guardian_bot.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# "body" is the boss itself. "stripes" (shoulder stripes) and "glow" (visor,
+# chest core, cannon) are drawn white and tinted in game: the stripes turn
+# red when it gets angry, and the glow takes its eye color, brightening as a
+# volley charges.
+
+source = "guardian_bot.aseprite"
+
+[[sheet]]
+name = "Body"
+dir = "body"
+layers = ["body"]
+
+[[sheet]]
+name = "Shoulder stripes (tinted overlay)"
+dir = "stripes"
+layers = ["stripes"]
+
+[[sheet]]
+name = "Visor, core and cannon glow (emissive overlay)"
+dir = "glow"
+layers = ["glow"]

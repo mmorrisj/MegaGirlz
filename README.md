@@ -90,8 +90,18 @@ All three sisters come from one layered source file, `assets/characters/sisters.
 
 **Workflow:**
 1. Edit `sisters.aseprite` in Aseprite. Toggle layer visibility to preview one sister; visibility does not affect the export.
-2. Save, then from the repo root run `python tools/sprites/build_sprites.py` (Python 3.11+, standard library only). It rewrites the PNG strips in `assets/characters/`.
+2. Save, then from the repo root run `python tools/sprites/build_sprites.py` (Python 3.11+, standard library only). It rewrites the PNG strips of every recipe (each `sprites.toml` under `assets/`) whose pixels changed.
 3. Commit the `.aseprite` file and the PNGs together.
+
+### Boss sprites
+
+The Magic Cliffs boss (the Guardian) uses the same pipeline: `assets/enemies/guardian_bot/guardian_bot.aseprite` with its own `sprites.toml`. 48×48 frames, facing right, feet on the bottom row. Tags: `idle`, `charge`, `fire` (recoil and muzzle flash, played once per shot), `rise` and `fall` (the leap). Layers:
+
+| Layer | What it holds |
+|---|---|
+| `body` | The robot itself |
+| `stripes` | Shoulder stripes, white in the file; tinted grey, or red once it gets angry |
+| `glow` | Visor, chest core and cannon muzzle, white in the file; tinted with its eye color and brightened while a volley charges |
 
 Never edit the exported PNGs by hand; the next build overwrites them. `python -m unittest discover -s tools/sprites` (also run in CI) fails if any PNG no longer matches the source. Keep pixels fully opaque or fully transparent, layers at Normal blend and 100% opacity, and the sprite in RGB color mode; the script stops with an error otherwise.
 

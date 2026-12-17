@@ -1,16 +1,18 @@
 class_name GuardianBotVisual
 extends Node2D
-## Placeholder art for the Magic Cliffs boss, drawn in code until real
-## sprites exist: a hulking robot with a wide visor and an arm cannon. Faces
+## The Magic Cliffs boss's look, from its sprite sheets
+## (assets/enemies/guardian_bot, built from guardian_bot.aseprite). Faces
 ## right; the boss flips it with scale.x. Its origin is the body's center,
 ## 16 px above the ground.
+##
+## Two overlays follow the body's animation and are drawn white in the
+## source so they can be tinted here: the shoulder stripes (red once it gets
+## angry) and the glow (visor, chest core and cannon, in its eye color,
+## brightening while a volley charges).
 
-@export var body_color: Color = Color(0.36, 0.42, 0.5)
-@export var shade_color: Color = Color(0.2, 0.23, 0.3)
-@export var outline_color: Color = Color(0.07, 0.07, 0.1)
-## Shoulder stripes once it gets angry.
-@export var angry_color: Color = Color(0.75, 0.2, 0.18)
-## Above 1.0 so the visor glows with HDR glow.
+@export var stripe_color: Color = Color(0.24, 0.27, 0.36)
+@export var angry_color: Color = Color(0.85, 0.2, 0.17)
+## Above 1.0 so the glow blooms with HDR glow.
 @export var eye_color: Color = Color(2.6, 0.9, 0.35)
 @export var charge_brightness: float = 1.8
 
@@ -19,45 +21,52 @@ var charge: float = 0.0:
 	set(value):
 		if not is_equal_approx(value, charge):
 			charge = value
-			queue_redraw()
+			_update_tints()
 
 var angry: bool = false:
 	set(value):
 		if value != angry:
 			angry = value
-			queue_redraw()
+			_update_tints()
+
+## The looping pose: idle, charge, rise or fall. A shot plays "fire" once
+## over it, then the pose resumes.
+var pose: StringName = &"idle":
+	set(value):
+		if value == pose:
+			return
+		pose = value
+		if is_node_ready() and not _is_firing():
+			_body.play(pose)
+
+@onready var _body: AnimatedSprite2D = $Body
+@onready var _stripes: AnimatedSprite2D = $Stripes
+@onready var _glow: AnimatedSprite2D = $Glow
 
 
-func _draw() -> void:
-	# Legs.
-	_box(-11, 7, 8, 9, shade_color)
-	_box(3, 7, 8, 9, shade_color)
-	# Torso.
-	_box(-14, -10, 28, 19, body_color)
-	_rect(-12, 5, 24, 2, shade_color)
-	# Shoulder stripes.
-	var stripe: Color = angry_color if angry else shade_color
-	_rect(-12, -8, 5, 2, stripe)
-	_rect(7, -8, 5, 2, stripe)
-	# Head and visor.
-	_box(-8, -18, 16, 9, body_color)
-	var eye: Color = eye_color * (1.0 + charge * charge_brightness)
-	eye.a = 1.0
-	_rect(-4, -15, 11, 3, outline_color)
-	_rect(-3, -14, 9, 1, eye)
-	# Chest core, same glow as the visor.
-	_rect(-3, -4, 4, 4, outline_color)
-	_rect(-2, -3, 2, 2, eye)
-	# Arm cannon.
-	_box(10, 2, 10, 7, shade_color)
-	_rect(19, 4, 1, 3, eye)
+func _ready() -> void:
+	_body.animation_finished.connect(func() -> void: _body.play(pose))
+	_body.play(pose)
+	_update_tints()
 
 
-## Filled rectangle with a 1 px outline around it.
-func _box(x: int, y: int, w: int, h: int, color: Color) -> void:
-	_rect(x - 1, y - 1, w + 2, h + 2, outline_color)
-	_rect(x, y, w, h, color)
+func get_body() -> AnimatedSprite2D:
+	return _body
 
 
-func _rect(x: int, y: int, w: int, h: int, color: Color) -> void:
-	draw_rect(Rect2(x, y, w, h), color)
+## Plays the recoil and muzzle flash of one shot.
+func play_fire() -> void:
+	_body.play(&"fire")
+
+
+func _is_firing() -> bool:
+	return _body.animation == &"fire" and _body.is_playing()
+
+
+func _update_tints() -> void:
+	if not is_node_ready():
+		return
+	_stripes.self_modulate = angry_color if angry else stripe_color
+	var glow: Color = eye_color * (1.0 + charge * charge_brightness)
+	glow.a = 1.0
+	_glow.self_modulate = glow

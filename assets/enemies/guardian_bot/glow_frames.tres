@@ -1,0 +1,105 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/guardian_bot/glow/idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/guardian_bot/glow/charge.png" id="charge"]
+[ext_resource type="Texture2D" path="res://assets/enemies/guardian_bot/glow/fire.png" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/enemies/guardian_bot/glow/rise.png" id="rise"]
+[ext_resource type="Texture2D" path="res://assets/enemies/guardian_bot/glow/fall.png" id="fall"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("idle")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("idle")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="charge_0"]
+atlas = ExtResource("charge")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="charge_1"]
+atlas = ExtResource("charge")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="fire_0"]
+atlas = ExtResource("fire")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="fire_1"]
+atlas = ExtResource("fire")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="rise_0"]
+atlas = ExtResource("rise")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="fall_0"]
+atlas = ExtResource("fall")
+region = Rect2(0, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("charge_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_1")
+}],
+"loop": true,
+"name": &"charge",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fire_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fire_1")
+}],
+"loop": false,
+"name": &"fire",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("rise_0")
+}],
+"loop": false,
+"name": &"rise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fall_0")
+}],
+"loop": false,
+"name": &"fall",
+"speed": 5.0
+}]
