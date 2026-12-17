@@ -47,7 +47,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 1. One sister running, jumping, and shooting in a test room, with keyboard input and placeholder CC0 art.
 2. Game feel pass on the basics: screen shake, muzzle flash, shot impact sparks, jump and land squash and stretch.
 3. Sister swapping: three sisters, instant swap with a beam flash, per-sister palettes.
-4. Controller support for the single player (auto-detect the first connected controller).
+4. Controller support for the single player (auto-detect the first connected controller). (Done: player 1 plays on the keyboard and the first connected controller at the same time; plugging one in or out rebinds it.)
 5. Camera: horizontal scrolling sections and fixed-screen rooms with transitions. (Done: a level's `RoomCamera` holds `CameraRoom` nodes; walking from one room into the next freezes the game, scrolls the screen and walks her in, Mega Man style. Magic Cliffs scrolls up to the boss door, then scrolls over to the one-screen boss room. Vertical rooms come later.)
 6. Visual pass: HDR glow, one dynamic light, parallax background. (Done: glow on slashes, beams, afterimages, sparks, and shuriken, which also carry a light. Desktop only; the web build has no glow.)
 7. One enemy type (with hit flash and hit-stop) and each sister's signature ability. (Done: the patrol bot, placeholder art drawn in code; every sister attack damages it through reusable `Hitbox`, `Hurtbox`, and `HealthComponent` nodes.)
@@ -143,7 +143,7 @@ CREDITS.md
 2. Clone the repo and open `project.godot` in Godot.
 3. Press F5 to run. The entry scene is `scenes/levels/magic_cliffs.tscn`, a horizontal scrolling stage with parallax layers. `scenes/levels/test_room.tscn` is a single-screen room for testing mechanics (open it and press F6).
 
-Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, overhead slash in the air; Evie: throws shuriken, up to 3 in flight), ability **Shift/L** (Gigi: dash, once per jump in the air; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point (it glows brighter and pulses when she can catch it), left/right to pump, let go to fly off. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), swap sister **E/O** (next) and **Q/U** (previous). Controller bindings: A jump, X attack, B ability, RB/LB swap.
+Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, overhead slash in the air; Evie: throws shuriken, up to 3 in flight), ability **Shift/L** (Gigi: dash, once per jump in the air; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point (it glows brighter and pulses when she can catch it), left/right to pump, let go to fly off. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), swap sister **E/O** (next) and **Q/U** (previous). Controller (the first one connected works alongside the keyboard, and is picked up when plugged in mid-game): left stick or D-pad move, A jump, X attack, B ability, RB/LB swap (Xbox names; the same positions on other pads).
 
 Movement feel is tuned through `@export` values on the `Sister` node (Inspector panel): run speed, jump height, time to apex, coyote time, jump buffer, max shots.
 

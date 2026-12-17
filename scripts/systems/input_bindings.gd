@@ -47,6 +47,12 @@ static func bind_keyboard(player_index: int) -> void:
 ## Binds a player slot to one joypad, replacing any previous bindings.
 static func bind_joypad(player_index: int, device: int) -> void:
 	_reset_actions(player_index)
+	add_joypad(player_index, device)
+
+
+## Adds one joypad to a player slot's existing bindings, so the slot answers
+## to it as well (e.g. the keyboard and a controller for player 1).
+static func add_joypad(player_index: int, device: int) -> void:
 	_add_joy_axis(player_index, MOVE_LEFT, device, JOY_AXIS_LEFT_X, -1.0)
 	_add_joy_axis(player_index, MOVE_RIGHT, device, JOY_AXIS_LEFT_X, 1.0)
 	_add_joy_button(player_index, MOVE_LEFT, device, JOY_BUTTON_DPAD_LEFT)
