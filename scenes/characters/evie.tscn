@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/sister.tscn" id="1_sister"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_bangs_frames.tres" id="3_bangs"]
+[ext_resource type="Script" path="res://scripts/components/abilities/slide_ability.gd" id="4_slide"]
+
+[node name="Evie" instance=ExtResource("1_sister")]
+signature_color = Color(1, 0.3, 0.8, 1)
+hair_color = Color(0.6, 0.38, 0.2, 1)
+hairstyle_frames = ExtResource("3_bangs")
+weapon = 1
+body_frames = ExtResource("2_frames")
+
+[node name="Slide" type="Node" parent="."]
+script = ExtResource("4_slide")

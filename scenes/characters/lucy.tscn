@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/sister.tscn" id="1_sister"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="3_grapple"]
+[ext_resource type="Script" path="res://scripts/components/abilities/double_jump_ability.gd" id="4_double_jump"]
+
+[node name="Lucy" instance=ExtResource("1_sister")]
+signature_color = Color(1, 0.64, 0, 1)
+hair_color = Color(0.4, 0.24, 0.14, 1)
+body_frames = ExtResource("2_frames")
+
+[node name="Grapple" type="Node" parent="."]
+script = ExtResource("3_grapple")
+
+[node name="DoubleJump" type="Node" parent="."]
+script = ExtResource("4_double_jump")
