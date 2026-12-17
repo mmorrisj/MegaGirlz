@@ -84,8 +84,10 @@ func reset() -> void:
 	if is_instance_valid(_room):
 		_room.queue_free()
 	_room = null
-	# A hit-stop still running must not slow down the next test.
+	# A hit-stop still running must not slow down the next test, and a room
+	# transition cut short must not leave the game paused.
 	Engine.time_scale = 1.0
+	tree.paused = false
 	await physics_frames(2)
 
 

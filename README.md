@@ -48,7 +48,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 2. Game feel pass on the basics: screen shake, muzzle flash, shot impact sparks, jump and land squash and stretch.
 3. Sister swapping: three sisters, instant swap with a beam flash, per-sister palettes.
 4. Controller support for the single player (auto-detect the first connected controller).
-5. Camera: horizontal scrolling sections (done in the Magic Cliffs stage) and fixed-screen rooms with transitions.
+5. Camera: horizontal scrolling sections and fixed-screen rooms with transitions. (Done: a level's `RoomCamera` holds `CameraRoom` nodes; walking from one room into the next freezes the game, scrolls the screen and walks her in, Mega Man style. Magic Cliffs scrolls up to the boss door, then scrolls over to the one-screen boss room. Vertical rooms come later.)
 6. Visual pass: HDR glow, one dynamic light, parallax background. (Done: glow on slashes, beams, afterimages, sparks, and shuriken, which also carry a light. Desktop only; the web build has no glow.)
 7. One enemy type (with hit flash and hit-stop) and each sister's signature ability. (Done: the patrol bot, placeholder art drawn in code; every sister attack damages it through reusable `Hitbox`, `Hurtbox`, and `HealthComponent` nodes.)
 

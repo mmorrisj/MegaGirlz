@@ -37,6 +37,7 @@ The game is single player for now, but keep the input layer co-op ready so local
 ## Camera
 
 - Single `Camera2D`, Mega Man style: fixed-screen rooms and horizontal scrolling sections (`CameraFollow` keeps the active sister centered, in whole pixels, within the camera limits). No free zoom (non-integer zoom makes pixel art shimmer). No split-screen.
+- Rooms: a level's `RoomCamera` owns the camera limits through its `CameraRoom` children (each an x range plus the limits to use there). Crossing into another room freezes the game and scrolls; a teleport cuts. Don't set camera limits from gameplay code.
 - Backgrounds are layered `Parallax2D` nodes; farther layers get a smaller `scroll_scale`.
 - If co-op is added, players who fall behind are handled by a catch-up rule (teleport or bubble respawn), not by zooming out.
 

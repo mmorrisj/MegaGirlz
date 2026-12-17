@@ -18,14 +18,6 @@ func _at_arena(ctx: TestContext) -> Array:
 	return [level, gigi, level.get_node("BossArena"), level.get_node("GuardianBot")]
 
 
-func _until_pan_done(ctx: TestContext, arena: BossArena) -> void:
-	var pan: CameraLimitsPan = arena.get_node("CameraPan")
-	for i in 300:
-		if not pan.is_panning():
-			return
-		await ctx.physics_frames(1)
-
-
 func _enter(ctx: TestContext) -> void:
 	await ctx.tap_key(KEY_D, 25)
 	await ctx.physics_frames(2)
@@ -43,17 +35,13 @@ func test_boss_sleeps_until_the_fight(ctx: TestContext) -> void:
 
 func test_walking_in_seals_the_room(ctx: TestContext) -> void:
 	var setup: Array = await _at_arena(ctx)
-	var level: Node = setup[0]
 	var gigi: Sister = setup[1]
 	var arena: BossArena = setup[2]
 	var boss: GuardianBot = setup[3]
-	var camera: Camera2D = level.get_node("Camera2D")
 	await _enter(ctx)
 	ctx.check(arena.state == BossArena.State.FIGHTING, "Crossing the trigger should start the fight")
 	ctx.check(boss.state != GuardianBot.State.DORMANT, "The boss should wake up")
 	ctx.check(arena.get_node("LeftGate").is_closed() and arena.get_node("RightGate").is_closed(), "Both gates should close")
-	await _until_pan_done(ctx, arena)
-	ctx.check(camera.limit_left == arena.camera_left and camera.limit_right == arena.camera_right, "The camera should lock to the room")
 	ctx.check(arena.get_node("BossHealthBar").visible, "The boss health bar should appear")
 	# She can't walk back out.
 	await ctx.tap_key(KEY_A, 60)
@@ -98,19 +86,14 @@ func test_boss_gets_angry_at_half_health(ctx: TestContext) -> void:
 
 func test_beating_the_boss_clears_the_stage(ctx: TestContext) -> void:
 	var setup: Array = await _at_arena(ctx)
-	var level: Node = setup[0]
 	var arena: BossArena = setup[2]
 	var boss: GuardianBot = setup[3]
-	var camera: Camera2D = level.get_node("Camera2D")
-	var limit_right: int = camera.limit_right
 	await _enter(ctx)
 	boss.get_health().take_damage(boss.get_health().max_health)
 	await ctx.physics_frames(3)
-	await _until_pan_done(ctx, arena)
 	ctx.check(not is_instance_valid(boss), "The boss should be destroyed")
 	ctx.check(arena.state == BossArena.State.CLEARED, "The stage should be clear")
 	ctx.check(not arena.get_node("LeftGate").is_closed() and not arena.get_node("RightGate").is_closed(), "The gates should open")
-	ctx.check(camera.limit_right == limit_right, "The camera should be free again")
 	ctx.check(arena.get_node("ClearBanner").visible, "It should say Stage Clear")
 	var label: PixelLabel = arena.get_node("ClearBanner/Label")
 	ctx.check(label.text == "STAGE CLEAR" and label.pixel_scale >= 1, "The banner should use the pixel font")
@@ -173,48 +156,3 @@ func test_hits_flash_the_boss_sprite(ctx: TestContext) -> void:
 	boss.get_node("Hurtbox").receive_hit(1, Vector2.ZERO)
 	ctx.check(body.self_modulate.r > 1.5, "A hit should flash the boss sprite")
 
-
-## Where the view is centered, leaving out screen shake (camera offset).
-func _view_x(camera: Camera2D) -> float:
-	return camera.get_screen_center_position().x - camera.offset.x
-
-
-## The largest move of the view between two physics frames over `frames`.
-func _biggest_camera_step(ctx: TestContext, camera: Camera2D, frames: int) -> float:
-	var last: float = _view_x(camera)
-	var biggest: float = 0.0
-	for i in frames:
-		await ctx.physics_frames(1)
-		var now: float = _view_x(camera)
-		biggest = maxf(biggest, absf(now - last))
-		last = now
-	return biggest
-
-
-func test_camera_pans_into_and_out_of_the_room(ctx: TestContext) -> void:
-	var setup: Array = await _at_arena(ctx)
-	var level: Node = setup[0]
-	var gigi: Sister = setup[1]
-	var arena: BossArena = setup[2]
-	var boss: GuardianBot = setup[3]
-	var camera: Camera2D = level.get_node("Camera2D")
-	var limit_right: int = camera.limit_right
-	ctx.press_key(KEY_D)
-	var step_in: float = await _biggest_camera_step(ctx, camera, 25)
-	ctx.release_key(KEY_D)
-	step_in = maxf(step_in, await _biggest_camera_step(ctx, camera, 30))
-	ctx.check(arena.state == BossArena.State.FIGHTING, "The fight should have started")
-	ctx.check(step_in <= 8.0, "Locking the room should pan, not jump (biggest step %.0f px)" % step_in)
-	ctx.check(camera.limit_left == arena.camera_left and camera.limit_right == arena.camera_right,
-		"The pan should end on the room's limits")
-	# Win standing near the right edge, far from where the open camera wants
-	# to be: unlocking used to jump the view there in one frame.
-	gigi.global_position = Vector2(1440, 90)
-	await ctx.physics_frames(10)
-	boss.get_health().take_damage(boss.get_health().max_health)
-	var step_out: float = await _biggest_camera_step(ctx, camera, 60)
-	ctx.check(step_out <= 8.0, "Unlocking should pan too (biggest step %.0f px)" % step_out)
-	await _until_pan_done(ctx, arena)
-	ctx.check(camera.limit_right == limit_right, "The stage's own limits should come back")
-	ctx.check(absf(_view_x(camera) - gigi.global_position.x) <= 1.0,
-		"The camera should end up following her again")
