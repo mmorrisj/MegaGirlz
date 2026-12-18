@@ -31,7 +31,7 @@ func _ready() -> void:
 	hide()
 
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var input: PlayerInput = PlayerManager.get_input(0)
 	if not enabled or input == null or not input.is_pause_just_pressed():
 		return

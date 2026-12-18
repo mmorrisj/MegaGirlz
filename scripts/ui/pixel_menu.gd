@@ -51,7 +51,9 @@ func _ready() -> void:
 	_refresh()
 
 
-func _process(_delta: float) -> void:
+## Reads input on physics ticks, like gameplay, so a press is never missed
+## when several ticks run between two rendered frames.
+func _physics_process(_delta: float) -> void:
 	if input == null or not is_visible_in_tree() or options.is_empty():
 		_confirming = false
 		return
