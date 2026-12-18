@@ -41,3 +41,11 @@ textures/canvas_textures/default_texture_filter=0
 2d/snap/snap_2d_transforms_to_pixel=true
 viewport/hdr_2d=true
 environment/defaults/default_clear_color=Color(0.859, 0.255, 0.38, 1)
+
+[editor]
+
+; Ship scenes as text, as they are tested. The text-to-binary conversion on
+; export dropped some @export values set in scenes (PixelMenu options), with
+; no error. CI runs the tests against the exported pack to catch that kind
+; of export-only break.
+export/convert_text_resources_to_binary=false

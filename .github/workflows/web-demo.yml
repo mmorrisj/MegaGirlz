@@ -57,7 +57,11 @@ jobs:
         run: ${{ env.GODOT }} --headless --import --path .
 
       - name: Run tests
-        run: ${{ env.GODOT }} --headless --path . -s res://tests/run_tests.gd
+        run: |
+          set -o pipefail
+          ${{ env.GODOT }} --headless --path . -s res://tests/run_tests.gd | tee test-output.txt
+          # A run that quits early (e.g. a menu's QUIT) exits 0 without a summary.
+          grep -qE "^[0-9]+ tests, 0 failed" test-output.txt
 
       - name: Export web build
         run: |

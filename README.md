@@ -58,7 +58,7 @@ Abilities are not designed yet. They will be tuned to fit each sister's personal
 - Bosses, more stages, stage select (a second enemy is in: the turret bot, which charges and fires slow pellets; Magic Cliffs now ends in a boss room on the bridge and tree island: walking in seals the gates and wakes the Guardian, which alternates pellet volleys with leaps and gets faster below half health; a team wipe resets the fight, and beating it shows Stage clear)
 - Commissioned sister sprites
 - Audio (sound effects started: each is an `SfxRecipe` in `assets/audio/sfx/`, a few sfxr-style numbers synthesized in code, so there are no audio files to license and every sound is tunable in the Inspector; an `SfxPlayer` node plays one when a signal fires), music, save state. Menus started: the game opens on a title screen (`scenes/main.tscn` is the entry point: `Main` shows the title or a stage), pause opens a menu over the stage (resume, restart stage, quit to title), and clearing the stage returns to the title
-- Export builds (desktop first; web is lower priority because the web build uses the Compatibility renderer, which does not support HDR 2D glow)
+- ~~Export builds~~ Done for desktop: see [Desktop builds](#desktop-builds). (The web build exists too, but it uses the Compatibility renderer, which has no HDR 2D glow.)
 
 ## Assets and licensing
 
@@ -146,6 +146,21 @@ CREDITS.md
 Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, overhead slash in the air; Evie: throws shuriken, up to 3 in flight), ability **Shift/L** (Gigi: dash, once per jump in the air; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point (it glows brighter and pulses when she can catch it), left/right to pump, let go to fly off. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), swap sister **E/O** (next) and **Q/U** (previous), pause **Esc/Enter**; in menus, **W/S** or **up/down** move and jump chooses. Controller (the first one connected works alongside the keyboard, and is picked up when plugged in mid-game): left stick or D-pad move, A jump, X attack, B ability, RB/LB swap, Start pause (Xbox names; the same positions on other pads).
 
 Movement feel is tuned through `@export` values on the `Sister` node (Inspector panel): run speed, jump height, time to apex, coyote time, jump buffer, max shots.
+
+## Desktop builds
+
+Every push and pull request runs the **Desktop builds** workflow, which exports a Windows and a Linux build and uploads them to the run. To play one: open the repo's **Actions** tab, pick the latest **Desktop builds** run, and download **MegaGirlz-windows** or **MegaGirlz-linux** under *Artifacts* (kept for 14 days). Each is a single file with the game inside: unzip and run `MegaGirlz.exe`, or `chmod +x MegaGirlz.x86_64` and run that.
+
+The builds are unsigned, so Windows SmartScreen may warn on first launch ("More info", then "Run anyway").
+
+To export locally, install the 4.7.2 export templates (Editor > Manage Export Templates), then use Project > Export, or from the command line:
+
+```
+godot --headless --path . --export-release "Windows Desktop" build/windows/MegaGirlz.exe
+godot --headless --path . --export-release "Linux" build/linux/MegaGirlz.x86_64
+```
+
+The workflow also runs the whole test suite against the exported game data (the "Test pack" preset), because an export can break things the editor doesn't: Godot's text-to-binary scene conversion silently dropped the menus' options once, so it is turned off in `project.godot`.
 
 ## Running tests
 
