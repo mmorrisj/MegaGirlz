@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_label"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_menu.gd" id="3_menu"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_pause")
+
+[node name="Dim" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Title" type="Node2D" parent="."]
+position = Vector2(240, 84)
+script = ExtResource("2_label")
+text = "PAUSED"
+color = Color(1.6, 1.9, 2.4, 1)
+pixel_scale = 3
+
+[node name="Menu" type="Node2D" parent="."]
+position = Vector2(240, 132)
+script = ExtResource("3_menu")
+options = PackedStringArray("RESUME", "RESTART STAGE", "QUIT TO TITLE")
+pixel_scale = 2

@@ -34,9 +34,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_trigger"]
 size = Vector2(32, 160)
 
-[node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party")]
+[node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "boss_arena")]
 script = ExtResource("1_88ina")
 party = NodePath("Party")
+boss_arena = NodePath("BossArena")
 
 [node name="Background" type="Node2D" parent="." unique_id=877325699]
 

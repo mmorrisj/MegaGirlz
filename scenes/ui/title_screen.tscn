@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_label"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_menu.gd" id="3_menu"]
+[ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="4_glow"]
+
+[node name="TitleScreen" type="Node2D"]
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.05, 0.06, 0.12, 1)
+
+[node name="Title" type="Node2D" parent="."]
+position = Vector2(240, 72)
+script = ExtResource("2_label")
+text = "MEGAGIRLZ"
+color = Color(1.6, 1.9, 2.4, 1)
+pixel_scale = 4
+
+[node name="GigiStripe" type="ColorRect" parent="."]
+offset_left = 174.0
+offset_top = 108.0
+offset_right = 214.0
+offset_bottom = 111.0
+color = Color(0.36, 1.71, 1.8, 1)
+
+[node name="EvieStripe" type="ColorRect" parent="."]
+offset_left = 220.0
+offset_top = 108.0
+offset_right = 260.0
+offset_bottom = 111.0
+color = Color(1.8, 0.54, 1.44, 1)
+
+[node name="LucyStripe" type="ColorRect" parent="."]
+offset_left = 266.0
+offset_top = 108.0
+offset_right = 306.0
+offset_bottom = 111.0
+color = Color(1.8, 1.15, 0, 1)
+
+[node name="Menu" type="Node2D" parent="."]
+position = Vector2(240, 160)
+script = ExtResource("3_menu")
+options = PackedStringArray("START", "QUIT")
+pixel_scale = 2
+
+[node name="Hint" type="Node2D" parent="."]
+position = Vector2(240, 248)
+script = ExtResource("2_label")
+text = "JUMP TO SELECT"
+color = Color(0.45, 0.48, 0.58, 1)
+shadow_color = Color(0, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("4_glow")
