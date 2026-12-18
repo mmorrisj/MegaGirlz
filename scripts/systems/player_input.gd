@@ -15,6 +15,9 @@ var _attack: StringName
 var _swap_next: StringName
 var _swap_prev: StringName
 var _ability: StringName
+var _move_up: StringName
+var _move_down: StringName
+var _pause: StringName
 
 
 func _init(index: int) -> void:
@@ -26,6 +29,9 @@ func _init(index: int) -> void:
 	_swap_next = InputBindings.action_name(index, InputBindings.SWAP_NEXT)
 	_swap_prev = InputBindings.action_name(index, InputBindings.SWAP_PREV)
 	_ability = InputBindings.action_name(index, InputBindings.ABILITY)
+	_move_up = InputBindings.action_name(index, InputBindings.MOVE_UP)
+	_move_down = InputBindings.action_name(index, InputBindings.MOVE_DOWN)
+	_pause = InputBindings.action_name(index, InputBindings.PAUSE)
 
 
 ## -1.0 (left) to 1.0 (right).
@@ -59,3 +65,15 @@ func is_ability_just_pressed() -> bool:
 
 func is_ability_held() -> bool:
 	return Input.is_action_pressed(_ability)
+
+
+func is_up_just_pressed() -> bool:
+	return Input.is_action_just_pressed(_move_up)
+
+
+func is_down_just_pressed() -> bool:
+	return Input.is_action_just_pressed(_move_down)
+
+
+func is_pause_just_pressed() -> bool:
+	return Input.is_action_just_pressed(_pause)

@@ -13,7 +13,14 @@ const SWAP_NEXT: StringName = &"swap_next"
 const SWAP_PREV: StringName = &"swap_prev"
 ## The active sister's signature ability (e.g. Gigi's dash).
 const ABILITY: StringName = &"ability"
-const ACTIONS: Array[StringName] = [MOVE_LEFT, MOVE_RIGHT, JUMP, ATTACK, SWAP_NEXT, SWAP_PREV, ABILITY]
+## Menu navigation (and, later, aiming or climbing).
+const MOVE_UP: StringName = &"move_up"
+const MOVE_DOWN: StringName = &"move_down"
+## Opens and closes the pause menu.
+const PAUSE: StringName = &"pause"
+const ACTIONS: Array[StringName] = [
+	MOVE_LEFT, MOVE_RIGHT, MOVE_UP, MOVE_DOWN, JUMP, ATTACK, SWAP_NEXT, SWAP_PREV, ABILITY, PAUSE
+]
 
 ## Same value as InputMap's internal ALL_DEVICES: the event matches any device.
 const ALL_DEVICES: int = -1
@@ -31,6 +38,10 @@ static func bind_keyboard(player_index: int) -> void:
 	_add_key(player_index, MOVE_LEFT, KEY_LEFT)
 	_add_key(player_index, MOVE_RIGHT, KEY_D)
 	_add_key(player_index, MOVE_RIGHT, KEY_RIGHT)
+	_add_key(player_index, MOVE_UP, KEY_W)
+	_add_key(player_index, MOVE_UP, KEY_UP)
+	_add_key(player_index, MOVE_DOWN, KEY_S)
+	_add_key(player_index, MOVE_DOWN, KEY_DOWN)
 	_add_key(player_index, JUMP, KEY_SPACE)
 	_add_key(player_index, JUMP, KEY_K)
 	_add_key(player_index, JUMP, KEY_Z)
@@ -42,6 +53,8 @@ static func bind_keyboard(player_index: int) -> void:
 	_add_key(player_index, SWAP_PREV, KEY_U)
 	_add_key(player_index, ABILITY, KEY_SHIFT)
 	_add_key(player_index, ABILITY, KEY_L)
+	_add_key(player_index, PAUSE, KEY_ESCAPE)
+	_add_key(player_index, PAUSE, KEY_ENTER)
 
 
 ## Binds a player slot to one joypad, replacing any previous bindings.
@@ -57,11 +70,16 @@ static func add_joypad(player_index: int, device: int) -> void:
 	_add_joy_axis(player_index, MOVE_RIGHT, device, JOY_AXIS_LEFT_X, 1.0)
 	_add_joy_button(player_index, MOVE_LEFT, device, JOY_BUTTON_DPAD_LEFT)
 	_add_joy_button(player_index, MOVE_RIGHT, device, JOY_BUTTON_DPAD_RIGHT)
+	_add_joy_axis(player_index, MOVE_UP, device, JOY_AXIS_LEFT_Y, -1.0)
+	_add_joy_axis(player_index, MOVE_DOWN, device, JOY_AXIS_LEFT_Y, 1.0)
+	_add_joy_button(player_index, MOVE_UP, device, JOY_BUTTON_DPAD_UP)
+	_add_joy_button(player_index, MOVE_DOWN, device, JOY_BUTTON_DPAD_DOWN)
 	_add_joy_button(player_index, JUMP, device, JOY_BUTTON_A)
 	_add_joy_button(player_index, ATTACK, device, JOY_BUTTON_X)
 	_add_joy_button(player_index, SWAP_NEXT, device, JOY_BUTTON_RIGHT_SHOULDER)
 	_add_joy_button(player_index, SWAP_PREV, device, JOY_BUTTON_LEFT_SHOULDER)
 	_add_joy_button(player_index, ABILITY, device, JOY_BUTTON_B)
+	_add_joy_button(player_index, PAUSE, device, JOY_BUTTON_START)
 
 
 ## Removes a player slot's actions entirely (e.g. on drop-out).

@@ -26,6 +26,9 @@ func play() -> void:
 	player.volume_db = volume_db
 	player.bus = bus
 	player.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
+	# Keeps playing when the game pauses: a sound already started should
+	# finish, and menu sounds play while the game is paused.
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().root.add_child(player)
 	player.play()
 	# Freed on a real-time timer rather than `finished`, which never fires
