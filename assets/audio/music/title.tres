@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ChiptuneSong" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/chiptune_song.gd" id="1_song"]
+[ext_resource type="Script" path="res://scripts/audio/chiptune_channel.gd" id="2_channel"]
+
+[sub_resource type="Resource" id="ChiptuneChannel_melody"]
+script = ExtResource("2_channel")
+notes = "E5 - - - - - - - D5 - - - C5 - - -\nC5 - - - - - - - A4 - - - - - - -\nG5 - - - - - - - E5 - - - D5 - - -\nD5 - - - - - - - B4 - - - - - - -\nE5 - - - - - - - G5 - - - A5 - - -\nF5 - - - - - - - E5 - - - D5 - - -\nE5 - - - - - - - D5 - - - C5 - - -\nB4 - - - - - - - - - - - . . . ."
+wave = 0
+duty = 0.5
+volume = 0.18
+decay = 0.6
+sustain = 0.5
+
+[sub_resource type="Resource" id="ChiptuneChannel_arp"]
+script = ExtResource("2_channel")
+notes = "A4 C5 E5 C5 A4 C5 E5 C5 A4 C5 E5 C5 A4 C5 E5 C5\nF4 A4 C5 A4 F4 A4 C5 A4 F4 A4 C5 A4 F4 A4 C5 A4\nC4 E4 G4 E4 C4 E4 G4 E4 C4 E4 G4 E4 C4 E4 G4 E4\nG4 B4 D5 B4 G4 B4 D5 B4 G4 B4 D5 B4 G4 B4 D5 B4\nA4 C5 E5 C5 A4 C5 E5 C5 A4 C5 E5 C5 A4 C5 E5 C5\nF4 A4 C5 A4 F4 A4 C5 A4 F4 A4 C5 A4 F4 A4 C5 A4\nC4 E4 G4 E4 C4 E4 G4 E4 C4 E4 G4 E4 C4 E4 G4 E4\nE4 G#4 B4 G#4 E4 G#4 B4 G#4 E4 G#4 B4 G#4 E4 G#4 B4 G#4"
+wave = 0
+duty = 0.125
+volume = 0.09
+decay = 0.08
+sustain = 0.2
+
+[sub_resource type="Resource" id="ChiptuneChannel_bass"]
+script = ExtResource("2_channel")
+notes = "A2 - - - - - - - - - - - - - - -\nF2 - - - - - - - - - - - - - - -\nC3 - - - - - - - - - - - - - - -\nG2 - - - - - - - - - - - - - - -\nA2 - - - - - - - - - - - - - - -\nF2 - - - - - - - - - - - - - - -\nC3 - - - - - - - - - - - - - - -\nE2 - - - - - - - - - - - - - - -"
+wave = 1
+volume = 0.35
+decay = 0.5
+sustain = 0.6
+
+[resource]
+script = ExtResource("1_song")
+bpm = 110.0
+channels = Array[ExtResource("2_channel")]([SubResource("ChiptuneChannel_melody"), SubResource("ChiptuneChannel_arp"), SubResource("ChiptuneChannel_bass")])

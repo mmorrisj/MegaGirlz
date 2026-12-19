@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_label"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_menu.gd" id="3_menu"]
 [ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="4_glow"]
+[ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="5_music"]
+[ext_resource type="Resource" path="res://assets/audio/music/title.tres" id="6_song"]
 
 [node name="TitleScreen" type="Node2D"]
 script = ExtResource("1_title")
@@ -56,3 +58,8 @@ shadow_color = Color(0, 0, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("4_glow")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0
+script = ExtResource("5_music")
+song = ExtResource("6_song")
