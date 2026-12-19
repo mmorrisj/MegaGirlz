@@ -23,7 +23,9 @@ func _run_all() -> void:
 	OS.add_logger(errors)
 	var test_count: int = 0
 	var failed_tests: int = 0
-	for file_name: String in DirAccess.get_files_at(TEST_DIR):
+	for listed: String in DirAccess.get_files_at(TEST_DIR):
+		# In an exported pack scripts are listed as "<name>.gd.remap".
+		var file_name: String = listed.trim_suffix(".remap")
 		if not (file_name.begins_with("test_") and file_name.ends_with(".gd")):
 			continue
 		var script: GDScript = load(TEST_DIR + file_name)
