@@ -1,0 +1,22 @@
+class_name MusicPlayer
+extends AudioStreamPlayer
+## Plays a ChiptuneSong on a seamless loop from the moment it enters the
+## tree. Keeps playing while the game is paused (pause menu, room
+## transitions), and can fade out (e.g. when the boss falls, so the Stage
+## clear jingle plays alone).
+
+@export var song: ChiptuneSong
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if song:
+		stream = song.get_stream()
+		play()
+
+
+## Fades to silence over `seconds`, then stops.
+func fade_out(seconds: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "volume_db", -60.0, seconds)
+	tween.tween_callback(stop)

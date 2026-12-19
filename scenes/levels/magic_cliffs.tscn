@@ -29,15 +29,18 @@
 [ext_resource type="Script" path="res://scripts/systems/camera_limits_pan.gd" id="42_camera_pan"]
 [ext_resource type="Script" path="res://scripts/systems/room_camera.gd" id="44_room_camera"]
 [ext_resource type="Script" path="res://scripts/levels/camera_room.gd" id="45_camera_room"]
+[ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="46_music"]
+[ext_resource type="Resource" path="res://assets/audio/music/stage.tres" id="47_song"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="43_pixel_label"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_trigger"]
 size = Vector2(32, 160)
 
-[node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "boss_arena")]
+[node name="MagicCliffs" type="Node2D" unique_id=1520894589 node_paths=PackedStringArray("party", "boss_arena", "music")]
 script = ExtResource("1_88ina")
 party = NodePath("Party")
 boss_arena = NodePath("BossArena")
+music = NodePath("Music")
 
 [node name="Background" type="Node2D" parent="." unique_id=877325699]
 
@@ -225,3 +228,8 @@ area_left = 1128
 area_right = 2000
 camera_left = 996
 camera_right = 1476
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+script = ExtResource("46_music")
+song = ExtResource("47_song")
