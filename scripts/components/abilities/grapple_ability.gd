@@ -16,6 +16,9 @@ signal attached
 const SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
 ## Emitted when she lets go (or the rope drops for any other reason).
 signal released
+## Emitted when the point she could catch right now changes (null: none).
+## It is the point that glows, so a hint built on it never lies.
+signal target_changed(point: GrapplePoint)
 
 ## Farthest a point can be from her center and still catch.
 @export var max_range: float = 150.0
@@ -212,6 +215,7 @@ func _set_highlight(point: GrapplePoint) -> void:
 	_highlighted = point
 	if point:
 		point.set_highlighted(true)
+	target_changed.emit(point)
 
 
 ## Letting go: keep the swing's speed, a little faster, with a kick upward.
