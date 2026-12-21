@@ -140,6 +140,15 @@ position = Vector2(880, 16)
 [node name="GrapplePointPlateau" parent="." instance=ExtResource("29_grapple_point")]
 position = Vector2(1024, 40)
 
+[node name="GrapplePointPractice" parent="." instance=ExtResource("29_grapple_point")]
+position = Vector2(220, 50)
+
+[node name="GrapplePointBlock" parent="." instance=ExtResource("29_grapple_point")]
+position = Vector2(440, -8)
+
+[node name="GrapplePointTurret" parent="." instance=ExtResource("29_grapple_point")]
+position = Vector2(656, 30)
+
 [node name="HealthHud" parent="." node_paths=PackedStringArray("party") instance=ExtResource("31_health_hud")]
 party = NodePath("../Party")
 

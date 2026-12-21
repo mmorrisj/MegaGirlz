@@ -4,6 +4,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/lucy/lucy_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://scripts/components/abilities/grapple_ability.gd" id="3_grapple"]
 [ext_resource type="Script" path="res://scripts/components/abilities/double_jump_ability.gd" id="4_double_jump"]
+[ext_resource type="Script" path="res://scripts/ui/grapple_hint.gd" id="5_hint"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="6_label"]
 
 [node name="Lucy" instance=ExtResource("1_sister")]
 signature_color = Color(1, 0.64, 0, 1)
@@ -15,3 +17,13 @@ script = ExtResource("3_grapple")
 
 [node name="DoubleJump" type="Node" parent="."]
 script = ExtResource("4_double_jump")
+
+[node name="GrappleHint" type="CanvasLayer" parent="." node_paths=PackedStringArray("grapple")]
+layer = 10
+script = ExtResource("5_hint")
+grapple = NodePath("../Grapple")
+
+[node name="Label" type="Node2D" parent="GrappleHint"]
+position = Vector2(240, 236)
+script = ExtResource("6_label")
+color = Color(1.8, 1.15, 0, 1)
