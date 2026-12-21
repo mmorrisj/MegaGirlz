@@ -99,7 +99,7 @@ func _set_facing(new_facing: int) -> void:
 	_visual.scale.x = facing
 
 
-func _on_hit(_damage: int, _from: Vector2) -> void:
+func _on_hit(_damage: int, _from: Vector2, _attack: StringName) -> void:
 	HitStop.freeze(get_tree(), hit_stop_time)
 	ShakeCamera.shake(get_tree(), hit_shake)
 

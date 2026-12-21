@@ -6,6 +6,9 @@ extends Area2D
 signal hit_landed(hurtbox: Hurtbox)
 
 @export var damage: int = 1
+## Which attack this is (e.g. &"sword", &"smash"), so whatever it hits can
+## be weak or tough against it. See Hurtbox.damage_filter.
+@export var attack: StringName = &""
 ## Keep hitting whatever it still overlaps, not just on first touch (e.g. an
 ## enemy's body). The hurtbox's invulnerability spaces the hits out.
 @export var continuous: bool = false
@@ -24,5 +27,5 @@ func _physics_process(_delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	var hurtbox := area as Hurtbox
-	if hurtbox and hurtbox.receive_hit(damage, global_position):
+	if hurtbox and hurtbox.receive_hit(damage, global_position, attack):
 		hit_landed.emit(hurtbox)

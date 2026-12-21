@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://assets/audio/sfx/enemy_shot.tres" id="sfx_enemy_shot"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/boss_leap.tres" id="sfx_boss_leap"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/boss_land.tres" id="sfx_boss_land"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/weak_hit.tres" id="sfx_weak_hit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(26, 32)
@@ -119,7 +120,13 @@ recipe = ExtResource("sfx_boss_leap")
 script = ExtResource("sfx_player")
 recipe = ExtResource("sfx_boss_land")
 
-[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=2]
+[node name="WeakHit" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_weak_hit")
+pitch_jitter = 0.0
+
+[connection signal="weak_point_hit" from="." to="Sounds/WeakHit" method="play" unbinds=1]
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=3]
 [connection signal="defeated" from="." to="Sounds/Explode" method="play"]
 [connection signal="fired" from="." to="Sounds/Shot" method="play" unbinds=1]
 [connection signal="leapt" from="." to="Sounds/Leap" method="play"]

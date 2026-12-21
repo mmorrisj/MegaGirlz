@@ -39,6 +39,7 @@ func _ready() -> void:
 	add_sound(slid, sound)
 	_hitbox = Hitbox.new()
 	_hitbox.name = "SlideHitbox"
+	_hitbox.attack = &"slide"
 	_hitbox.collision_layer = 8  # player_attacks
 	_hitbox.collision_mask = 4  # enemies
 	_hitbox.monitoring = false

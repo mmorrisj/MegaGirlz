@@ -15,6 +15,8 @@ extends Node2D
 ## Above 1.0 so the glow blooms with HDR glow.
 @export var eye_color: Color = Color(2.6, 0.9, 0.35)
 @export var charge_brightness: float = 1.8
+## Glow while dazed, as a fraction of eye_color.
+@export var dazed_brightness: float = 0.3
 
 ## 0 when idle, rising to 1 as a volley charges.
 var charge: float = 0.0:
@@ -27,6 +29,13 @@ var angry: bool = false:
 	set(value):
 		if value != angry:
 			angry = value
+			_update_tints()
+
+## Briefly off balance after a landing: the glow dims (Gigi's opening).
+var dazed: bool = false:
+	set(value):
+		if value != dazed:
+			dazed = value
 			_update_tints()
 
 ## The looping pose: idle, charge, rise or fall. A shot plays "fire" once
@@ -68,5 +77,7 @@ func _update_tints() -> void:
 		return
 	_stripes.self_modulate = angry_color if angry else stripe_color
 	var glow: Color = eye_color * (1.0 + charge * charge_brightness)
+	if dazed:
+		glow = eye_color * dazed_brightness
 	glow.a = 1.0
 	_glow.self_modulate = glow
