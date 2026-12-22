@@ -1,0 +1,17 @@
+# Which layers of turret_bot.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# "glow" (eye, heat vents and muzzle flash) is drawn white and tinted with
+# its eye color in game, brightening as a shot charges.
+
+source = "turret_bot.aseprite"
+
+[[sheet]]
+name = "Body"
+dir = "body"
+layers = ["body"]
+
+[[sheet]]
+name = "Eye, vent and muzzle glow (emissive overlay)"
+dir = "glow"
+layers = ["glow"]

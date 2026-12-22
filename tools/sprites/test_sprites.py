@@ -103,6 +103,27 @@ class PoseArtTest(unittest.TestCase):
                 )
 
 
+class EnemyArtTest(unittest.TestCase):
+    """The small bots' scenes place their sprites by the bottom row."""
+
+    ENEMIES = DEFAULT_RECIPE.parents[1] / "enemies"
+    SIZE = 32
+
+    def test_bots_stand_on_the_bottom_row_in_every_frame(self) -> None:
+        for bot in ("patrol_bot", "turret_bot"):
+            strips = sorted((self.ENEMIES / bot / "body").glob("*.png"))
+            self.assertTrue(strips, f"{bot} should have body sheets")
+            for path in strips:
+                image = decode_png(path.read_bytes())
+                self.assertEqual(image.height, self.SIZE)
+                for start in range(0, image.width, self.SIZE):
+                    row = [image.get(start + x, self.SIZE - 1) for x in range(self.SIZE)]
+                    self.assertTrue(
+                        any(p[3] for p in row),
+                        f"{bot}/{path.name}: frame {start // self.SIZE} floats",
+                    )
+
+
 class AsepriteFileTest(unittest.TestCase):
     def test_round_trip_keeps_layers_tags_and_pixels(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
