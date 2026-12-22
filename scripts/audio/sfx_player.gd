@@ -17,6 +17,13 @@ signal played
 @export var bus: StringName = &"Master"
 
 
+func _ready() -> void:
+	# Synthesize while the scene loads. Left to the first play, the longer
+	# sounds take most of a frame or more in the middle of the action.
+	if recipe:
+		recipe.get_stream()
+
+
 func play() -> void:
 	if recipe == null or not is_inside_tree():
 		return
