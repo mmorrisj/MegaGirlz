@@ -70,7 +70,7 @@ func test_swapping_mid_slash_ends_it(ctx: TestContext) -> void:
 	var hitbox: Area2D = gigi.get_node("SquashPivot/Visual/SwordHitbox")
 	await ctx.physics_frames(30)
 	await ctx.tap_key(KEY_J)
-	await ctx.physics_frames(20)
+	await ctx.physics_frames(8)
 	ctx.check(hitbox.monitoring, "Gigi's sword should be live mid-swing")
 	await ctx.tap_key(KEY_E)
 	ctx.check(not gigi.is_attacking() and not hitbox.monitoring, "Swapping out should end Gigi's slash")
