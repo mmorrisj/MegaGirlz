@@ -21,6 +21,9 @@ signal team_respawned
 @export var swap_cooldown: float = 0.2
 ## How long a sister is safe after taking over from a knocked-out one.
 @export var handover_invulnerable_time: float = 1.0
+## Pause after the last sister falls, so her knock-out is seen before the
+## camera cuts to the checkpoint.
+@export var respawn_delay: float = 0.6
 ## How long the team is safe after a respawn.
 @export var respawn_invulnerable_time: float = 1.5
 
@@ -79,12 +82,15 @@ func return_to_checkpoint() -> void:
 ## team back at the checkpoint.
 func fall_into_pit() -> void:
 	get_active().get_health().take_damage(1)
-	return_to_checkpoint()
+	if not is_down(get_active()):
+		return_to_checkpoint()
 
 
 func respawn_team() -> void:
 	for sister in members:
 		sister.get_health().restore()
+	get_active().set_active(true)
+	get_active().input = _input
 	get_active().arrive_at(respawn_point, respawn_invulnerable_time)
 	team_respawned.emit()
 
@@ -115,11 +121,18 @@ func _on_member_down(sister: Sister) -> void:
 		return
 	var index: int = _next_standing(1)
 	if index == _active_index:
-		respawn_team.call_deferred()
+		_respawn_after_delay()
 		return
 	_hand_over(index)
 	# She arrives where her sister fell, so give her a moment to get clear.
 	get_active().get_hurtbox().make_invulnerable(handover_invulnerable_time)
+
+
+func _respawn_after_delay() -> void:
+	get_active().set_active(false)
+	# Counts game time, so it holds while the game is paused.
+	await get_tree().create_timer(respawn_delay, false).timeout
+	respawn_team()
 
 
 func _connect_checkpoints() -> void:

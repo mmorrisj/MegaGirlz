@@ -21,6 +21,8 @@
 [ext_resource type="Resource" path="res://assets/audio/sfx/throw.tres" id="sfx_throw"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/sister_hurt.tres" id="sfx_sister_hurt"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/swap.tres" id="sfx_swap"]
+[ext_resource type="Script" path="res://scripts/components/movement_dust.gd" id="25_dust"]
+[ext_resource type="Script" path="res://scripts/components/knockout_effect.gd" id="26_knockout"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
 resource_local_to_scene = true
@@ -141,6 +143,14 @@ target = NodePath("../SquashPivot/Visual")
 script = ExtResource("2_squash")
 target = NodePath("../SquashPivot")
 
+[node name="Dust" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("25_dust")
+body = NodePath("..")
+
+[node name="Knockout" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("26_knockout")
+body = NodePath("..")
+
 [node name="Animator" type="Node" parent="." node_paths=PackedStringArray("body", "sprite")]
 script = ExtResource("4_animator")
 body = NodePath("..")
@@ -181,3 +191,6 @@ recipe = ExtResource("sfx_swap")
 [connection signal="threw" from="." to="Sounds/Throw" method="play"]
 [connection signal="hurt" from="." to="Sounds/Hurt" method="play"]
 [connection signal="swapped_in" from="." to="Sounds/Swap" method="play"]
+[connection signal="landed" from="." to="Dust" method="play_land"]
+[connection signal="swapped_in" from="." to="Dust" method="sync"]
+[connection signal="died" from="Health" to="Knockout" method="play"]

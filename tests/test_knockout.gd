@@ -10,6 +10,14 @@ func _knock_out(sister: Sister) -> void:
 	sister.get_health().take_damage(sister.get_health().max_health)
 
 
+## Waits out the pause after the last sister falls (Party.respawn_delay).
+func _until_respawned(ctx: TestContext, party: Party) -> void:
+	for i in 150:
+		if not party.is_down(party.get_active()):
+			return
+		await ctx.physics_frames(1)
+
+
 func test_knocked_out_sister_hands_over_to_the_next(ctx: TestContext) -> void:
 	var room: Node = ctx.load_room()
 	var party: Party = room.get_node("Party")
@@ -49,6 +57,7 @@ func test_team_wipe_respawns_at_the_checkpoint_at_full_health(ctx: TestContext) 
 	for i in party.members.size():
 		_knock_out(party.get_active())
 		await ctx.physics_frames(2)
+	await _until_respawned(ctx, party)
 	ctx.check(respawned[0], "Knocking out all three should respawn the team")
 	for sister in party.members:
 		ctx.check(sister.get_health().health == sister.get_health().max_health, "%s should be back at full health" % sister.name)
@@ -67,6 +76,7 @@ func test_without_a_checkpoint_the_team_respawns_at_the_start(ctx: TestContext) 
 	for i in party.members.size():
 		_knock_out(party.get_active())
 		await ctx.physics_frames(2)
+	await _until_respawned(ctx, party)
 	ctx.check(party.get_active().global_position.distance_to(start) < 2.0, "With no checkpoint reached, the team respawns where it started")
 
 
