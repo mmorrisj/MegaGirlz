@@ -66,7 +66,7 @@ func _set_direction(new_direction: int) -> void:
 	_ledge_check.position.x = absf(_ledge_check.position.x) * direction
 
 
-func _on_hit(_damage: int, from: Vector2) -> void:
+func _on_hit(_damage: int, from: Vector2, _attack: StringName) -> void:
 	var away: float = signf(global_position.x - from.x)
 	velocity.x = (away if away != 0.0 else float(-direction)) * knockback_speed
 	_stun_left = stun_time

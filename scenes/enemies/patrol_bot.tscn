@@ -70,5 +70,5 @@ recipe = ExtResource("sfx_enemy_hit")
 script = ExtResource("sfx_player")
 recipe = ExtResource("sfx_explosion")
 
-[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=2]
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=3]
 [connection signal="destroyed" from="." to="Sounds/Explode" method="play"]

@@ -208,7 +208,7 @@ func _is_protected_by_ability() -> bool:
 	return _abilities.any(func(ability: SisterAbility) -> bool: return ability.is_invulnerable())
 
 
-func _on_hurt(_damage: int, from: Vector2) -> void:
+func _on_hurt(_damage: int, from: Vector2, _attack: StringName) -> void:
 	_end_attack()
 	for ability in _abilities:
 		ability.cancel()

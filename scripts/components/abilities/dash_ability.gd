@@ -2,7 +2,8 @@ class_name DashAbility
 extends SisterAbility
 ## Gigi: a fast horizontal dash on the ability button, leaving afterimages in
 ## her color. Gravity pauses while dashing; it works once per jump in the air,
-## and jumping cancels it.
+## and jumping cancels it. The dash is an attack, like Evie's slide: it hits
+## what she passes through instead of her being hurt by it.
 
 ## Emitted when a dash starts.
 signal dashed
@@ -19,16 +20,57 @@ signal dashed
 ## How much brighter she is while dashing (1.0 = unchanged). Kept neutral:
 ## tinting her in her color shifts her hair and skin to odd hues.
 @export var dash_glow: float = 1.1
+@export var dash_damage: int = 1
+## After the dash hits something she stays safe this long, so she comes out
+## the far side of what she dashed through instead of ending inside it.
+@export var hit_invulnerable_time: float = 0.5
 
 var _dash_left: float = 0.0
 var _cooldown_left: float = 0.0
 var _air_dash_used: bool = false
 var _afterimage_timer: float = 0.0
+var _hitbox: Hitbox
 
 
 func _ready() -> void:
 	super()
 	add_sound(dashed, sound)
+	_hitbox = Hitbox.new()
+	_hitbox.name = "DashHitbox"
+	_hitbox.attack = &"dash"
+	_hitbox.damage = dash_damage
+	_hitbox.collision_layer = 8  # player_attacks
+	_hitbox.collision_mask = 4  # enemies
+	_hitbox.monitoring = false
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	# Her whole body, a little ahead of her.
+	rect.size = Vector2(24, 36)
+	shape.shape = rect
+	shape.position = Vector2(6, 0)
+	_hitbox.add_child(shape)
+	_hitbox.hit_landed.connect(_on_hit_landed)
+	# The sister sets up her own node references after her children are
+	# ready, so attach once she is.
+	_attach_hitbox.call_deferred()
+
+
+func _attach_hitbox() -> void:
+	# Under Visual so it flips with her facing.
+	body.get_sprite().get_parent().add_child(_hitbox)
+
+
+func _on_hit_landed(_hurtbox: Hurtbox) -> void:
+	body.get_hurtbox().make_invulnerable(hit_invulnerable_time)
+
+
+func get_dash_hitbox() -> Area2D:
+	return _hitbox
+
+
+## The dash is her attack: it hits enemies instead of being hurt by them.
+func is_invulnerable() -> bool:
+	return is_dashing()
 
 
 func is_dashing() -> bool:
@@ -64,6 +106,7 @@ func process_movement(delta: float) -> bool:
 	body.velocity = Vector2(body.facing * dash_speed, 0.0)
 	_set_glowing(true)
 	_spawn_afterimage()
+	_hitbox.monitoring = true
 	dashed.emit()
 	return true
 
@@ -75,6 +118,8 @@ func get_animation_override() -> StringName:
 func cancel() -> void:
 	_dash_left = 0.0
 	_set_glowing(false)
+	if _hitbox:
+		_hitbox.set_deferred(&"monitoring", false)
 
 
 func _set_glowing(glowing: bool) -> void:

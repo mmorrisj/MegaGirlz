@@ -12,6 +12,8 @@ const IMPACT_SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.t
 ## Safety net in case the shot never leaves the screen or hits anything.
 @export var max_lifetime: float = 2.0
 @export var damage: int = 1
+## Which attack this is (e.g. &"shuriken"); see Hitbox.attack.
+@export var attack: StringName = &""
 ## Screen-shake trauma added when the shot hits something (0 to disable).
 @export_range(0.0, 1.0) var impact_shake: float = 0.5
 
@@ -38,7 +40,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	var hurtbox := area as Hurtbox
-	if hurtbox and hurtbox.receive_hit(damage, global_position):
+	if hurtbox and hurtbox.receive_hit(damage, global_position, attack):
 		_impact()
 
 

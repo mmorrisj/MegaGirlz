@@ -51,6 +51,7 @@ func _ready() -> void:
 	_hitbox = Hitbox.new()
 	_hitbox.damage = smash_damage
 	_hitbox.name = "SmashHitbox"
+	_hitbox.attack = &"smash"
 	_hitbox.collision_layer = 8  # player_attacks
 	_hitbox.collision_mask = 4  # enemies
 	_hitbox.monitoring = false
