@@ -31,6 +31,8 @@ func test_jump_and_land_squash(ctx: TestContext) -> void:
 func test_impact_sparks_and_shake(ctx: TestContext) -> void:
 	var room: Node = ctx.load_room()
 	var camera: ShakeCamera = room.get_node("Camera2D")
+	var shakes := ShakeSpy.new()
+	room.add_child(shakes)
 	await ctx.physics_frames(30)
 	# The arm-cannon shot is kept for a future ranged ability; fire one directly
 	# at the crates on the right.
@@ -38,13 +40,11 @@ func test_impact_sparks_and_shake(ctx: TestContext) -> void:
 	room.add_child(shot)
 	shot.global_position = Vector2(300, 224)
 	var saw_spark: bool = false
-	var max_offset: float = 0.0
 	for i in 90:
 		await ctx.physics_frames(1)
 		saw_spark = saw_spark or _has_sparks(room)
-		max_offset = maxf(max_offset, camera.offset.length())
 	ctx.check(saw_spark, "A wall hit should spawn sparks")
-	ctx.check(max_offset > 0.0 and max_offset <= 10.0, "Impact should shake 1-10 px, got %.1f" % max_offset)
+	ctx.check(shakes.get_hardest() > 0.0 and shakes.get_hardest() <= 0.5, "Impact should shake lightly (%.2f)" % shakes.get_hardest())
 	ctx.check(camera.offset == Vector2.ZERO, "Camera should settle after shaking")
 	ctx.check(not _has_sparks(room), "Sparks should free themselves")
 
@@ -55,7 +55,8 @@ func test_shake_uses_whole_pixels(ctx: TestContext) -> void:
 	# at all (about 1 run in 170), so fix the draw.
 	seed(1)
 	camera.add_trauma(1.0)
-	await ctx.physics_frames(1)
+	# Step the camera directly: a slow machine may draw no frame in one tick.
+	camera._process(1.0 / 60.0)
 	ctx.check(camera.offset != Vector2.ZERO, "Full trauma should move the camera")
 	ctx.check(camera.offset == camera.offset.round(), "Shake offset should be whole pixels")
 

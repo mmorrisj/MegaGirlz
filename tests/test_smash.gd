@@ -46,7 +46,8 @@ func test_smash_impact_shockwave_shake_and_hitbox(ctx: TestContext) -> void:
 	var room: Node = ctx.load_room()
 	var lucy: Sister = await _swap_to_lucy(ctx, room)
 	var kit: DoubleJumpAbility = lucy.get_node("DoubleJump")
-	var camera: ShakeCamera = room.get_node("Camera2D")
+	var shakes := ShakeSpy.new()
+	room.add_child(shakes)
 	await _double_jump(ctx)
 	await ctx.tap_key(KEY_X)
 	var sprite: AnimatedSprite2D = lucy.get_node("SquashPivot/Visual/Sprite")
@@ -55,19 +56,17 @@ func test_smash_impact_shockwave_shake_and_hitbox(ctx: TestContext) -> void:
 	var held_pose: Array[bool] = [false]
 	var hitbox_live: bool = false
 	var wave_seen: bool = false
-	var max_shake: float = 0.0
 	for i in 60:
 		await ctx.physics_frames(1)
 		hitbox_live = hitbox_live or kit.get_smash_hitbox().monitoring
 		if landed[0] and not held_pose[0] and lucy.is_on_floor():
 			held_pose[0] = sprite.animation == &"smash"
 		wave_seen = wave_seen or room.get_children().any(func(n: Node) -> bool: return n is Shockwave)
-		max_shake = maxf(max_shake, camera.offset.length())
 	ctx.check(landed[0], "The smash should hit the ground")
 	ctx.check(not kit.is_smashing() and lucy.is_on_floor(), "She should end on the ground, smash over")
 	ctx.check(wave_seen, "The impact should make a shockwave")
 	ctx.check(held_pose[0], "She should hold the chop pose on landing")
-	ctx.check(max_shake > 1.0, "The impact should shake the screen hard (max %.1f px)" % max_shake)
+	ctx.check(shakes.get_hardest() >= 0.5, "The impact should shake the screen hard (%.2f)" % shakes.get_hardest())
 	ctx.check(hitbox_live, "The impact hitbox should be live briefly")
 	ctx.check(not kit.get_smash_hitbox().monitoring, "The impact hitbox should switch off again")
 	ctx.check(not room.get_children().any(func(n: Node) -> bool: return n is Shockwave), "The shockwave should free itself")
