@@ -32,6 +32,11 @@ const MIX_RATE: int = 22050
 var _stream: AudioStreamWAV
 
 
+## True once the sound has been synthesized, so playing it costs nothing.
+func is_synthesized() -> bool:
+	return _stream != null
+
+
 ## Returns the synthesized sound. Built on first use, then cached.
 func get_stream() -> AudioStreamWAV:
 	if _stream == null:

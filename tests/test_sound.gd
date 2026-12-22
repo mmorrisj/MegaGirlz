@@ -134,3 +134,21 @@ func test_grapple_catch_and_release_make_sounds(ctx: TestContext) -> void:
 	await ctx.physics_frames(4)
 	ctx.check(releases[0] == 1, "Letting go should play the release sound (played %d)" % releases[0])
 	ctx.release_key(KEY_SPACE)
+
+
+func test_sounds_are_synthesized_before_they_are_played(ctx: TestContext) -> void:
+	# A fresh copy: the shared recipes may be cached by an earlier test.
+	var recipe: SfxRecipe = load("res://assets/audio/sfx/explosion.tres").duplicate()
+	ctx.check(not recipe.is_synthesized(), "A fresh recipe should start without its sound")
+	var player := SfxPlayer.new()
+	player.recipe = recipe
+	ctx.tree.root.add_child(player)
+	ctx.check(recipe.is_synthesized(), "Loading the player should build the sound, not the first play")
+	player.free()
+	var level: Node = ctx.load_room("res://scenes/levels/magic_cliffs.tscn")
+	await ctx.physics_frames(1)
+	var players: Array[Node] = level.find_children("*", "Node", true, false).filter(
+		func(n: Node) -> bool: return n is SfxPlayer)
+	ctx.check(players.size() > 10, "The stage should have its sound players (%d)" % players.size())
+	for node: SfxPlayer in players:
+		ctx.check(node.recipe and node.recipe.is_synthesized(), "%s should be ready to play" % node.get_path())

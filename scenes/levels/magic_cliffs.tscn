@@ -47,10 +47,10 @@ music = NodePath("Music")
 [node name="Sky" type="Parallax2D" parent="Background" unique_id=1844041899]
 scroll_scale = Vector2(0.1, 1)
 repeat_size = Vector2(112, 0)
-repeat_times = 7
+repeat_times = 9
 
 [node name="Texture" type="Sprite2D" parent="Background/Sky" unique_id=1352859443]
-position = Vector2(0, -30)
+position = Vector2(0, -36)
 texture = ExtResource("1_scuci")
 centered = false
 
@@ -66,7 +66,7 @@ centered = false
 [node name="Sea" type="Parallax2D" parent="Background" unique_id=1884762274]
 scroll_scale = Vector2(0.4, 1)
 repeat_size = Vector2(112, 0)
-repeat_times = 7
+repeat_times = 9
 
 [node name="Texture" type="Sprite2D" parent="Background/Sea" unique_id=605393662]
 position = Vector2(0, 144)
