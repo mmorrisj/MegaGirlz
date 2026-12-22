@@ -7,6 +7,9 @@
 [ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="5_flash"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="6_hitbox"]
 [ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Script" path="res://scripts/components/sprite_overlay.gd" id="7_overlay"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/patrol_bot/body_frames.tres" id="8_body_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/patrol_bot/glow_frames.tres" id="9_glow_frames"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="sfx_enemy_hit"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/explosion.tres" id="sfx_explosion"]
 
@@ -26,6 +29,18 @@ shape = SubResource("RectangleShape2D_body")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("2_visual")
+
+[node name="Body" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, -10)
+sprite_frames = ExtResource("8_body_frames")
+animation = &"idle"
+
+[node name="Glow" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -10)
+sprite_frames = ExtResource("9_glow_frames")
+animation = &"idle"
+script = ExtResource("7_overlay")
+source = NodePath("../Body")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("3_health")
@@ -54,7 +69,7 @@ shape = SubResource("RectangleShape2D_body")
 [node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
 script = ExtResource("5_flash")
 health = NodePath("../Health")
-target = NodePath("../Visual")
+target = NodePath("../Visual/Body")
 
 [node name="LedgeCheck" type="RayCast2D" parent="."]
 position = Vector2(8, 4)

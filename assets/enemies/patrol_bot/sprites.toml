@@ -1,0 +1,17 @@
+# Which layers of patrol_bot.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# "glow" (eye and antenna tip) is drawn white and tinted with its eye color
+# in game.
+
+source = "patrol_bot.aseprite"
+
+[[sheet]]
+name = "Body"
+dir = "body"
+layers = ["body"]
+
+[[sheet]]
+name = "Eye and antenna glow (emissive overlay)"
+dir = "glow"
+layers = ["glow"]

@@ -27,7 +27,7 @@ func _gigi_facing_bot(ctx: TestContext) -> Array:
 func test_sword_slash_hits_once_flashes_and_freezes(ctx: TestContext) -> void:
 	var setup: Array = await _gigi_facing_bot(ctx)
 	var bot: PatrolBot = setup[2]
-	var visual: CanvasItem = bot.get_node("Visual")
+	var visual: CanvasItem = bot.get_node("Visual/Body")
 	var x_before: float = bot.global_position.x
 	var flashed: bool = false
 	var froze: bool = false
@@ -148,3 +148,24 @@ func test_level_bots_stay_on_their_ground(ctx: TestContext) -> void:
 			ctx.check(bot.is_on_floor() and absf(bot.global_position.y - start_y[i]) < 12.0,
 				"%s: %s should patrol its ground, not fall off (y %.0f -> %.0f)" % [level.get_file(), bot.name, start_y[i], bot.global_position.y])
 		await ctx.reset()
+
+
+func test_sprite_walks_and_stops_when_stunned(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	var bot: PatrolBot = _spawn_bot(room, Vector2(300.0, FLOOR_Y))
+	bot.walk_speed = 30.0  # as in patrol_bot.tscn; _spawn_bot makes it stand still
+	await ctx.physics_frames(20)
+	var body: AnimatedSprite2D = bot.get_node("Visual/Body")
+	var glow: AnimatedSprite2D = bot.get_node("Visual/Glow")
+	ctx.check(body.animation == &"walk" and body.is_playing(), "It should show its walk while walking (%s)" % body.animation)
+	# The planted foot slides back 4 px a frame, so the feet only grip the
+	# ground if the animation speed matches the walk speed.
+	var foot_speed: float = 4.0 * body.sprite_frames.get_animation_speed(&"walk")
+	ctx.check(is_equal_approx(foot_speed, bot.walk_speed), "Its feet should not skate (%.1f vs %.1f px/s)" % [foot_speed, bot.walk_speed])
+	bot.get_health().max_health = 9
+	bot.get_health().restore()
+	bot.get_node("Hurtbox").receive_hit(1, bot.global_position + Vector2(20, 0))
+	await ctx.physics_frames(8)
+	ctx.check(body.animation == &"idle" and glow.animation == &"idle", "Skidding from a hit, it should stop stepping (%s)" % body.animation)
+	await ctx.physics_frames(30)
+	ctx.check(body.animation == &"walk" and glow.animation == &"walk", "Then it should walk on")

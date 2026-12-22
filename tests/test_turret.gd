@@ -113,3 +113,30 @@ func test_level_turrets_sit_on_the_ground(ctx: TestContext) -> void:
 		var turret: TurretBot = turrets[i]
 		ctx.check(turret.is_on_floor() and absf(turret.global_position.y - start_y[i]) < 4.0,
 			"%s should sit on the ground (y %.0f -> %.0f)" % [turret.name, start_y[i], turret.global_position.y])
+
+
+func test_sprite_follows_the_shot(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	var gigi: Sister = room.get_node("Gigi")
+	await ctx.physics_frames(20)
+	var turret: TurretBot = _spawn_turret(room, Vector2(gigi.global_position.x + 100.0, FLOOR_Y))
+	var body: AnimatedSprite2D = turret.get_node("Visual/Body")
+	var glow: AnimatedSprite2D = turret.get_node("Visual/Glow")
+	var calm_glow: float = glow.self_modulate.r
+	ctx.check(body.animation == &"idle" and body.is_playing(), "Before it sees her, it should idle")
+	var seen: Array[StringName] = []
+	var charge_frames: Array[int] = []
+	var brightest: float = 0.0
+	for i in 90:
+		await ctx.physics_frames(1)
+		if seen.is_empty() or seen[-1] != body.animation:
+			seen.append(body.animation)
+		if body.animation == &"charge" and not charge_frames.has(body.frame):
+			charge_frames.append(body.frame)
+		brightest = maxf(brightest, glow.self_modulate.r)
+		ctx.check(glow.animation == body.animation and glow.frame == body.frame, "The glow should follow the body")
+	var expected: Array[StringName] = [&"idle", &"charge", &"fire", &"idle"]
+	ctx.check(seen.slice(-4) == expected, "It should charge, fire, then idle again (%s)" % [seen])
+	ctx.check(charge_frames == ([0, 1, 2, 3] as Array[int]), "The vents should light up one by one (%s)" % [charge_frames])
+	ctx.check(brightest > calm_glow * 1.5, "The glow should brighten while it charges")
+	ctx.check(is_equal_approx(glow.self_modulate.r, calm_glow), "and calm down after the shot")

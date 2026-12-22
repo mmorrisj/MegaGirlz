@@ -103,6 +103,15 @@ The Magic Cliffs boss (the Guardian) uses the same pipeline: `assets/enemies/gua
 | `stripes` | Shoulder stripes, white in the file; tinted grey, or red once it gets angry |
 | `glow` | Visor, chest core and cannon muzzle, white in the file; tinted with its eye color and brightened while a volley charges |
 
+### Small enemy sprites
+
+The patrol bot and turret bot work the same way, in `assets/enemies/patrol_bot/` and `assets/enemies/turret_bot/`. 32×32 frames, facing right, feet on the bottom row, with two layers: `body`, and `glow` (white in the file, tinted with the bot's eye color).
+
+| Bot | Tags |
+|---|---|
+| Patrol bot | `idle` (shown while it skids from a hit) and `walk` (the planted foot moves 4 px a frame, matching its 30 px/s walk at 7.5 fps) |
+| Turret bot | `idle` (the eye scans), `charge` (the vents light up one by one; the game picks the frame from how far the shot has charged) and `fire` (muzzle flash and recoil, played once) |
+
 Never edit the exported PNGs by hand; the next build overwrites them. `python -m unittest discover -s tools/sprites` (also run in CI) fails if any PNG no longer matches the source. Keep pixels fully opaque or fully transparent, layers at Normal blend and 100% opacity, and the sprite in RGB color mode; the script stops with an error otherwise.
 
 ## Suggested project layout
