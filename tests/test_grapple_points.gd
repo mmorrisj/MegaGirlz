@@ -87,3 +87,19 @@ func test_hint_names_the_controller_button(ctx: TestContext) -> void:
 	ctx.release_key(KEY_SPACE)
 	PlayerManager.bind_player_one(Input.get_connected_joypads())
 	GrappleHint.learned = false
+
+
+## Points must stand out: dark outline, a ring big enough to notice, and
+## never the pale sky behind them.
+func test_points_are_drawn_to_stand_out(ctx: TestContext) -> void:
+	var size: int = GrapplePoint.MEDALLION.size()
+	ctx.check(size >= 11 and size % 2 == 1, "The medallion should be at least 11 px, with a center pixel")
+	for row: String in GrapplePoint.MEDALLION:
+		ctx.check(row.length() == size, "The medallion should be square: '%s'" % row)
+	for i in size:
+		for edge: String in [GrapplePoint.MEDALLION[0][i], GrapplePoint.MEDALLION[-1][i], GrapplePoint.MEDALLION[i][0], GrapplePoint.MEDALLION[i][-1]]:
+			ctx.check(edge in [".", "O"], "Its edge should be outline")
+	var point: GrapplePoint = load("res://scenes/props/grapple_point.tscn").instantiate()
+	ctx.check(point.outline_color.get_luminance() < 0.15, "The outline should be dark")
+	ctx.check(point.pulse_speed > point.idle_pulse_speed, "It should pulse faster while Lucy can catch it")
+	point.free()

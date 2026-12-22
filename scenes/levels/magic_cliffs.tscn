@@ -31,7 +31,11 @@
 [ext_resource type="Script" path="res://scripts/levels/camera_room.gd" id="45_camera_room"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="46_music"]
 [ext_resource type="Resource" path="res://assets/audio/music/stage.tres" id="47_song"]
+[ext_resource type="Shader" path="res://assets/vfx/water.gdshader" id="48_water"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="43_pixel_label"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("48_water")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_trigger"]
 size = Vector2(32, 160)
@@ -57,6 +61,7 @@ centered = false
 [node name="Clouds" type="Parallax2D" parent="Background" unique_id=491347386]
 scroll_scale = Vector2(0.3, 1)
 repeat_size = Vector2(544, 0)
+autoscroll = Vector2(-5, 0)
 repeat_times = 3
 
 [node name="Texture" type="Sprite2D" parent="Background/Clouds" unique_id=772188583]
@@ -69,6 +74,7 @@ repeat_size = Vector2(112, 0)
 repeat_times = 9
 
 [node name="Texture" type="Sprite2D" parent="Background/Sea" unique_id=605393662]
+material = SubResource("ShaderMaterial_water")
 position = Vector2(0, 144)
 texture = ExtResource("3_jhcig")
 centered = false
