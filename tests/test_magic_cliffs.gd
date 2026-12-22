@@ -85,8 +85,19 @@ func test_background_layers_always_fill_the_screen(ctx: TestContext) -> void:
 		for room: CameraRoom in [level.get_node("RoomCamera/Cliffs"), level.get_node("RoomCamera/BossRoom")]:
 			for left in range(room.camera_left, room.camera_right - 480 + 1):
 				var offset: float = -fposmod(left * layer.scroll_scale.x, width)
+				if not layer.autoscroll.is_zero_approx():
+					offset = -width  # It drifts, so any offset can come up.
 				gap = maxf(gap, 480.0 + shake.x - (offset + copies_right * width))
 		ctx.check(gap <= 0.0, "%s should reach the right edge everywhere (%.0f px short)" % [layer.name, gap])
 	var camera: Camera2D = level.get_node("Camera2D")
 	var sky: Sprite2D = level.get_node("Background/Sky/Texture")
 	ctx.check(sky.position.y <= camera.limit_top - shake.y, "The sky should cover the top edge during a full shake")
+
+
+func test_clouds_drift_and_the_sea_moves(ctx: TestContext) -> void:
+	var level: Node = ctx.load_room(LEVEL)
+	await ctx.physics_frames(1)
+	var clouds: Parallax2D = level.get_node("Background/Clouds")
+	ctx.check(clouds.autoscroll.x < 0.0 and absf(clouds.autoscroll.x) < 20.0, "The clouds should drift slowly (%.0f px/s)" % clouds.autoscroll.x)
+	var water := level.get_node("Background/Sea/Texture").material as ShaderMaterial
+	ctx.check(water != null and water.shader.resource_path.ends_with("water.gdshader"), "The sea should use the water shader")
