@@ -64,12 +64,13 @@ enum AttackKind { GROUND, AIR, THROW }
 @export var jump_buffer_time: float = 0.1
 
 @export_group("Attack")
-## Length of a slash; matches the 8-frame attack animation at 12 fps.
-@export var attack_duration: float = 0.66
+## Length of a slash; matches the attack animation, whose wind-up frames are
+## short so the blade swings about 0.1 s after the button.
+@export var attack_duration: float = 0.42
 ## Seconds into the slash when the sword starts and stops hitting (the
 ## frames where the blade sweeps forward).
-@export var attack_active_start: float = 0.3
-@export var attack_active_end: float = 0.55
+@export var attack_active_start: float = 0.08
+@export var attack_active_end: float = 0.28
 
 @export_group("Air attack")
 ## Overhead slash used when attacking in the air. Landing cuts it short.
@@ -156,14 +157,17 @@ func _physics_process(delta: float) -> void:
 		_move_and_report_landing()
 		return
 	var ability_moving: bool = _process_ability_movement(delta)
-	if not ability_moving:
+	if ability_moving:
+		# E.g. a dash: she'd glide along in the slash pose.
+		_cancel_ground_slash()
+	else:
 		_apply_gravity(delta)
 	_update_attack(delta)
 	if input:
 		if not ability_moving:
 			_handle_run(delta)
 			_handle_jump()
-		_handle_attack()
+		_handle_attack(ability_moving)
 	elif not ability_moving:
 		velocity.x = 0.0
 	_move_and_report_landing()
@@ -241,6 +245,12 @@ func is_attacking() -> bool:
 	return _attack_time >= 0.0
 
 
+## True during a ground slash: she stands her ground and keeps her facing.
+## Jumping or an ability such as the dash cancels the slash.
+func is_planted() -> bool:
+	return is_attacking() and attack_kind == AttackKind.GROUND and is_on_floor()
+
+
 func get_sprite() -> AnimatedSprite2D:
 	return _sprite
 
@@ -297,6 +307,7 @@ func _try_attack(ability: SisterAbility) -> bool:
 ## Jumps straight up. height_scale 1.0 is a full jump; holding jump still
 ## controls the height.
 func perform_jump(height_scale: float) -> void:
+	_cancel_ground_slash()
 	velocity.y = -_get_jump_velocity() * sqrt(height_scale)
 	_jump_buffer_timer = 0.0
 	_coyote_timer = 0.0
@@ -360,6 +371,9 @@ func _apply_gravity(delta: float) -> void:
 
 
 func _handle_run(delta: float) -> void:
+	if is_planted():
+		velocity.x = 0.0
+		return
 	var axis: float = input.get_move_axis()
 	# Digital, Mega Man style: full speed or none, even on an analog stick.
 	var target: float = signf(axis) * run_speed
@@ -388,7 +402,7 @@ func _handle_jump() -> void:
 		_is_rising_from_jump = false
 
 
-func _handle_attack() -> void:
+func _handle_attack(ability_moving: bool) -> void:
 	if not input.is_attack_just_pressed() or is_attacking():
 		return
 	if _abilities.any(_try_attack):
@@ -401,6 +415,8 @@ func _handle_attack() -> void:
 		_thrower.throw(facing)
 		threw.emit()
 		return
+	if ability_moving and is_on_floor():
+		return  # A ground slash needs her feet planted.
 	_attack_time = 0.0
 	if is_on_floor():
 		attack_kind = AttackKind.GROUND
@@ -433,6 +449,11 @@ func _update_slash(duration: float, active_start: float, active_end: float, hitb
 		_end_attack()
 		return
 	hitbox.monitoring = _attack_time >= active_start and _attack_time < active_end
+
+
+func _cancel_ground_slash() -> void:
+	if is_attacking() and attack_kind == AttackKind.GROUND:
+		_end_attack()
 
 
 func _end_attack() -> void:
