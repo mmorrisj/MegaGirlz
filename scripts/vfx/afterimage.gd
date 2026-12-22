@@ -9,7 +9,7 @@ static var _material: ShaderMaterial
 
 
 ## Leaves an afterimage where `body` is now. brightness above 1.0 glows.
-static func spawn(body: Sister, brightness: float, fade_time: float) -> void:
+static func spawn(body: Sister, brightness: float, fade_time: float) -> Afterimage:
 	if _material == null:
 		_material = ShaderMaterial.new()
 		_material.shader = SILHOUETTE_SHADER
@@ -28,3 +28,4 @@ static func spawn(body: Sister, brightness: float, fade_time: float) -> void:
 	var tween: Tween = ghost.create_tween()
 	tween.tween_property(ghost, "modulate:a", 0.0, fade_time)
 	tween.tween_callback(ghost.queue_free)
+	return ghost
