@@ -21,7 +21,7 @@ func test_charges_then_fires_at_her(ctx: TestContext) -> void:
 	await ctx.physics_frames(20)
 	var turret: TurretBot = _spawn_turret(room, Vector2(gigi.global_position.x + 100.0, FLOOR_Y))
 	# Directions, recorded at firing: a pellet is freed once it hits her.
-	var shots: Array[int] = []
+	var shots: Array[Vector2] = []
 	turret.fired.connect(func(pellet: Projectile) -> void: shots.append(pellet.direction))
 	var charge_frame: int = -1
 	var fire_frame: int = -1
@@ -35,7 +35,7 @@ func test_charges_then_fires_at_her(ctx: TestContext) -> void:
 	ctx.check(fire_frame - charge_frame >= int(turret.charge_time * 60.0) - 1,
 		"It should charge for a moment before firing (%d frames)" % (fire_frame - charge_frame))
 	ctx.check(turret.facing == -1, "It should face Gigi")
-	ctx.check(not shots.is_empty() and shots[0] == -1, "The pellet should fly toward her")
+	ctx.check(not shots.is_empty() and shots[0] == Vector2.LEFT, "The pellet should fly toward her")
 	ctx.check(gigi.get_health().health < gigi.get_health().max_health, "The pellet should hit Gigi")
 
 
@@ -81,7 +81,7 @@ func test_pellets_stop_at_walls(ctx: TestContext) -> void:
 	var room: Node = ctx.load_room()
 	await ctx.physics_frames(5)
 	var pellet: Projectile = PELLET_SCENE.instantiate()
-	pellet.direction = 1
+	pellet.direction = Vector2.RIGHT
 	pellet.position = Vector2(430, 230)  # the right wall starts at x 448
 	room.add_child(pellet)
 	await ctx.physics_frames(15)
@@ -94,7 +94,7 @@ func test_pellets_pass_an_invulnerable_sister(ctx: TestContext) -> void:
 	await ctx.physics_frames(20)
 	gigi.get_hurtbox().make_invulnerable(5.0)
 	var pellet: Projectile = PELLET_SCENE.instantiate()
-	pellet.direction = -1
+	pellet.direction = Vector2.LEFT
 	pellet.position = gigi.global_position + Vector2(30, 8)
 	room.add_child(pellet)
 	await ctx.physics_frames(30)

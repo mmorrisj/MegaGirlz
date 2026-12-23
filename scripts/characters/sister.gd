@@ -40,7 +40,7 @@ enum AttackKind { GROUND, AIR, THROW }
 ## base, so recoloring still works. Must mirror the base animations and frames.
 @export var body_frames: SpriteFrames
 ## Sword: ground slash and overhead air slash. Shuriken: thrown stars, on the
-## ground or in the air.
+## ground or in the air, level, straight up, or diagonally up.
 @export var weapon: Weapon = Weapon.SWORD
 
 @export_group("Run")
@@ -99,6 +99,8 @@ var _jump_buffer_timer: float = 0.0
 var _is_rising_from_jump: bool = false
 ## Which slash is playing; only meaningful while is_attacking().
 var attack_kind: AttackKind = AttackKind.GROUND
+## Which way the latest shuriken was thrown (a unit vector).
+var throw_direction: Vector2 = Vector2.RIGHT
 
 ## Seconds left before she can act again after a hit.
 var _stun_left: float = 0.0
@@ -420,7 +422,8 @@ func _handle_attack(ability_moving: bool) -> void:
 			return
 		_attack_time = 0.0
 		attack_kind = AttackKind.THROW
-		_thrower.throw(facing)
+		throw_direction = _get_throw_direction()
+		_thrower.throw(throw_direction)
 		threw.emit()
 		return
 	if ability_moving and is_on_floor():
@@ -432,6 +435,16 @@ func _handle_attack(ability_moving: bool) -> void:
 	else:
 		attack_kind = AttackKind.AIR
 		air_attacked.emit()
+
+
+## Level by default, straight up while holding up, and diagonal while holding
+## up and a side.
+func _get_throw_direction() -> Vector2:
+	if not input.is_up_held():
+		return Vector2(facing, 0)
+	if is_zero_approx(input.get_move_axis()):
+		return Vector2.UP
+	return Vector2(facing, -1).normalized()
 
 
 func _update_attack(delta: float) -> void:
