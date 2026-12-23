@@ -20,7 +20,11 @@ func play_air_attack() -> void:
 
 
 func play_throw() -> void:
-	_restart(&"throw")
+	var direction: Vector2 = body.throw_direction
+	if is_zero_approx(direction.y):
+		_restart(&"throw")
+	else:
+		_restart(&"throw_up" if is_zero_approx(direction.x) else &"throw_diagonal")
 
 
 func _restart(animation: StringName) -> void:

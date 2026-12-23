@@ -73,3 +73,53 @@ func test_gigi_and_lucy_keep_their_swords(ctx: TestContext) -> void:
 	ctx.check((room.get_node("Lucy") as Sister).weapon == Sister.Weapon.SWORD, "Lucy should use the sword")
 	ctx.check((room.get_node("Evie") as Sister).weapon == Sister.Weapon.SHURIKEN, "Evie should use shuriken")
 	await ctx.physics_frames(1)
+
+
+## Throws with `held` keys down; checks the star's path and Evie's pose.
+func _check_aimed_throw(ctx: TestContext, held: Array[Key], heading: Vector2, pose: StringName) -> void:
+	var room: Node = ctx.load_room()
+	var evie: Sister = await _swap_to_evie(ctx, room)
+	for key: Key in held:
+		ctx.press_key(key)
+	await ctx.physics_frames(2)
+	await ctx.tap_key(KEY_J)
+	ctx.check(evie.get_sprite().animation == pose, "She should show %s, got %s" % [pose, evie.get_sprite().animation])
+	var stars := _stars(room)
+	ctx.check(stars.size() == 1, "One star should be in flight, got %d" % stars.size())
+	if stars.is_empty():
+		return
+	var start: Vector2 = stars[0].global_position
+	ctx.check(start.y < evie.global_position.y - 15.0, "The star should leave her raised hand")
+	# Short: the test room has a platform overhead for it to break on.
+	await ctx.physics_frames(4)
+	var path: Vector2 = stars[0].global_position - start
+	ctx.check(absf(path.angle_to(heading)) < 0.01, "The star should fly along %s, went %s" % [heading, path])
+	ctx.check(absf(path.length() - stars[0].speed * 4.0 / 60.0) < 1.0, "At the usual speed (went %.1f px)" % path.length())
+
+
+func test_up_throws_straight_up(ctx: TestContext) -> void:
+	await _check_aimed_throw(ctx, [KEY_W], Vector2.UP, &"throw_up")
+
+
+func test_up_and_right_throws_diagonally(ctx: TestContext) -> void:
+	await _check_aimed_throw(ctx, [KEY_W, KEY_D], Vector2(1, -1), &"throw_diagonal")
+
+
+func test_up_and_left_throws_diagonally_left(ctx: TestContext) -> void:
+	await _check_aimed_throw(ctx, [KEY_W, KEY_A], Vector2(-1, -1), &"throw_diagonal")
+
+
+func test_angled_throws_work_in_the_air(ctx: TestContext) -> void:
+	await _check_aimed_throw(ctx, [KEY_SPACE, KEY_W], Vector2.UP, &"throw_up")
+
+
+func test_angled_throws_share_the_limit_of_three(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	var evie: Sister = await _swap_to_evie(ctx, room)
+	var thrower: ShurikenThrower = evie.get_node("SquashPivot/Visual/ShurikenThrower")
+	thrower.max_in_flight = 1
+	await ctx.tap_key(KEY_J)
+	await ctx.physics_frames(12)
+	ctx.press_key(KEY_W)
+	await ctx.tap_key(KEY_J)
+	ctx.check(_stars(room).size() == 1, "An angled star should count toward the limit, got %d" % _stars(room).size())

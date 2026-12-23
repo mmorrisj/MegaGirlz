@@ -227,7 +227,7 @@ func _find_target() -> Sister:
 
 func _fire() -> void:
 	var pellet: Projectile = PELLET_SCENE.instantiate()
-	pellet.direction = facing
+	pellet.direction = Vector2(facing, 0)
 	pellet.position = global_position + Vector2(muzzle_offset.x * facing, muzzle_offset.y)
 	get_parent().add_child(pellet)
 	_visual.play_fire()
