@@ -1,0 +1,17 @@
+# Which layers of swoop_bot.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# "glow" (the eye) is drawn white and tinted with its eye color in game,
+# brightening as a warning before each dive.
+
+source = "swoop_bot.aseprite"
+
+[[sheet]]
+name = "Body"
+dir = "body"
+layers = ["body"]
+
+[[sheet]]
+name = "Eye glow (emissive overlay)"
+dir = "glow"
+layers = ["glow"]
