@@ -176,6 +176,10 @@ region = Rect2(0, 0, 128, 96)
 atlas = ExtResource("pose_swing")
 region = Rect2(128, 0, 128, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_swing_2"]
+atlas = ExtResource("pose_swing")
+region = Rect2(256, 0, 128, 96)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_rope_throw_0"]
 atlas = ExtResource("pose_rope_throw")
 region = Rect2(0, 0, 128, 96)
@@ -360,6 +364,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_swing_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swing_2")
 }],
 "loop": 1,
 "name": &"swing",

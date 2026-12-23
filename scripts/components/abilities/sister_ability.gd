@@ -36,6 +36,12 @@ func get_animation_override() -> StringName:
 	return &""
 
 
+## Frame of that animation to hold, for poses that follow the move instead of
+## a clock (e.g. Lucy's swing), or -1 to play it normally.
+func get_animation_frame() -> int:
+	return -1
+
+
 ## True while this ability's move protects her from hits (e.g. an attack
 ## move that plows through enemies, like Lucy's smash).
 func is_invulnerable() -> bool:

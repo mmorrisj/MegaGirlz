@@ -269,6 +269,14 @@ func get_ability_animation() -> StringName:
 	return &""
 
 
+## Frame of the ability's animation to hold, or -1 to play it normally.
+func get_ability_animation_frame() -> int:
+	for ability in _abilities:
+		if not ability.get_animation_override().is_empty():
+			return ability.get_animation_frame()
+	return -1
+
+
 ## Cancels every ability except keep. Called by an ability that takes over
 ## mid-move (e.g. Lucy's rope ends a smash).
 func cancel_other_abilities(keep: SisterAbility) -> void:

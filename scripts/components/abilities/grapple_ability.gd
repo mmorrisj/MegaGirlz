@@ -10,6 +10,13 @@ extends SisterAbility
 ## pulls her down, and while the rope is taut any velocity stretching it is
 ## removed, so she moves along the arc.
 
+## Frames of the swing animation, by where the rope pulls her.
+enum SwingPose {
+	TRAILING,  ## The point is ahead: arms forward, legs trailing.
+	OVERHEAD,  ## Passing under it: knees come forward.
+	BEHIND,  ## Past it: arms reach back, legs lead.
+}
+
 ## Emitted when the rope catches a point.
 signal attached
 
@@ -50,9 +57,11 @@ signal target_changed(point: GrapplePoint)
 @export_group("Pose")
 ## How long the rope-throw pose shows after the rope catches.
 @export var throw_time: float = 0.12
-## Where the rope leaves her, relative to her center when facing right: the
-## raised front hand of the swing pose.
-@export var hand_offset: Vector2 = Vector2(12, -25)
+## Where the rope leaves her in each frame of the swing pose (see SwingPose),
+## relative to her center when facing right: her raised front hand.
+@export var hand_offsets: PackedVector2Array = [Vector2(11, -31), Vector2(11, -31), Vector2(-12, -31)]
+## The rope counts as overhead within this angle of straight up.
+@export_range(0.0, 45.0, 1.0, "radians_as_degrees") var overhead_angle: float = deg_to_rad(15.0)
 ## The hand flung back in the rope-throw pose.
 @export var throw_hand_offset: Vector2 = Vector2(-22, -17)
 
@@ -140,6 +149,10 @@ func get_animation_override() -> StringName:
 	return &"rope_throw" if _throw_left > 0.0 else &"swing"
 
 
+func get_animation_frame() -> int:
+	return -1 if _throw_left > 0.0 else _get_swing_pose()
+
+
 func cancel() -> void:
 	_set_highlight(null)
 	_detach()
@@ -201,8 +214,17 @@ func _swing(delta: float, axis: float) -> void:
 	body.velocity = body.velocity.limit_length(max_swing_speed)
 
 
+func _get_swing_pose() -> SwingPose:
+	var to_anchor: Vector2 = _anchor - body.global_position
+	# From straight up, positive toward the way she faces.
+	var angle: float = Vector2.UP.angle_to(Vector2(to_anchor.x * body.facing, to_anchor.y))
+	if angle > overhead_angle:
+		return SwingPose.TRAILING
+	return SwingPose.OVERHEAD if angle > -overhead_angle else SwingPose.BEHIND
+
+
 func _update_rope() -> void:
-	var offset: Vector2 = throw_hand_offset if _throw_left > 0.0 else hand_offset
+	var offset: Vector2 = throw_hand_offset if _throw_left > 0.0 else hand_offsets[_get_swing_pose()]
 	var hand: Vector2 = body.global_position + Vector2(offset.x * body.facing, offset.y)
 	_rope.points = PackedVector2Array([hand, _anchor])
 

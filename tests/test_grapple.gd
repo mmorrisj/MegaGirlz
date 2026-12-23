@@ -45,7 +45,8 @@ func test_rope_throw_pose_then_swing_pose(ctx: TestContext) -> void:
 	ctx.check(sprite.animation == &"rope_throw", "Catching the rope should show the throw pose, got %s" % sprite.animation)
 	await ctx.physics_frames(12)
 	ctx.check(sprite.animation == &"swing", "Then the swing pose should show, got %s" % sprite.animation)
-	var hand: Vector2 = lucy.global_position + Vector2(grapple.hand_offset.x * lucy.facing, grapple.hand_offset.y)
+	var in_hand: Vector2 = grapple.hand_offsets[sprite.frame]
+	var hand: Vector2 = lucy.global_position + Vector2(in_hand.x * lucy.facing, in_hand.y)
 	ctx.check(grapple.get_rope().points[0].distance_to(hand) < 1.0, "While swinging, the rope should start at her raised hand")
 
 
@@ -254,3 +255,28 @@ func test_glow_clears_when_swapped_out(ctx: TestContext) -> void:
 	ctx.check(point.is_highlighted(), "Setup: the point should glow")
 	await ctx.tap_key(KEY_E)
 	ctx.check(not point.is_highlighted(), "Swapping Lucy out should clear the glow")
+
+
+func test_swing_pose_follows_the_rope(ctx: TestContext) -> void:
+	var lucy: Sister = await _lucy_at(ctx, 56)
+	var grapple: GrappleAbility = lucy.get_node("Grapple")
+	var sprite: AnimatedSprite2D = lucy.get_sprite()
+	await _jump_and_grab(ctx)
+	var poses: Array[int] = []
+	for i in 90:
+		await ctx.physics_frames(1)
+		if sprite.animation != &"swing":
+			continue
+		if poses.is_empty() or poses[-1] != sprite.frame:
+			poses.append(sprite.frame)
+		var ahead: float = (grapple.get_anchor().x - lucy.global_position.x) * lucy.facing
+		if absf(ahead) > 30.0:
+			var expected: int = GrappleAbility.SwingPose.TRAILING if ahead > 0.0 else GrappleAbility.SwingPose.BEHIND
+			ctx.check(sprite.frame == expected, "With the point %.0f px ahead she should show pose %d, not %d" % [ahead, expected, sprite.frame])
+	ctx.check(poses.slice(0, 3) == ([0, 1, 2] as Array[int]), "She should trail, pass under, then reach back (%s)" % [poses])
+	ctx.check(poses.size() <= 6, "The pose should follow the swing, not flicker (%s)" % [poses])
+	ctx.check(grapple.hand_offsets.size() == sprite.sprite_frames.get_frame_count(&"swing"), "Every swing frame needs a hand position")
+	ctx.release_key(KEY_L)
+	ctx.release_key(KEY_SPACE)
+	await ctx.physics_frames(3)
+	ctx.check(sprite.is_playing(), "After letting go, animations should play again")

@@ -93,6 +93,15 @@ class PoseArtTest(unittest.TestCase):
                     frame, f"every {animation} frame should have robot glow pixels"
                 )
 
+    def test_dash_is_a_low_lunge_with_a_glowing_blade(self) -> None:
+        idle = min(y for _, y in self.frames(self.CHARACTERS / "gigi/body/idle.png")[0])
+        for frame in self.frames(self.CHARACTERS / "gigi/body/dash.png"):
+            ys = [y for _, y in frame]
+            self.assertGreaterEqual(max(ys), 94, "the front foot should be planted")
+            self.assertGreaterEqual(min(ys), idle + 5, "she should duck into the dash")
+        for frame in self.frames(self.CHARACTERS / "sister_base/slash_glow/dash.png"):
+            self.assertTrue(frame, "the blade should glow in every dash frame")
+
     def test_slide_lies_on_the_ground_and_stays_low(self) -> None:
         for sheet in ("evie/body", "gigi/body", "lucy/body"):
             for frame in self.frames(self.CHARACTERS / sheet / "slide.png"):
