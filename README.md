@@ -8,7 +8,7 @@ The sisters fight through a series of stages to recover something lost (story TB
 
 | Sister | Ability | Signature color (placeholder) |
 |---|---|---|
-| Gigi | Sword; dash (ability button) | Cyan |
+| Gigi | Sword; dash (ability button); rising slash (up + attack on the ground) | Cyan |
 | Evie | Shuriken (ranged); slide (ability button) | Magenta |
 | Lucy | Sword; double jump, then attack for a smash (plunge + shockwave); rope swing from grapple points | Amber |
 
@@ -74,7 +74,7 @@ Purchased assets are **not** redistributable. Before committing any art or audio
 
 ## Sister sprites
 
-All three sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash (Gigi), slide and throw (Evie), rope_throw and swing (Lucy). Animations such as `air_slash` and `smash` reuse frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
+All three sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash and rising_slash (Gigi), slide and throw (Evie), rope_throw and swing (Lucy). Animations such as `air_slash` and `smash` reuse frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
 
 | Layer | Used by | What it holds |
 |---|---|---|
@@ -152,7 +152,7 @@ CREDITS.md
 2. Clone the repo and open `project.godot` in Godot.
 3. Press F5 to run. The entry scene is `scenes/levels/magic_cliffs.tscn`, a horizontal scrolling stage with parallax layers. `scenes/levels/test_room.tscn` is a single-screen room for testing mechanics (open it and press F6).
 
-Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, which plants her feet until it ends or she jumps or uses her ability, and an overhead slash in the air; Evie: throws shuriken, up to 3 in flight), ability **Shift/L** (Gigi: dash, once per jump in the air; it's an attack too, hitting what she dashes through; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point (it glows brighter and pulses when she can catch it, and until she first grapples a hint at the bottom of the screen names the button), left/right to pump, let go to fly off; Magic Cliffs has five points, starting with a practice one over the safe ground at the start. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), swap sister **E/O** (next) and **Q/U** (previous), pause **Esc/Enter**; in menus, **W/S** or **up/down** move and jump chooses. Controller (the first one connected works alongside the keyboard, and is picked up when plugged in mid-game): left stick or D-pad move, A jump, X attack, B ability, RB/LB swap, Start pause (Xbox names; the same positions on other pads).
+Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, which plants her feet until it ends or she jumps or uses her ability, and an overhead slash in the air; Gigi, holding **up** (W or the up arrow) on the ground: a rising slash that leaps blade first for double damage, safe on the way up, but open on the way down if she misses; Evie: throws shuriken, up to 3 in flight), ability **Shift/L** (Gigi: dash, once per jump in the air; it's an attack too, hitting what she dashes through; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point (it glows brighter and pulses when she can catch it, and until she first grapples a hint at the bottom of the screen names the button), left/right to pump, let go to fly off; Magic Cliffs has five points, starting with a practice one over the safe ground at the start. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), swap sister **E/O** (next) and **Q/U** (previous), pause **Esc/Enter**; in menus, **W/S** or **up/down** move and jump chooses. Controller (the first one connected works alongside the keyboard, and is picked up when plugged in mid-game): left stick or D-pad move, A jump, X attack, B ability, RB/LB swap, Start pause (Xbox names; the same positions on other pads).
 
 Movement feel is tuned through `@export` values on the `Sister` node (Inspector panel): run speed, jump height, time to apex, coyote time, jump buffer, max shots.
 

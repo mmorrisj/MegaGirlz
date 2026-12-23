@@ -28,7 +28,7 @@ func test_every_level_places_the_same_sisters(ctx: TestContext) -> void:
 			var expected: String = "res://scenes/characters/%s.tscn" % sister.name.to_lower()
 			ctx.check(sister.scene_file_path == expected,
 				"%s in %s should come from %s (got %s)" % [sister.name, path, expected, sister.scene_file_path])
-		ctx.check(_ability_names(gigi) == ["Dash"], "Gigi should dash in %s" % path)
+		ctx.check(_ability_names(gigi) == ["Dash", "RisingSlash"], "Gigi should dash and rise in %s" % path)
 		ctx.check(_ability_names(evie) == ["Slide"], "Evie should slide in %s" % path)
 		# Order matters: the grapple gets first say over movement.
 		ctx.check(_ability_names(lucy) == ["Grapple", "DoubleJump"], "Lucy should grapple, then double jump, in %s" % path)

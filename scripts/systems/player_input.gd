@@ -67,6 +67,10 @@ func is_ability_held() -> bool:
 	return Input.is_action_pressed(_ability)
 
 
+func is_up_held() -> bool:
+	return Input.is_action_pressed(_move_up)
+
+
 func is_up_just_pressed() -> bool:
 	return Input.is_action_just_pressed(_move_up)
 

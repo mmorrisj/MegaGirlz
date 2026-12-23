@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/sister.tscn" id="1_sister"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/gigi/gigi_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://scripts/components/abilities/dash_ability.gd" id="3_dash"]
+[ext_resource type="Script" path="res://scripts/components/abilities/rising_slash_ability.gd" id="4_rising"]
 
 [node name="Gigi" instance=ExtResource("1_sister")]
 signature_color = Color(0.2, 0.95, 1, 1)
@@ -11,3 +12,6 @@ body_frames = ExtResource("2_frames")
 
 [node name="Dash" type="Node" parent="."]
 script = ExtResource("3_dash")
+
+[node name="RisingSlash" type="Node" parent="."]
+script = ExtResource("4_rising")

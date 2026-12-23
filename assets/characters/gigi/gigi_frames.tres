@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/gigi/body/throw.png" id="pose_throw"]
 [ext_resource type="Texture2D" path="res://assets/characters/gigi/body/swing.png" id="pose_swing"]
 [ext_resource type="Texture2D" path="res://assets/characters/gigi/body/rope_throw.png" id="pose_rope_throw"]
+[ext_resource type="Texture2D" path="res://assets/characters/gigi/body/rising_slash.png" id="pose_rising_slash"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sxgbg"]
 atlas = ExtResource("1_oosvo")
@@ -183,6 +184,14 @@ region = Rect2(256, 0, 128, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_rope_throw_0"]
 atlas = ExtResource("pose_rope_throw")
 region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rising_slash_0"]
+atlas = ExtResource("pose_rising_slash")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rising_slash_1"]
+atlas = ExtResource("pose_rising_slash")
+region = Rect2(128, 0, 128, 96)
 
 [resource]
 animations = [{
@@ -379,4 +388,15 @@ animations = [{
 "loop": 0,
 "name": &"rope_throw",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rising_slash_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rising_slash_1")
+}],
+"loop": 0,
+"name": &"rising_slash",
+"speed": 14.0
 }]

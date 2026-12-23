@@ -101,6 +101,7 @@ func process_movement(delta: float) -> bool:
 		if _air_dash_used:
 			return false
 		_air_dash_used = true
+	body.cancel_other_abilities(self)
 	_dash_left = dash_time
 	_cooldown_left = dash_time + cooldown
 	body.velocity = Vector2(body.facing * dash_speed, 0.0)
