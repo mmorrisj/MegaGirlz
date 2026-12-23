@@ -102,6 +102,22 @@ class PoseArtTest(unittest.TestCase):
         for frame in self.frames(self.CHARACTERS / "sister_base/slash_glow/dash.png"):
             self.assertTrue(frame, "the blade should glow in every dash frame")
 
+    def test_evie_is_whole_in_every_throw_frame(self) -> None:
+        """No body part may float free, as when a frame loses part of a leg."""
+        for pose in ("throw", "throw_up", "throw_diagonal"):
+            for index, frame in enumerate(self.frames(self.CHARACTERS / f"evie/body/{pose}.png")):
+                left = set(frame)
+                pieces = 0
+                while left:
+                    pieces += 1
+                    stack = [left.pop()]
+                    while stack:
+                        x, y = stack.pop()
+                        near = {(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)} & left
+                        left -= near
+                        stack.extend(near)
+                self.assertEqual(pieces, 1, f"{pose} frame {index} is in {pieces} pieces")
+
     def test_slide_lies_on_the_ground_and_stays_low(self) -> None:
         for sheet in ("evie/body", "gigi/body", "lucy/body"):
             for frame in self.frames(self.CHARACTERS / sheet / "slide.png"):
