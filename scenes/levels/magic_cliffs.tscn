@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="32_checkpoint"]
 [ext_resource type="PackedScene" path="res://scenes/props/health_pickup.tscn" id="33_health_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/turret_bot.tscn" id="34_turret_bot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/swoop_bot.tscn" id="48_swoop_bot"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/guardian_bot.tscn" id="35_guardian_bot"]
 [ext_resource type="Script" path="res://scripts/levels/boss_arena.gd" id="36_boss_arena"]
 [ext_resource type="Script" path="res://scripts/levels/arena_gate.gd" id="37_arena_gate"]
@@ -122,6 +123,13 @@ position = Vector2(1070, 102)
 
 [node name="TurretBotHills" parent="." instance=ExtResource("34_turret_bot")]
 position = Vector2(660, 137)
+
+[node name="SwoopBotStart" parent="." instance=ExtResource("48_swoop_bot")]
+position = Vector2(350, 89)
+
+[node name="SwoopBotHills" parent="." instance=ExtResource("48_swoop_bot")]
+position = Vector2(800, 58)
+drift_range = 16.0
 
 [node name="Party" type="Node" parent="." unique_id=556762509 node_paths=PackedStringArray("members")]
 script = ExtResource("8_nlvay")
