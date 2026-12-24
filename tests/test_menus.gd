@@ -1,6 +1,6 @@
 extends RefCounted
-## The game loop: title screen, pause menu, and back to the title after the
-## stage. Loads the whole game (scenes/main.tscn) and plays it with keys:
+## The game loop: title screen, stage select, pause menu, and back to stage
+## select after the stage. Loads the whole game (scenes/main.tscn) and plays it with keys:
 ## Space chooses, W/S move the cursor, Enter pauses.
 
 const MAIN: String = "res://scenes/main.tscn"
@@ -15,11 +15,13 @@ func _start_game(ctx: TestContext) -> Main:
 func _start_stage(ctx: TestContext) -> Main:
 	var main: Main = await _start_game(ctx)
 	await ctx.tap_key(KEY_SPACE)
+	await ctx.physics_frames(3)
+	await ctx.tap_key(KEY_SPACE)
 	await ctx.physics_frames(20)
 	return main
 
 
-func test_title_starts_the_stage(ctx: TestContext) -> void:
+func test_title_leads_to_stage_select_then_the_stage(ctx: TestContext) -> void:
 	var main: Main = await _start_game(ctx)
 	ctx.check(main.current is TitleScreen, "The game should open on the title")
 	var menu: PixelMenu = main.current.get_node("Menu")
@@ -32,8 +34,13 @@ func test_title_starts_the_stage(ctx: TestContext) -> void:
 	await ctx.tap_key(KEY_S)
 	await ctx.tap_key(KEY_SPACE)
 	await ctx.physics_frames(2)
-	ctx.check(main.current != null and main.current.has_node("Party"), "START should load the stage")
+	ctx.check(main.current is StageSelect, "START should open stage select")
 	ctx.check(not ctx.tree.root.find_children("*", "TitleScreen", true, false).size(), "The title should be gone")
+	await ctx.tap_key(KEY_SPACE)
+	await ctx.physics_frames(2)
+	ctx.check(main.current.has_node("Party"), "Choosing a stage should load it")
+	await ctx.physics_frames(15)
+	ctx.check((main.current.get_node("Gigi") as Sister).is_on_floor(), "Choosing should not make her jump")
 
 
 func test_pause_freezes_and_resume_continues(ctx: TestContext) -> void:
@@ -97,7 +104,7 @@ func test_no_pause_during_a_room_transition(ctx: TestContext) -> void:
 	ctx.check(not pause.is_open, "Pause should not open during a transition")
 
 
-func test_clearing_the_stage_returns_to_the_title(ctx: TestContext) -> void:
+func test_clearing_the_stage_returns_to_stage_select(ctx: TestContext) -> void:
 	var main: Main = await _start_stage(ctx)
 	var stage: Node = main.current
 	stage.finish_delay = 0.2
@@ -108,6 +115,7 @@ func test_clearing_the_stage_returns_to_the_title(ctx: TestContext) -> void:
 	boss.get_health().take_damage(boss.get_health().max_health)
 	for i in 120:
 		await ctx.physics_frames(1)
-		if main.current is TitleScreen:
+		if main.current is StageSelect:
 			break
-	ctx.check(main.current is TitleScreen, "After Stage clear the game should return to the title")
+	ctx.check(main.current is StageSelect, "After Stage clear the game should return to stage select")
+	ctx.check(main.cleared.has(&"magic_cliffs"), "with Magic Cliffs marked CLEAR")

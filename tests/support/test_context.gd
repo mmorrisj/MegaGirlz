@@ -25,13 +25,19 @@ func check(condition: bool, message: String) -> void:
 		print("     %s: %s" % [current_test, message])
 
 
-## Loads a level as the test's room. Loading a second one in the same test
-## frees the first, so it can't keep reacting to input in later tests.
+## Loads a level as the test's room.
 func load_room(path: String = "res://scenes/levels/test_room.tscn") -> Node:
+	return add_room(load(path).instantiate())
+
+
+## Adds a scene the test has already set up as its room. Adding a second one
+## in the same test frees the first, so it can't keep reacting to input in
+## later tests.
+func add_room(room: Node) -> Node:
 	if is_instance_valid(_room):
 		tree.root.remove_child(_room)
 		_room.queue_free()
-	_room = load(path).instantiate()
+	_room = room
 	tree.root.add_child(_room)
 	return _room
 

@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/title_screen.tscn" id="2_title"]
-[ext_resource type="PackedScene" path="res://scenes/levels/magic_cliffs.tscn" id="3_stage"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stage_select.tscn" id="3_select"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Script" path="res://scripts/levels/stage_info.gd" id="5_info"]
+[ext_resource type="Resource" path="res://assets/stages/magic_cliffs.tres" id="6_cliffs"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 title_scene = ExtResource("2_title")
-stage_scene = ExtResource("3_stage")
+stage_select_scene = ExtResource("3_select")
+stages = Array[ExtResource("5_info")]([ExtResource("6_cliffs")])
 
 [node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

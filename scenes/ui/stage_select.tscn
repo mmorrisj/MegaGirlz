@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/stage_select.gd" id="1_select"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_label"]
+[ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="3_glow"]
+[ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="4_music"]
+[ext_resource type="Resource" path="res://assets/audio/music/title.tres" id="5_song"]
+
+[node name="StageSelect" type="Node2D"]
+script = ExtResource("1_select")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.05, 0.06, 0.12, 1)
+
+[node name="Heading" type="Node2D" parent="."]
+position = Vector2(240, 44)
+script = ExtResource("2_label")
+text = "SELECT STAGE"
+color = Color(1.6, 1.9, 2.4, 1)
+pixel_scale = 2
+
+[node name="Cards" type="Node2D" parent="."]
+position = Vector2(240, 128)
+
+[node name="Hint" type="Node2D" parent="."]
+position = Vector2(240, 248)
+script = ExtResource("2_label")
+text = "JUMP TO START  -  PAUSE FOR TITLE"
+color = Color(0.45, 0.48, 0.58, 1)
+shadow_color = Color(0, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("3_glow")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0
+script = ExtResource("4_music")
+song = ExtResource("5_song")

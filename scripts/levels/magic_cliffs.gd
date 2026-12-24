@@ -3,7 +3,7 @@ extends Node2D
 ##
 ## Falling into a pit costs the active sister 1 health and puts her back at
 ## the last checkpoint (see Party). Beating the boss finishes the stage a
-## few seconds later (Main then returns to the title).
+## few seconds later (Main then returns to stage select).
 
 ## Emitted when the stage is over.
 signal finished
