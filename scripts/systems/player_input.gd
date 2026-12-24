@@ -39,6 +39,14 @@ func get_move_axis() -> float:
 	return Input.get_axis(_move_left, _move_right)
 
 
+func is_left_just_pressed() -> bool:
+	return Input.is_action_just_pressed(_move_left)
+
+
+func is_right_just_pressed() -> bool:
+	return Input.is_action_just_pressed(_move_right)
+
+
 func is_jump_held() -> bool:
 	return Input.is_action_pressed(_jump)
 

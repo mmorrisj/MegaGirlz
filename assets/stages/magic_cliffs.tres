@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StageInfo" format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/stage_info.gd" id="1_info"]
+[ext_resource type="Texture2D" path="res://assets/stages/magic_cliffs.png" id="2_picture"]
+[ext_resource type="PackedScene" path="res://scenes/levels/magic_cliffs.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_info")
+id = &"magic_cliffs"
+title = "MAGIC CLIFFS"
+picture = ExtResource("2_picture")
+scene = ExtResource("3_scene")

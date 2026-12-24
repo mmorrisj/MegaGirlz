@@ -1,6 +1,6 @@
 # Stage select and Sunset Harbor
 
-Status: waiting for approval. Nothing here is built yet.
+Status: approved 2026-12-24. Being built in the order below.
 
 ## Why
 
