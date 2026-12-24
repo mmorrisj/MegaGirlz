@@ -10,5 +10,6 @@ Files used from the pack (renamed to snake_case):
 |---|---|
 | `Environments/Bay area/layers/tileset.png` | `assets/tiles/bay_area/tileset.png` |
 | `Environments/Bay area/layers/background.png` | `assets/backgrounds/bay_area/background.png` |
+| (made from the background above) | `assets/backgrounds/bay_area/sky.png`, `clouds.png`, `water.png`: scrolling layers, written by `tools/backgrounds/split_bay_area.py`, with a darker sky added on top |
 
 The pack's music (`Mega Bot Music.zip`) is under a separate ansimuz license that also allows commercial use, modification, and redistribution. It is not in the repo yet.

@@ -137,7 +137,7 @@ func test_slide_hits_the_bot(ctx: TestContext) -> void:
 
 
 func test_level_bots_stay_on_their_ground(ctx: TestContext) -> void:
-	for level in ["res://scenes/levels/test_room.tscn", "res://scenes/levels/magic_cliffs.tscn"]:
+	for level in ["res://scenes/levels/test_room.tscn", "res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn"]:
 		var room: Node = ctx.load_room(level)
 		var bots: Array = room.get_children().filter(func(n: Node) -> bool: return n is PatrolBot)
 		ctx.check(not bots.is_empty(), "%s should have at least one bot" % level.get_file())

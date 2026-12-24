@@ -6,6 +6,7 @@ extends RefCounted
 const LEVELS: Array[String] = [
 	"res://scenes/levels/test_room.tscn",
 	"res://scenes/levels/magic_cliffs.tscn",
+	"res://scenes/levels/sunset_harbor.tscn",
 ]
 
 
