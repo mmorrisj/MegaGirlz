@@ -1,6 +1,6 @@
 extends Node2D
-## Sunset Harbor, the second stage: a dock over dark water. For now it is a
-## short stretch that ends at a door; walking in clears the stage.
+## Sunset Harbor, the second stage: a dock, a crane yard and rooftops over
+## dark water, ending at a door; walking in clears the stage.
 ##
 ## Falling in the water costs the active sister 1 health and puts her back at
 ## the last checkpoint (see Party).

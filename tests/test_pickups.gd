@@ -70,6 +70,10 @@ func test_bot_can_drop_a_heart(ctx: TestContext) -> void:
 
 
 func test_levels_have_hearts_in_open_air(ctx: TestContext) -> void:
+	# As high as a standing sister touches, plus the jump all three share.
+	var gigi: Sister = load("res://scenes/characters/gigi.tscn").instantiate()
+	var reach: float = 40.0 + gigi.jump_height
+	gigi.free()
 	for level in ["res://scenes/levels/test_room.tscn", "res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn"]:
 		var room: Node = ctx.load_room(level)
 		await ctx.physics_frames(2)
@@ -81,6 +85,6 @@ func test_levels_have_hearts_in_open_air(ctx: TestContext) -> void:
 			point.position = pickup.global_position
 			point.collision_mask = 1
 			ctx.check(space.intersect_point(point).is_empty(), "%s: %s should not be inside the ground" % [level.get_file(), pickup.name])
-			var ray := PhysicsRayQueryParameters2D.create(pickup.global_position, pickup.global_position + Vector2(0, 40), 1)
-			ctx.check(not space.intersect_ray(ray).is_empty(), "%s: %s should hover within reach of the ground" % [level.get_file(), pickup.name])
+			var ray := PhysicsRayQueryParameters2D.create(pickup.global_position, pickup.global_position + Vector2(0, reach), 1)
+			ctx.check(not space.intersect_ray(ray).is_empty(), "%s: %s should hover within one jump of the ground" % [level.get_file(), pickup.name])
 		await ctx.reset()
