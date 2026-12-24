@@ -80,7 +80,7 @@ func test_sparks_start_where_they_are_placed(ctx: TestContext) -> void:
 
 
 func test_levels_have_hdr_glow(ctx: TestContext) -> void:
-	for path in ["res://scenes/levels/test_room.tscn", "res://scenes/levels/magic_cliffs.tscn"]:
+	for path in ["res://scenes/levels/test_room.tscn", "res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn"]:
 		var level: Node = load(path).instantiate()
 		var env_node: WorldEnvironment = level.get_node_or_null("WorldEnvironment")
 		ctx.check(env_node != null and env_node.environment.glow_enabled, "%s should have HDR glow" % path.get_file())

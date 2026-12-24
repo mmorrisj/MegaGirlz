@@ -70,7 +70,7 @@ func test_bot_can_drop_a_heart(ctx: TestContext) -> void:
 
 
 func test_levels_have_hearts_in_open_air(ctx: TestContext) -> void:
-	for level in ["res://scenes/levels/test_room.tscn", "res://scenes/levels/magic_cliffs.tscn"]:
+	for level in ["res://scenes/levels/test_room.tscn", "res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn"]:
 		var room: Node = ctx.load_room(level)
 		await ctx.physics_frames(2)
 		var pickups: Array = room.get_children().filter(func(n: Node) -> bool: return n is HealthPickup)
