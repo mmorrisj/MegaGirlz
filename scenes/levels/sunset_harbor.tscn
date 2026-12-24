@@ -28,7 +28,7 @@
 [ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/stage_clear.tres" id="clear"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="music"]
-[ext_resource type="Resource" path="res://assets/audio/music/stage.tres" id="song"]
+[ext_resource type="Resource" path="res://assets/audio/music/harbor.tres" id="song"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
 shader = ExtResource("water_shader")

@@ -5,6 +5,7 @@ extends RefCounted
 const SONGS: Array[String] = [
 	"res://assets/audio/music/stage.tres",
 	"res://assets/audio/music/title.tres",
+	"res://assets/audio/music/harbor.tres",
 ]
 
 
@@ -32,12 +33,13 @@ func test_songs_loop_cleanly(ctx: TestContext) -> void:
 				ctx.check(token == "." or token == "-" or ChiptuneSong.note_hz(token) > 0.0,
 					"%s: '%s' is not a note" % [path.get_file(), token])
 		var stream: AudioStreamWAV = song.synthesize()
-		ctx.check(stream.loop_mode == AudioStreamWAV.LOOP_FORWARD and stream.loop_end == stream.data.size() / 2,
+		var data: PackedByteArray = stream.data  # Reading stream.data copies it, so read it once.
+		ctx.check(stream.loop_mode == AudioStreamWAV.LOOP_FORWARD and stream.loop_end == data.size() / 2,
 			"%s should loop over the whole song" % path.get_file())
 		ctx.check(absf(stream.get_length() - steps * song.step_seconds()) < 0.01, "%s should last its steps" % path.get_file())
 		var peak: int = 0
-		for i in stream.data.size() / 2:
-			peak = maxi(peak, absi(stream.data.decode_s16(i * 2)))
+		for i in data.size() / 2:
+			peak = maxi(peak, absi(data.decode_s16(i * 2)))
 		ctx.check(peak > 8000 and peak < 32767, "%s should be audible without clipping (peak %d)" % [path.get_file(), peak])
 		ctx.check(song.get_stream() == song.get_stream(), "%s should be synthesized once and reused" % path.get_file())
 
@@ -59,6 +61,17 @@ func test_title_and_stage_play_their_music(ctx: TestContext) -> void:
 	await ctx.tap_key(KEY_ENTER)
 	ctx.check(ctx.tree.paused and stage_music.playing and stage_music.can_process(), "The music should keep playing while paused")
 	await ctx.tap_key(KEY_ENTER)
+
+
+func test_each_stage_has_its_own_song(ctx: TestContext) -> void:
+	var songs: Array[String] = []
+	for level in ["res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn"]:
+		var room: Node = ctx.load_room(level)
+		await ctx.physics_frames(2)
+		var music: MusicPlayer = room.get_node("Music")
+		ctx.check(music.playing, "%s should play music" % level.get_file())
+		songs.append(music.song.resource_path.get_file())
+	ctx.check(", ".join(songs) == "stage.tres, harbor.tres", "Each stage should play its own song (got %s)" % ", ".join(songs))
 
 
 func test_music_fades_when_the_boss_falls(ctx: TestContext) -> void:
