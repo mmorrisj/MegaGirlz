@@ -36,7 +36,7 @@ and team-wipe logic; duck typing would lose static typing.
 | Slam | It stops, its light brightens, then the claw drops straight down |
 | Stuck | The claw is caught in the deck: the main chance to hit back |
 | Fetch | It drives off the far side and returns with a container |
-| Drop | A shadow on the deck shows where the container would land; above her it stops, then lets go |
+| Drop | A beam of light shows where the container would land; above her it stops, then lets go |
 
 Slams and containers alternate. Below half health, warnings are shorter and
 it brings two containers in a row.

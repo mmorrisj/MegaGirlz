@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/harbor_crane.gd" id="boss"]
+[ext_resource type="Script" path="res://scripts/enemies/harbor_crane_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="flash"]
+[ext_resource type="Script" path="res://scripts/components/sprite_overlay.gd" id="overlay"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/harbor_crane/cab_frames.tres" id="cab"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/harbor_crane/cab_glow_frames.tres" id="cab_glow"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/harbor_crane/claw_frames.tres" id="claw"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/harbor_crane/claw_glow_frames.tres" id="claw_glow"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="sfx_enemy_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/explosion.tres" id="sfx_explosion"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/weak_hit.tres" id="sfx_weak_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/crane_warn.tres" id="sfx_crane_warn"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/boss_land.tres" id="sfx_boss_land"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/crane_winch.tres" id="sfx_crane_winch"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/container_land.tres" id="sfx_container_land"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cab"]
+size = Vector2(40, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_claw"]
+size = Vector2(34, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_claw_hit"]
+size = Vector2(30, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sight"]
+size = Vector2(1200, 260)
+
+[node name="HarborCrane" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("boss")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+
+[node name="Beam" type="Line2D" parent="Visual"]
+visible = false
+points = PackedVector2Array(0, 40, 0, 144)
+width = 34.0
+
+[node name="End" type="Line2D" parent="Visual/Beam"]
+position = Vector2(0, 144)
+points = PackedVector2Array(-17, -1, 17, -1)
+width = 2.0
+
+[node name="Cable" type="Line2D" parent="Visual"]
+points = PackedVector2Array(0, 17, 0, 22)
+width = 2.0
+default_color = Color(0.09, 0.09, 0.13, 1)
+
+[node name="Cab" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("cab")
+animation = &"idle"
+
+[node name="CabGlow" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+sprite_frames = ExtResource("cab_glow")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Cab")
+
+[node name="Claw" type="Node2D" parent="."]
+position = Vector2(0, 40)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Claw"]
+sprite_frames = ExtResource("claw")
+animation = &"idle"
+
+[node name="Glow" type="AnimatedSprite2D" parent="Claw" node_paths=PackedStringArray("source")]
+sprite_frames = ExtResource("claw_glow")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Sprite")
+
+[node name="Hurtbox" type="Area2D" parent="Claw" node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../../Health")
+invulnerable_time = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Claw/Hurtbox"]
+shape = SubResource("RectangleShape2D_claw")
+
+[node name="Hitbox" type="Area2D" parent="Claw"]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Claw/Hitbox"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_claw_hit")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 18
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+invulnerable_time = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_cab")
+
+[node name="CabFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
+script = ExtResource("flash")
+health = NodePath("../Health")
+target = NodePath("../Visual/Cab")
+
+[node name="ClawFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
+script = ExtResource("flash")
+health = NodePath("../Health")
+target = NodePath("../Claw/Sprite")
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+position = Vector2(0, 70)
+shape = SubResource("RectangleShape2D_sight")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Hit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_enemy_hit")
+
+[node name="Explode" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_explosion")
+volume_db = 3.0
+
+[node name="WeakHit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_weak_hit")
+pitch_jitter = 0.0
+
+[node name="Warn" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_crane_warn")
+pitch_jitter = 0.0
+
+[node name="Slam" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_boss_land")
+
+[node name="Winch" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_crane_winch")
+
+[node name="ContainerLand" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_container_land")
+
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=3]
+[connection signal="hit" from="Claw/Hurtbox" to="Sounds/Hit" method="play" unbinds=3]
+[connection signal="defeated" from="." to="Sounds/Explode" method="play"]
+[connection signal="weak_point_hit" from="." to="Sounds/WeakHit" method="play" unbinds=1]
+[connection signal="warned" from="." to="Sounds/Warn" method="play"]
+[connection signal="slammed" from="." to="Sounds/Slam" method="play"]
+[connection signal="winched" from="." to="Sounds/Winch" method="play"]
+[connection signal="container_landed" from="." to="Sounds/ContainerLand" method="play"]
