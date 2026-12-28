@@ -11,25 +11,10 @@
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/slash_glow/throw.png" id="pose_throw"]
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/slash_glow/swing.png" id="pose_swing"]
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/slash_glow/rope_throw.png" id="pose_rope_throw"]
+[ext_resource type="Texture2D" path="res://assets/characters/sister_base/slash_glow/air_slash.png" id="pose_air_slash"]
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/slash_glow/throw_diagonal.png" id="pose_throw_diagonal"]
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/slash_glow/throw_up.png" id="pose_throw_up"]
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/slash_glow/rising_slash.png" id="pose_rising_slash"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5uax4"]
-atlas = ExtResource("1_r0jh7")
-region = Rect2(896, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4k5ce"]
-atlas = ExtResource("1_r0jh7")
-region = Rect2(384, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_euqas"]
-atlas = ExtResource("1_r0jh7")
-region = Rect2(384, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jc3sr"]
-atlas = ExtResource("1_r0jh7")
-region = Rect2(384, 0, 128, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulejp"]
 atlas = ExtResource("1_r0jh7")
@@ -211,24 +196,40 @@ region = Rect2(0, 0, 128, 96)
 atlas = ExtResource("pose_throw_diagonal")
 region = Rect2(128, 0, 128, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_air_slash_0"]
+atlas = ExtResource("pose_air_slash")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_air_slash_1"]
+atlas = ExtResource("pose_air_slash")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_air_slash_2"]
+atlas = ExtResource("pose_air_slash")
+region = Rect2(256, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_air_slash_3"]
+atlas = ExtResource("pose_air_slash")
+region = Rect2(384, 0, 128, 96)
+
 [resource]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5uax4")
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_air_slash_0")
 }, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4k5ce")
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_air_slash_1")
 }, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_euqas")
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_air_slash_2")
 }, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jc3sr")
+"duration": 17.0,
+"texture": SubResource("AtlasTexture_air_slash_3")
 }],
 "loop": 0,
 "name": &"air_slash",
-"speed": 12.0
+"speed": 100.0
 }, {
 "frames": [{
 "duration": 0.2,
