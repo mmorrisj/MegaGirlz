@@ -14,7 +14,7 @@ signal played
 ## Random pitch change per play, as a fraction. Stops repeats sounding robotic.
 @export_range(0.0, 0.5) var pitch_jitter: float = 0.05
 @export var volume_db: float = 0.0
-@export var bus: StringName = &"Master"
+@export var bus: StringName = VolumeSettings.SFX
 
 
 func _ready() -> void:
