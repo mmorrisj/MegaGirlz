@@ -65,33 +65,17 @@ func test_landing_cuts_the_air_slash_short(ctx: TestContext) -> void:
 	ctx.check(not arc.visible, "Landing should clear the slash arc")
 
 
-## The tip of the blade in one frame, from the arc's center: the farthest lit
-## pixel of the slash glow, which holds only the blade.
-func _blade_tip(frames: SpriteFrames, frame: int, center: Vector2) -> Vector2:
-	var image: Image = frames.get_frame_texture(&"air_slash", frame).get_image()
-	var tip := Vector2.ZERO
-	for y in image.get_height():
-		for x in image.get_width():
-			if image.get_pixel(x, y).a > 0.0:
-				var at: Vector2 = Vector2(x + 0.5, y + 0.5) - image.get_size() / 2.0 - center
-				if at.length() > tip.length():
-					tip = at
-	return tip
-
-
 func test_the_blade_follows_the_arc(ctx: TestContext) -> void:
 	var gigi: Sister = ctx.load_room().get_node("Gigi")
 	var visual: Node2D = gigi.get_node("SquashPivot/Visual")
 	var glow: AnimatedSprite2D = visual.get_node("SlashGlow")
 	var arc: SlashArc = visual.get_node("SlashArc")
-	var shape: CollisionShape2D = visual.get_node("AirSlashHitbox/CollisionShape2D")
-	var hit_area: Rect2 = shape.shape.get_rect()
-	hit_area.position += shape.position
+	var hit_area: Rect2 = BladeProbe.get_hit_area(visual.get_node("AirSlashHitbox"))
 	var frames: SpriteFrames = glow.sprite_frames
 	var time: float = 0.0
 	for i in frames.get_frame_count(&"air_slash"):
 		var seconds: float = frames.get_frame_duration(&"air_slash", i) / frames.get_animation_speed(&"air_slash")
-		var tip: Vector2 = _blade_tip(frames, i, arc.position - glow.position)
+		var tip: Vector2 = BladeProbe.get_tip(glow, &"air_slash", i, arc)
 		var arc_angle: float = arc.get_blade_angle(time + seconds / 2.0)
 		var off: float = absf(angle_difference(tip.angle(), deg_to_rad(arc_angle)))
 		ctx.check(rad_to_deg(off) < 25.0, "Frame %d: the blade points to %.0f degrees, the arc to %.0f" % [i, rad_to_deg(tip.angle()), arc_angle])

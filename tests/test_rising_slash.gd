@@ -125,3 +125,25 @@ func test_only_gigi_has_it(ctx: TestContext) -> void:
 	var room: Node = ctx.load_room()
 	for sister_name: String in ["Evie", "Lucy"]:
 		ctx.check(room.get_node_or_null(sister_name + "/RisingSlash") == null, "%s should not have the rising slash" % sister_name)
+
+
+func test_the_arc_follows_the_blade_and_stays_in_reach(ctx: TestContext) -> void:
+	var gigi: Sister = await _gigi(ctx)
+	var visual: Node2D = gigi.get_node("SquashPivot/Visual")
+	var glow: AnimatedSprite2D = visual.get_node("SlashGlow")
+	var arc: SlashArc = visual.get_node("RisingSlashArc")
+	var hit_area: Rect2 = BladeProbe.get_hit_area((gigi.get_node("RisingSlash") as RisingSlashAbility).get_rising_hitbox())
+	# The first frame is on screen during the sweep, the second from then on.
+	var first_frame: float = 1.0 / glow.sprite_frames.get_animation_speed(&"rising_slash")
+	var angles: Array[float] = [arc.get_blade_angle(first_frame / 2.0), arc.end_angle]
+	for i in 2:
+		var tip: Vector2 = BladeProbe.get_tip(glow, &"rising_slash", i, arc)
+		var off: float = rad_to_deg(absf(angle_difference(tip.angle(), deg_to_rad(angles[i]))))
+		ctx.check(off < 25.0, "Frame %d: the blade points to %.0f degrees, the arc to %.0f" % [i, rad_to_deg(tip.angle()), angles[i]])
+		ctx.check(absf(tip.length() - arc.radius) < 3.0, "Frame %d: the blade should reach the arc's edge (%.0f of %.0f px)" % [i, tip.length(), arc.radius])
+	# An enemy the trail passes through must be hit.
+	var worst: float = 0.0
+	for i in 21:
+		var edge: Vector2 = arc.position + Vector2.from_angle(deg_to_rad(lerpf(arc.start_angle, arc.end_angle, i / 20.0))) * arc.radius
+		worst = maxf(worst, edge.distance_to(edge.clamp(hit_area.position, hit_area.end)))
+	ctx.check(worst <= 6.5, "The arc should stay within a few pixels of the area that hits (it reaches %.0f px past it)" % worst)
