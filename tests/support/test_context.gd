@@ -16,9 +16,10 @@ var _held_keys: Array[Key] = []
 
 func _init(scene_tree: SceneTree) -> void:
 	tree = scene_tree
-	# A file per run, so tests never touch the player's own progress and runs
-	# side by side don't share one.
+	# Files per run, so tests never touch the player's own progress and
+	# settings and runs side by side don't share them.
 	Progress.path = "user://test_progress_%d.json" % OS.get_process_id()
+	VolumeSettings.path = "user://test_settings_%d.json" % OS.get_process_id()
 
 
 func check(condition: bool, message: String) -> void:
@@ -84,7 +85,7 @@ func joy_axis(device: int, axis: JoyAxis, value: float) -> void:
 
 
 ## Called by the runner after each test: releases input, frees the room,
-## deletes saved progress, and removes any extra player bindings the test created.
+## deletes saved progress and settings, and removes any extra player bindings the test created.
 func reset() -> void:
 	for key: Key in _held_keys.duplicate():
 		release_key(key)
@@ -93,8 +94,10 @@ func reset() -> void:
 	if is_instance_valid(_room):
 		_room.queue_free()
 	_room = null
-	if FileAccess.file_exists(Progress.path):
-		DirAccess.remove_absolute(Progress.path)
+	for path: String in [Progress.path, VolumeSettings.path]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+	VolumeSettings.load_saved()  # No file: back to full volume.
 	# A hit-stop still running must not slow down the next test, and a room
 	# transition cut short must not leave the game paused.
 	Engine.time_scale = 1.0

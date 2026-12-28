@@ -8,6 +8,11 @@ extends AudioStreamPlayer
 @export var song: ChiptuneSong
 
 
+## Its own volume setting. In _init(), so a scene can still pick another bus.
+func _init() -> void:
+	bus = VolumeSettings.MUSIC
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if song:

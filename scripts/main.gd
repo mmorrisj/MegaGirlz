@@ -24,6 +24,7 @@ var cleared: Array[StringName] = []
 
 
 func _ready() -> void:
+	VolumeSettings.load_saved()
 	cleared = Progress.load_cleared()
 	_pause_menu.restart_requested.connect(func() -> void: start_stage(stage))
 	_pause_menu.quit_requested.connect(show_title)

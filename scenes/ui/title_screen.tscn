@@ -6,6 +6,7 @@
 [ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="4_glow"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="5_music"]
 [ext_resource type="Resource" path="res://assets/audio/music/title.tres" id="6_song"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="7_options"]
 
 [node name="TitleScreen" type="Node2D"]
 script = ExtResource("1_title")
@@ -46,8 +47,11 @@ color = Color(1.8, 1.15, 0, 1)
 [node name="Menu" type="Node2D" parent="."]
 position = Vector2(240, 160)
 script = ExtResource("3_menu")
-options = PackedStringArray("START", "QUIT")
+options = PackedStringArray("START", "OPTIONS", "QUIT")
 pixel_scale = 2
+
+[node name="OptionsMenu" parent="." instance=ExtResource("7_options")]
+position = Vector2(240, 160)
 
 [node name="Hint" type="Node2D" parent="."]
 position = Vector2(240, 248)

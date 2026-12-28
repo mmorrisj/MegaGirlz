@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_label"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_menu.gd" id="3_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="4_options"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 layer = 20
@@ -24,5 +25,8 @@ pixel_scale = 3
 [node name="Menu" type="Node2D" parent="."]
 position = Vector2(240, 132)
 script = ExtResource("3_menu")
-options = PackedStringArray("RESUME", "RESTART STAGE", "QUIT TO TITLE")
+options = PackedStringArray("RESUME", "RESTART STAGE", "OPTIONS", "QUIT TO TITLE")
 pixel_scale = 2
+
+[node name="OptionsMenu" parent="." instance=ExtResource("4_options")]
+position = Vector2(240, 132)
