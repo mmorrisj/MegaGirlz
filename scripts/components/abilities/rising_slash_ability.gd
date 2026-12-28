@@ -44,14 +44,15 @@ func _ready() -> void:
 	_hitbox.add_child(shape)
 	_hitbox.hit_landed.connect(_on_hit_landed)
 	# The air slash's trail, swept the other way: from low in front to
-	# straight overhead.
+	# overhead. Its circle passes through the tip of the blade in both
+	# rising_slash frames.
 	_arc = SlashArc.new()
 	_arc.name = "RisingSlashArc"
-	_arc.position = Vector2(4, -14)
-	_arc.radius = 44.0
-	_arc.thickness = 14.0
+	_arc.position = Vector2(1, -30)
+	_arc.radius = 33.0
+	_arc.thickness = 11.0
 	_arc.start_angle = 65.0
-	_arc.end_angle = -95.0
+	_arc.end_angle = -70.0
 	_arc.delay = 0.0
 	_arc.sweep_time = 0.09
 	_arc.fade_time = 0.18
