@@ -1,5 +1,5 @@
 class_name GuardianBot
-extends CharacterBody2D
+extends Boss
 ## Boss of Magic Cliffs: a hulking robot that alternates two attacks.
 ## - Volley: turns to face the active sister, charges (its visor brightens:
 ##   the cue to get ready to jump), then fires a row of pellets along the
@@ -18,19 +18,14 @@ extends CharacterBody2D
 ## It sleeps until start_fight() (a BossArena calls it) and ignores hits
 ## while asleep. reset_fight() puts it back for another attempt.
 
-## Emitted when its health runs out, just before it disappears.
-signal defeated
 signal fired(pellet: Projectile)
 signal leapt
 signal landed
-## Emitted when a sister hits one of its weaknesses (attack: Hitbox.attack).
-signal weak_point_hit(attack: StringName)
 
 enum State { DORMANT, IDLE, CHARGE, VOLLEY, LEAP }
 
 const PELLET_SCENE: PackedScene = preload("res://scenes/projectiles/energy_pellet.tscn")
 const SHOCKWAVE_SCENE: PackedScene = preload("res://scenes/vfx/shockwave.tscn")
-const SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
 
 @export var gravity: float = 900.0
 ## 1 = facing right, -1 = left.
@@ -66,13 +61,6 @@ const SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
 @export var dash_daze_multiplier: int = 3
 ## How long a landing leaves it dazed (never longer than its rest).
 @export var daze_time: float = 0.8
-@export var weak_hit_stop_time: float = 0.12
-
-@export_group("When hit")
-@export var hit_stop_time: float = 0.05
-@export_range(0.0, 1.0) var hit_shake: float = 0.15
-@export var defeat_stop_time: float = 0.3
-@export_range(0.0, 1.0) var defeat_shake: float = 0.9
 
 var state: State = State.DORMANT
 
@@ -81,30 +69,21 @@ var _shots_left: int = 0
 var _next_is_leap: bool = false
 var _home: Vector2
 var _daze_left: float = 0.0
-## Set by the damage filter for _on_hit, which runs right after it.
-var _weak_attack: StringName = &""
 
-@onready var _health: HealthComponent = $Health
 @onready var _hurtbox: Hurtbox = $Hurtbox
 @onready var _sight: Area2D = $Sight
 @onready var _visual: GuardianBotVisual = $Visual
 
 
 func _ready() -> void:
+	super()
 	_home = global_position
-	_hurtbox.hit.connect(_on_hit)
-	_hurtbox.guard = func() -> bool: return state == State.DORMANT
-	_hurtbox.damage_filter = _apply_weaknesses
-	_health.died.connect(_on_died)
+	watch_hurtbox(_hurtbox)
 	_set_facing(facing)
 
 
-func get_health() -> HealthComponent:
-	return _health
-
-
-func is_angry() -> bool:
-	return _health.health * 2 <= _health.max_health
+func is_dormant() -> bool:
+	return state == State.DORMANT
 
 
 func start_fight() -> void:
@@ -239,46 +218,23 @@ func _set_facing(new_facing: int) -> void:
 	_visual.scale.x = facing
 
 
-## The Hurtbox's damage_filter: each sister's weakness (see the top).
-func _apply_weaknesses(damage: int, attack: StringName) -> int:
-	_weak_attack = &""
+## Each sister's weakness (see the top).
+func _weakness_multiplier(attack: StringName) -> int:
 	if attack == &"smash":
-		_weak_attack = attack
-		return damage * smash_multiplier
+		return smash_multiplier
 	if attack == &"shuriken" and state == State.CHARGE:
-		_weak_attack = attack
-		_jam_cannon()
-		return damage * shuriken_charge_multiplier
+		return shuriken_charge_multiplier
 	if attack == &"dash" and is_dazed():
-		_weak_attack = attack
-		return damage * dash_daze_multiplier
-	return damage
+		return dash_daze_multiplier
+	return 1
 
 
-## A shuriken in the charging cannon: no volley this time.
-func _jam_cannon() -> void:
-	_visual.charge = 0.0
-	_rest(rest_time_now())
+## A shuriken in the charging cannon jams it: no volley this time.
+func _on_weakness(attack: StringName) -> void:
+	if attack == &"shuriken":
+		_visual.charge = 0.0
+		_rest(rest_time_now())
 
 
-func _on_hit(_damage: int, _from: Vector2, _attack: StringName) -> void:
-	ShakeCamera.shake(get_tree(), hit_shake)
-	if _weak_attack.is_empty():
-		HitStop.freeze(get_tree(), hit_stop_time)
-		return
-	var attack: StringName = _weak_attack
-	_weak_attack = &""
-	var spark: CPUParticles2D = SPARK_SCENE.instantiate()
-	spark.color = Color(3.0, 3.0, 3.0)
-	spark.amount = 24
-	get_parent().add_child(spark)
-	spark.global_position = global_position
-	weak_point_hit.emit(attack)
-	HitStop.freeze(get_tree(), weak_hit_stop_time)
-
-
-func _on_died() -> void:
-	HitStop.freeze(get_tree(), defeat_stop_time)
-	EnemyDefeat.burst(self, _visual.eye_color, 0.0, defeat_shake)
-	defeated.emit()
-	queue_free()
+func _burst_color() -> Color:
+	return _visual.eye_color

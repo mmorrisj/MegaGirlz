@@ -1,0 +1,105 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/harbor_crane/claw_glow/idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/harbor_crane/claw_glow/warn.png" id="warn"]
+[ext_resource type="Texture2D" path="res://assets/enemies/harbor_crane/claw_glow/slam.png" id="slam"]
+[ext_resource type="Texture2D" path="res://assets/enemies/harbor_crane/claw_glow/stuck.png" id="stuck"]
+[ext_resource type="Texture2D" path="res://assets/enemies/harbor_crane/claw_glow/carry.png" id="carry"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="warn_0"]
+atlas = ExtResource("warn")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="warn_1"]
+atlas = ExtResource("warn")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="slam_0"]
+atlas = ExtResource("slam")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="slam_1"]
+atlas = ExtResource("slam")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="stuck_0"]
+atlas = ExtResource("stuck")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="stuck_1"]
+atlas = ExtResource("stuck")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="carry_0"]
+atlas = ExtResource("carry")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="carry_1"]
+atlas = ExtResource("carry")
+region = Rect2(48, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("warn_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("warn_1")
+}],
+"loop": true,
+"name": &"warn",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("slam_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("slam_1")
+}],
+"loop": true,
+"name": &"slam",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stuck_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("stuck_1")
+}],
+"loop": true,
+"name": &"stuck",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("carry_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("carry_1")
+}],
+"loop": true,
+"name": &"carry",
+"speed": 5.0
+}]

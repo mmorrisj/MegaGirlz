@@ -1,0 +1,28 @@
+# Which layers of harbor_crane.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# The cab and the claw are separate sheets because the claw drops on its own
+# cable. Both "glow" layers are drawn white and tinted in game with the
+# crane's light color, brightening as a warning before each attack.
+
+source = "harbor_crane.aseprite"
+
+[[sheet]]
+name = "Cab"
+dir = "cab"
+layers = ["cab"]
+
+[[sheet]]
+name = "Cab window glow (emissive overlay)"
+dir = "cab_glow"
+layers = ["cab_glow"]
+
+[[sheet]]
+name = "Claw"
+dir = "claw"
+layers = ["claw"]
+
+[[sheet]]
+name = "Claw light glow (emissive overlay)"
+dir = "claw_glow"
+layers = ["claw_glow"]
