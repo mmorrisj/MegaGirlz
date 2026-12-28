@@ -7,7 +7,7 @@ extends Node
 ## and lets tests load the whole game like any other scene.
 ##
 ## A stage may have a `finished` signal (e.g. after its boss); Main then
-## marks it cleared and returns to stage select.
+## marks it cleared, saves that (see Progress) and returns to stage select.
 
 @export var title_scene: PackedScene
 @export var stage_select_scene: PackedScene
@@ -17,13 +17,14 @@ extends Node
 var current: Node = null
 ## The stage played last, which RESTART STAGE starts again.
 var stage: StageInfo = null
-## Ids of the stages finished since the game was opened.
+## Ids of the stages finished, in this game or an earlier one.
 var cleared: Array[StringName] = []
 
 @onready var _pause_menu: PauseMenu = $PauseMenu
 
 
 func _ready() -> void:
+	cleared = Progress.load_cleared()
 	_pause_menu.restart_requested.connect(func() -> void: start_stage(stage))
 	_pause_menu.quit_requested.connect(show_title)
 	show_title()
@@ -58,6 +59,7 @@ func start_stage(info: StageInfo) -> void:
 func _on_stage_finished() -> void:
 	if not cleared.has(stage.id):
 		cleared.append(stage.id)
+		Progress.save_cleared(cleared)
 	show_stage_select()
 
 
