@@ -1,13 +1,14 @@
 class_name SlashArc
 extends Node2D
 ## Crescent sword trail for the overhead air slash. It sweeps from above the
-## head down to the front, then fades. Drawn in code because the base sprite
-## has no air-slash art. Place it at the shoulder; it mirrors with facing.
+## head down to the front, then fades. The blade in the `air_slash` frames
+## follows it, so change the two together (tests/test_air_slash.gd compares
+## them). Place it at the shoulder; it mirrors with facing.
 
 ## Distance from the shoulder to the outer edge of the trail.
-@export var radius: float = 25.0
+@export var radius: float = 32.0
 ## Width of the trail at the blade end; it tapers to nothing at the tail.
-@export var thickness: float = 9.0
+@export var thickness: float = 10.0
 ## Angles in degrees: 0 points forward, -90 straight up.
 @export var start_angle: float = -115.0
 @export var end_angle: float = 50.0
@@ -45,6 +46,12 @@ func stop() -> void:
 	visible = false
 
 
+## Where the blade end of the trail points `time` seconds after play(), in
+## degrees like start_angle.
+func get_blade_angle(time: float) -> float:
+	return lerpf(start_angle, end_angle, ease(clampf((time - delay) / sweep_time, 0.0, 1.0), 0.5))
+
+
 func _process(delta: float) -> void:
 	if _time < 0.0:
 		return
@@ -58,10 +65,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if _time < delay:
 		return
-	var sweep: float = ease(clampf((_time - delay) / sweep_time, 0.0, 1.0), 0.5)
 	var alpha: float = 1.0 - clampf((_time - delay - sweep_time) / fade_time, 0.0, 1.0)
 	var from: float = deg_to_rad(start_angle)
-	var to: float = lerpf(from, deg_to_rad(end_angle), sweep)
+	var to: float = deg_to_rad(get_blade_angle(_time))
 	var white := Color(brightness, brightness, brightness, alpha)
 	_draw_crescent(from, to, radius, thickness, white)
 	var edge := _edge_color
