@@ -89,3 +89,9 @@ func is_down_just_pressed() -> bool:
 
 func is_pause_just_pressed() -> bool:
 	return Input.is_action_just_pressed(_pause)
+
+
+## Any of this player's buttons except the directions, e.g. to skip a scene.
+func is_any_just_pressed() -> bool:
+	return is_jump_just_pressed() or is_attack_just_pressed() or is_ability_just_pressed() \
+			or is_swap_next_just_pressed() or is_swap_prev_just_pressed() or is_pause_just_pressed()

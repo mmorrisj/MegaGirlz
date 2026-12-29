@@ -11,6 +11,9 @@ extends Node
 
 @export var title_scene: PackedScene
 @export var stage_select_scene: PackedScene
+## Whether the title opens with the climb up the skyscraper, the first time
+## it is shown. Quitting a stage goes straight to the menu.
+@export var play_opening: bool = true
 ## The stages on offer, in stage select order.
 @export var stages: Array[StageInfo] = []
 
@@ -29,10 +32,16 @@ func _ready() -> void:
 	_pause_menu.restart_requested.connect(func() -> void: start_stage(stage))
 	_pause_menu.quit_requested.connect(show_title)
 	show_title()
+	# Build the stages' music while the player looks at the title.
+	for info in stages:
+		if info.song:
+			info.song.prepare()
 
 
 func show_title() -> void:
 	var title: TitleScreen = title_scene.instantiate()
+	title.play_opening = play_opening
+	play_opening = false
 	# Deferred: the request comes from inside the screen being replaced.
 	title.start_requested.connect(show_stage_select, CONNECT_DEFERRED)
 	title.quit_requested.connect(get_tree().quit, CONNECT_DEFERRED)

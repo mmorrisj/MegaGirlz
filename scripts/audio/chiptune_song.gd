@@ -5,7 +5,8 @@ extends Resource
 ## editable in the Inspector. See ChiptuneChannel for the note format.
 ##
 ## Each channel is one voice; they all share the step grid (steps_per_beat
-## steps per beat at bpm). The song loops after its longest channel.
+## steps per beat at bpm). The song loops after its longest channel, back to
+## its start or, if it has an intro, to the end of that.
 
 const MIX_RATE: int = 22050
 ## Fade at each end of a note, in seconds, so notes don't click.
@@ -13,22 +14,65 @@ const EDGE: float = 0.003
 
 @export var bpm: float = 150.0
 @export var steps_per_beat: int = 4
+## Steps at the start that play only once: the loop returns to just after them.
+@export var intro_steps: int = 0
 @export var channels: Array[ChiptuneChannel] = []
 
 ## Synthesized loops by resource path, so a song is built once per run even
 ## though every stage load gets a fresh copy of its scene.
 static var _cache: Dictionary = {}
+## Songs being built in the background: resource path to
+## the song doing it, which also keeps that song alive until it is done.
+static var _pending: Dictionary = {}
+
+## Set by a background build; only read once its task is done.
+var _built: AudioStreamWAV = null
+var _build_task: int = -1
 
 
+## The finished loop. Builds it on the spot if nobody called prepare(),
+## which takes a second or so for a long song.
 func get_stream() -> AudioStreamWAV:
-	var key: String = resource_path if not resource_path.is_empty() else str(get_instance_id())
+	var key: String = _get_key()
+	if _pending.has(key):
+		var builder: ChiptuneSong = _pending[key]
+		WorkerThreadPool.wait_for_task_completion(builder._build_task)
+		_cache[key] = builder._built
+		builder._built = null
+		_pending.erase(key)
 	if not _cache.has(key):
 		_cache[key] = synthesize()
 	return _cache[key]
 
 
+## Starts building the loop on a background thread, so the game doesn't
+## freeze when the song is first needed.
+func prepare() -> void:
+	var key: String = _get_key()
+	if not _cache.has(key) and not _pending.has(key):
+		_pending[key] = self
+		_build_task = WorkerThreadPool.add_task(_build, false, "Build " + key)
+
+
+func _build() -> void:
+	_built = synthesize()
+
+
+func _get_key() -> String:
+	return resource_path if not resource_path.is_empty() else str(get_instance_id())
+
+
 func step_seconds() -> float:
 	return 60.0 / bpm / steps_per_beat
+
+
+func get_intro_seconds() -> float:
+	return float(intro_steps * _step_samples()) / MIX_RATE
+
+
+## A whole number of samples, so every step is equally long.
+func _step_samples() -> int:
+	return roundi(step_seconds() * MIX_RATE)
 
 
 func synthesize() -> AudioStreamWAV:
@@ -42,7 +86,7 @@ func synthesize() -> AudioStreamWAV:
 				clean.append(part.strip_edges())
 		parsed.append(clean)
 		steps = maxi(steps, clean.size())
-	var step_samples: int = int(round(step_seconds() * MIX_RATE))
+	var step_samples: int = _step_samples()
 	var count: int = maxi(steps * step_samples, 1)
 	var mix := PackedFloat32Array()
 	mix.resize(count)
@@ -59,7 +103,7 @@ func synthesize() -> AudioStreamWAV:
 	stream.stereo = false
 	stream.data = data
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_begin = 0
+	stream.loop_begin = intro_steps * step_samples
 	stream.loop_end = count
 	return stream
 
@@ -95,6 +139,9 @@ func _note(channel: ChiptuneChannel, hz: float, start: int, length: int, edge: i
 	var wave: int = channel.wave
 	var duty: float = channel.duty
 	var end: int = mini(start + length, mix.size())
+	# One-pole low-pass: each sample moves this share of the way to the wave.
+	var follow: float = 1.0 - exp(-TAU * channel.cutoff / MIX_RATE) if channel.cutoff > 0.0 else 1.0
+	var soft: float = 0.0
 	for s in range(start, end):
 		var t: int = s - start
 		phase += step
@@ -116,7 +163,8 @@ func _note(channel: ChiptuneChannel, hz: float, start: int, length: int, edge: i
 			env *= float(t) / edge
 		elif end - s < edge:
 			env *= float(end - s) / edge
-		mix[s] += value * env * volume
+		soft += (value - soft) * follow
+		mix[s] += soft * env * volume
 
 
 ## Frequency of a note name such as "A4" (440 Hz), "C#5" or "Bb3"; 0 if it

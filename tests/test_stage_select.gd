@@ -26,6 +26,7 @@ func _open(ctx: TestContext, cleared: Array[StringName] = []) -> StageSelect:
 ## The whole game, with a second stage: the test room.
 func _start_game(ctx: TestContext) -> Main:
 	var main: Main = load(MAIN).instantiate()
+	main.play_opening = false
 	var second: StageInfo = _stage(&"test_room", "TEST ROOM")
 	second.scene = load("res://scenes/levels/test_room.tscn")
 	main.stages = [main.stages[0], second]
