@@ -21,13 +21,45 @@ const EDGE: float = 0.003
 ## Synthesized loops by resource path, so a song is built once per run even
 ## though every stage load gets a fresh copy of its scene.
 static var _cache: Dictionary = {}
+## Songs being built in the background: resource path to
+## the song doing it, which also keeps that song alive until it is done.
+static var _pending: Dictionary = {}
+
+## Set by a background build; only read once its task is done.
+var _built: AudioStreamWAV = null
+var _build_task: int = -1
 
 
+## The finished loop. Builds it on the spot if nobody called prepare(),
+## which takes a second or so for a long song.
 func get_stream() -> AudioStreamWAV:
-	var key: String = resource_path if not resource_path.is_empty() else str(get_instance_id())
+	var key: String = _get_key()
+	if _pending.has(key):
+		var builder: ChiptuneSong = _pending[key]
+		WorkerThreadPool.wait_for_task_completion(builder._build_task)
+		_cache[key] = builder._built
+		builder._built = null
+		_pending.erase(key)
 	if not _cache.has(key):
 		_cache[key] = synthesize()
 	return _cache[key]
+
+
+## Starts building the loop on a background thread, so the game doesn't
+## freeze when the song is first needed.
+func prepare() -> void:
+	var key: String = _get_key()
+	if not _cache.has(key) and not _pending.has(key):
+		_pending[key] = self
+		_build_task = WorkerThreadPool.add_task(_build, false, "Build " + key)
+
+
+func _build() -> void:
+	_built = synthesize()
+
+
+func _get_key() -> String:
+	return resource_path if not resource_path.is_empty() else str(get_instance_id())
 
 
 func step_seconds() -> float:

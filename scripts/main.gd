@@ -32,6 +32,10 @@ func _ready() -> void:
 	_pause_menu.restart_requested.connect(func() -> void: start_stage(stage))
 	_pause_menu.quit_requested.connect(show_title)
 	show_title()
+	# Build the stages' music while the player looks at the title.
+	for info in stages:
+		if info.song:
+			info.song.prepare()
 
 
 func show_title() -> void:

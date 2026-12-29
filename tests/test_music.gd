@@ -86,6 +86,22 @@ func test_each_stage_has_its_own_song(ctx: TestContext) -> void:
 	ctx.check(", ".join(songs) == "stage.tres, harbor.tres, city.tres", "Each stage should play its own song (got %s)" % ", ".join(songs))
 
 
+func test_stage_songs_are_built_ahead(ctx: TestContext) -> void:
+	var main: Node = load("res://scenes/main.tscn").instantiate()
+	for info: StageInfo in main.stages:
+		var level: Node = info.scene.instantiate()
+		ctx.check(info.song != null and info.song == (level.get_node("Music") as MusicPlayer).song, "%s should name the song it plays" % info.id)
+		level.free()
+	main.free()
+	var song: ChiptuneSong = (load("res://assets/audio/music/title.tres") as ChiptuneSong).duplicate()
+	song.channels = [song.channels[0]]
+	song.prepare()
+	song.prepare()  # Asking twice is harmless.
+	var built: AudioStreamWAV = song.get_stream()
+	ctx.check(built != null and built.data == song.synthesize().data, "A song built in the background should be the same")
+	ctx.check(song.get_stream() == built, "and be reused")
+
+
 func test_music_fades_when_the_boss_falls(ctx: TestContext) -> void:
 	var level: Node = ctx.load_room("res://scenes/levels/magic_cliffs.tscn")
 	var music: MusicPlayer = level.get_node("Music")
