@@ -6,6 +6,9 @@ extends StaticBody2D
 ##
 ## Place signs only over something safe to land on, never over a pit.
 
+## Emitted as it starts to flicker, if it is on screen (its buzz plays then).
+signal warned
+
 ## A flash is one dim and one bright spell. More than 3 a second can be
 ## harmful to look at, so don't shorten this.
 const FLICKER_STEP: float = 1.0 / 6.0
@@ -25,6 +28,7 @@ const FLICKER_STEP: float = 1.0 / 6.0
 var _time: float = 0.0
 var _lit: bool = false
 var _bright: bool = false
+var _warning: bool = false
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _label: PixelLabel = $Label
@@ -75,6 +79,14 @@ func _update() -> void:
 	if bright != _bright:
 		_bright = bright
 		_show()
+	var warning: bool = _lit and flicker >= 0.0
+	if warning and not _warning and _is_on_screen():
+		warned.emit()
+	_warning = warning
+
+
+func _is_on_screen() -> bool:
+	return get_viewport_rect().has_point(get_global_transform_with_canvas().origin)
 
 
 func _show() -> void:

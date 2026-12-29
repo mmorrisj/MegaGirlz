@@ -1,6 +1,6 @@
 # Neon City, the third stage
 
-Status: approved 2026-12-29. Being built in the order below.
+Status: approved and built 2026-12-29. Not yet playtested by a person.
 
 ## Why
 

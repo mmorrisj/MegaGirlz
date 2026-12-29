@@ -6,6 +6,7 @@ const SONGS: Array[String] = [
 	"res://assets/audio/music/stage.tres",
 	"res://assets/audio/music/title.tres",
 	"res://assets/audio/music/harbor.tres",
+	"res://assets/audio/music/city.tres",
 ]
 
 
@@ -65,13 +66,13 @@ func test_title_and_stage_play_their_music(ctx: TestContext) -> void:
 
 func test_each_stage_has_its_own_song(ctx: TestContext) -> void:
 	var songs: Array[String] = []
-	for level in ["res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn"]:
+	for level in ["res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn", "res://scenes/levels/neon_city.tscn"]:
 		var room: Node = ctx.load_room(level)
 		await ctx.physics_frames(2)
 		var music: MusicPlayer = room.get_node("Music")
 		ctx.check(music.playing, "%s should play music" % level.get_file())
 		songs.append(music.song.resource_path.get_file())
-	ctx.check(", ".join(songs) == "stage.tres, harbor.tres", "Each stage should play its own song (got %s)" % ", ".join(songs))
+	ctx.check(", ".join(songs) == "stage.tres, harbor.tres, city.tres", "Each stage should play its own song (got %s)" % ", ".join(songs))
 
 
 func test_music_fades_when_the_boss_falls(ctx: TestContext) -> void:
