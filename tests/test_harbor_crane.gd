@@ -43,7 +43,7 @@ func test_walking_in_starts_the_fight_and_seals_the_room(ctx: TestContext) -> vo
 		if arena.state == BossArena.State.FIGHTING:
 			break
 	ctx.release_key(KEY_D)
-	await ctx.physics_frames(3)
+	await ctx.physics_frames(60)  # its health bar fills first
 	ctx.check(arena.state == BossArena.State.FIGHTING and crane.state != HarborCrane.State.DORMANT, "Walking in should wake it")
 	ctx.check(arena.get_node("LeftGate").is_closed() and arena.get_node("RightGate").is_closed(), "Both gates should close")
 	ctx.check(arena.get_node("BossHealthBar").visible, "Its health bar should appear")

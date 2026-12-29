@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://scripts/ui/boss_health_bar.gd" id="boss_bar"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/gate.tres" id="sfx_gate"]
 [ext_resource type="PackedScene" path="res://scenes/ui/health_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ready_banner.tscn" id="ready"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="label"]
 [ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/stage_clear.tres" id="clear"]
@@ -251,6 +252,8 @@ recipe = ExtResource("sfx_gate")
 
 [node name="HealthHud" parent="." node_paths=PackedStringArray("party") instance=ExtResource("hud")]
 party = NodePath("../Party")
+
+[node name="ReadyBanner" parent="." instance=ExtResource("ready")]
 
 [node name="ClearBanner" type="CanvasLayer" parent="."]
 layer = 10
