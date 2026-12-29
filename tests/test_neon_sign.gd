@@ -56,3 +56,16 @@ func test_it_warns_before_it_goes_dark_without_flashing_fast(ctx: TestContext) -
 	ctx.check(flashes.size() >= 4, "It should flicker and light up again (%d times)" % flashes.size())
 	for i in range(3, flashes.size()):
 		ctx.check(flashes[i] - flashes[i - 3] >= 60, "No more than 3 flashes in a second")
+
+
+func test_it_buzzes_once_per_warning_and_only_on_screen(ctx: TestContext) -> void:
+	var neon: NeonSign = _setup(ctx)[0]
+	var buzzes: Array[int] = [0]
+	(neon.get_node("Buzz") as SfxPlayer).played.connect(func() -> void: buzzes[0] += 1)
+	await ctx.physics_frames(80)
+	ctx.check(buzzes[0] == 0, "It should be quiet while it is steadily lit")
+	await ctx.physics_frames(60)
+	ctx.check(buzzes[0] == 1, "It should buzz once as it flickers (%d)" % buzzes[0])
+	neon.position.y = -2000.0
+	await ctx.physics_frames(200)
+	ctx.check(buzzes[0] == 1, "A sign off screen should stay quiet (%d)" % buzzes[0])

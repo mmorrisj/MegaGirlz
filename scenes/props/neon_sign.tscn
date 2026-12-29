@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/props/neon_sign.gd" id="1_sign"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_label"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="3_sfx"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/sign_buzz.tres" id="4_buzz"]
 
 [node name="NeonSign" type="StaticBody2D"]
 collision_mask = 0
@@ -12,3 +14,9 @@ one_way_collision = true
 
 [node name="Label" type="Node2D" parent="."]
 script = ExtResource("2_label")
+
+[node name="Buzz" type="Node" parent="."]
+script = ExtResource("3_sfx")
+recipe = ExtResource("4_buzz")
+
+[connection signal="warned" from="." to="Buzz" method="play"]
