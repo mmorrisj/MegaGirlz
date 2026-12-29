@@ -7,13 +7,16 @@ extends Node2D
 ##
 ## Every strand rides the same ripple, which travels downwind, so they move
 ## together like a flag; small delays between them keep it from looking
-## stiff. Strands gather in threes into pointed locks. Place it in front of the sister, at her position.
+## stiff. Strands gather in threes into pointed locks, or, when `plaited`,
+## each one is a braid. Place it in front of the sister, at her position.
 
 ## Whose hair it is: it takes her hair color, in the same three shades.
 @export var sister: Sister
 ## One strand each, drawn in order: x and y of its root next to her origin,
 ## its length, and its thickness at the root, all in pixels.
 @export var strands: Array[Vector4i] = []
+## Draws each strand as a braid instead of loose hair.
+@export var plaited: bool = false
 @export_group("Wind")
 ## Which way it blows: -1 to the left, 1 to the right.
 @export_enum("Left:-1", "Right:1") var direction: int = -1
@@ -39,6 +42,10 @@ const FLUTTER_HEIGHT: float = 0.4
 const STRAND_DELAY: float = 0.018
 ## Strands in a lock. Their tips meet in a point.
 const LOCK: int = 3
+## Pixels from one crossing of a braid to the next.
+const PLAIT_LENGTH: int = 4
+## Pixels of loose hair past the end of a braid.
+const PLAIT_TAIL: int = 4
 
 var _time: float = 0.0
 
@@ -63,6 +70,10 @@ func get_sway(index: int, along: int, time: float) -> float:
 
 func _draw() -> void:
 	var light: Color = sister.hair_color if sister else Color.WHITE
+	if plaited:
+		for index in strands.size():
+			_draw_plait(index, light)
+		return
 	# Fills first, then the shading, so no strand hides the lines between
 	# the locks.
 	var spans: Array[PackedInt32Array] = []
@@ -74,6 +85,25 @@ func _draw() -> void:
 			_shade(index, spans[index], light.darkened(0.55))
 		elif index % LOCK == 0:
 			_shade(index, spans[index], light.darkened(0.3))
+
+
+## A row of plump links, pinched in and dark where they cross, then a loose
+## tail. The bumpy outline is what makes it read as a braid.
+func _draw_plait(index: int, light: Color) -> void:
+	var strand: Vector4i = strands[index]
+	var mid: Color = light.darkened(0.3)
+	var dark: Color = light.darkened(0.55)
+	for along in strand.z:
+		var x: int = strand.x + along * direction
+		var top: int = strand.y + roundi(get_sway(index, along, _time))
+		var left: int = strand.z - along
+		if left <= PLAIT_TAIL:
+			draw_rect(Rect2(x, top + 1, 1, maxi(1, (strand.w - 1) * left / PLAIT_TAIL)), mid)
+		elif along % PLAIT_LENGTH == PLAIT_LENGTH - 1:
+			draw_rect(Rect2(x, top + 1, 1, strand.w - 2), dark)
+		else:
+			draw_rect(Rect2(x, top, 1, strand.w), light)
+			draw_rect(Rect2(x, top + strand.w - 1, 1, 1), mid)
 
 
 ## The top and bottom row of each column of a strand, one after the other.

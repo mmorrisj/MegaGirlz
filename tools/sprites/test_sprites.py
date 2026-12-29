@@ -189,6 +189,32 @@ class AsepriteFileTest(unittest.TestCase):
         self.assertEqual(sprite.leaf_layers("group"), [1])
 
 
+class RecipeTagsTest(unittest.TestCase):
+    def build_with(self, tags: str) -> list[str]:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            sprite = two_layer_sprite()
+            sprite.tags = [Tag("idle", 0, 0), Tag("run", 0, 0)]
+            write(base / "source.aseprite", sprite)
+            (base / "sprites.toml").write_text(
+                'source = "source.aseprite"\n[[sheet]]\nname = "Sheet"\n'
+                f'dir = "out"\nlayers = ["bottom"]\n{tags}\n',
+                encoding="utf-8",
+            )
+            written = build(load_recipe(base / "sprites.toml"), check=False)
+            return [path.name for path in written]
+
+    def test_every_tag_is_exported_by_default(self) -> None:
+        self.assertEqual(self.build_with(""), ["idle.png", "run.png"])
+
+    def test_a_sheet_can_list_its_tags(self) -> None:
+        self.assertEqual(self.build_with('tags = ["idle"]'), ["idle.png"])
+
+    def test_unknown_tag_is_an_error(self) -> None:
+        with self.assertRaises(ValueError):
+            self.build_with('tags = ["idel"]')
+
+
 class PngTest(unittest.TestCase):
     def test_encode_then_decode_is_lossless(self) -> None:
         image = Image(2, 2, [RED, (0, 0, 0, 0), BLUE, (10, 20, 30, 255)])
