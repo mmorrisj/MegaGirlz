@@ -1,6 +1,6 @@
 # Neon City, the third stage
 
-Status: proposed 2026-12-29, waiting for the maintainer's approval.
+Status: approved 2026-12-29. Being built in the order below.
 
 ## Why
 

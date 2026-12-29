@@ -1,6 +1,6 @@
 class_name CameraLimitsPan
 extends Node
-## Moves a Camera2D's horizontal limits to new values without a jump.
+## Moves a Camera2D's limits to new values without a jump.
 ##
 ## Setting limits directly snaps the view when the camera is outside them
 ## (locking a boss room) or far from where it would now sit (unlocking it).
@@ -21,13 +21,14 @@ func is_panning() -> bool:
 	return _tween != null and _tween.is_running()
 
 
-func pan_to(left: int, right: int) -> void:
+## Top and bottom move only if they are to change.
+func pan_to(left: int, right: int, top: int, bottom: int) -> void:
 	if _tween:
 		_tween.kill()
-	var half_width: float = camera.get_viewport_rect().size.x / 2.0
-	var center: float = camera.get_screen_center_position().x
-	var view_left: int = roundi(center - half_width)
-	var view_right: int = view_left + roundi(half_width * 2.0)
+	var screen: Vector2 = camera.get_viewport_rect().size
+	var corner: Vector2 = camera.get_screen_center_position() - screen / 2.0
+	var view_left: int = roundi(corner.x)
+	var view_right: int = view_left + roundi(screen.x)
 	camera.limit_left = view_left
 	camera.limit_right = view_right
 	_tween = create_tween().set_parallel(true)
@@ -37,6 +38,13 @@ func pan_to(left: int, right: int) -> void:
 	# Each limit at its own pace: one sliding far must not slow the other.
 	_tween.tween_method(_set_left, view_left, left, absf(left - view_left) / pan_speed)
 	_tween.tween_method(_set_right, view_right, right, absf(right - view_right) / pan_speed)
+	if top != camera.limit_top or bottom != camera.limit_bottom:
+		var view_top: int = roundi(corner.y)
+		var view_bottom: int = view_top + roundi(screen.y)
+		camera.limit_top = view_top
+		camera.limit_bottom = view_bottom
+		_tween.tween_method(_set_top, view_top, top, absf(top - view_top) / pan_speed)
+		_tween.tween_method(_set_bottom, view_bottom, bottom, absf(bottom - view_bottom) / pan_speed)
 	_tween.finished.connect(finished.emit)
 
 
@@ -46,3 +54,11 @@ func _set_left(value: float) -> void:
 
 func _set_right(value: float) -> void:
 	camera.limit_right = roundi(value)
+
+
+func _set_top(value: float) -> void:
+	camera.limit_top = roundi(value)
+
+
+func _set_bottom(value: float) -> void:
+	camera.limit_bottom = roundi(value)
