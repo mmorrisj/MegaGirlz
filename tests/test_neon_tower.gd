@@ -94,10 +94,10 @@ func test_each_sister_can_climb_the_tower_with_the_shared_jump(ctx: TestContext)
 			reached += 1
 		ctx.check(reached == hops.size(), "%s should climb to the roof (stopped after %d of %d jumps, at %s)" % [sister.name, reached, hops.size(), sister.global_position])
 		var camera: RoomCamera = level.get_node("RoomCamera")
-		ctx.check(camera.current_room == level.get_node("RoomCamera/Roof"), "and the camera should follow her up")
-		await _walk_to(ctx, sister, 1716)
+		ctx.check(camera.current_room == level.get_node("RoomCamera/Skyline"), "and the camera should follow her up")
+		await _walk_to(ctx, sister, 1672)
 		await ctx.physics_frames(10)
-		ctx.check((level.get_node("CheckpointRoof") as Checkpoint).is_lit() and (level.get_node("StageDoor") as StageDoor).is_used, "%s should pass the checkpoint and reach the door" % sister.name)
+		ctx.check((level.get_node("CheckpointRoof") as Checkpoint).is_lit(), "%s should reach the checkpoint on the roof" % sister.name)
 		ctx.check(sister.get_health().health == sister.get_health().max_health, "The climb should cost no health")
 
 

@@ -21,7 +21,8 @@ from build_sprites import decode_png, encode_png  # noqa: E402
 TILES = ROOT / "assets" / "tiles" / "neon_city"
 SKY = ROOT / "assets" / "backgrounds" / "neon_city"
 TILE = 16
-EXTRA_SKY = 32  # rows added above and below the skyline
+EXTRA_SKY = 32  # rows added above the skyline
+EXTRA_GROUND = 48  # and below it, so gaps between roofs never show its end
 
 # The pack's own colors.
 BLACK = (5, 9, 18, 255)
@@ -71,7 +72,7 @@ def build_tileset() -> Image:
 def build_sky() -> Image:
     halves = [decode_png((SKY / f"skyline_{half}.png").read_bytes()) for half in "ab"]
     width, height = halves[0].width, halves[0].height
-    sky = Image.blank(width * 2, height + EXTRA_SKY * 2)
+    sky = Image.blank(width * 2, height + EXTRA_SKY + EXTRA_GROUND)
     for y in range(sky.height):
         row = min(max(y - EXTRA_SKY, 0), height - 1)
         for x in range(sky.width):
