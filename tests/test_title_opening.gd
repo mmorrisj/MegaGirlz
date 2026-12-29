@@ -67,6 +67,21 @@ func test_it_plays_once_per_run(ctx: TestContext) -> void:
 	ctx.check((main.current.get_node("Menu") as PixelMenu).visible, "with the menu showing")
 
 
+func test_the_sisters_stand_firm(ctx: TestContext) -> void:
+	var main: Main = ctx.load_game()
+	await ctx.physics_frames(5)
+	for sister_name in ["Evie", "Gigi", "Lucy"]:
+		var sister: Sister = main.current.get_node("Sisters/" + sister_name)
+		var body: AnimatedSprite2D = sister.get_node("SquashPivot/Visual/Sprite")
+		var pivot: Node2D = sister.get_node("SquashPivot")
+		var place: Vector2 = body.global_position
+		var moved: bool = false
+		for i in 90:
+			await ctx.physics_frames(1)
+			moved = moved or body.animation != &"idle" or body.frame != 0 or body.global_position != place or pivot.scale != Vector2.ONE
+		ctx.check(not moved, "%s should not bob or bounce" % sister_name)
+
+
 func test_hair_streams_from_a_still_root(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(2)

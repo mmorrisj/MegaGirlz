@@ -18,16 +18,21 @@ extends Node2D
 ## Which way it blows: -1 to the left, 1 to the right.
 @export_enum("Left:-1", "Right:1") var direction: int = -1
 ## Ripples passing down the lock each second.
-@export var ripple_speed: float = 1.1
+@export var ripple_speed: float = 2.4
 ## How far the tip swings up and down, in pixels.
-@export var ripple_height: float = 3.5
+@export var ripple_height: float = 4.5
 ## Seconds from one gust to the next.
-@export var gust_time: float = 4.8
+@export var gust_time: float = 2.6
 ## How far the tip hangs below the root between gusts, in pixels.
-@export var sag: float = 12.0
+@export var sag: float = 7.0
 
 ## Pixels from one ripple to the next.
 const RIPPLE_LENGTH: float = 22.0
+## A second, quicker ripple on top, so the hair whips about instead of
+## swinging evenly: its speed, length and height next to the main one's.
+const FLUTTER_SPEED: float = 1.7
+const FLUTTER_LENGTH: float = 0.6
+const FLUTTER_HEIGHT: float = 0.4
 
 var _time: float = 0.0
 
@@ -44,6 +49,7 @@ func get_height(along: int, time: float) -> float:
 	var reach: float = float(along) / length
 	var gust: float = 0.5 + 0.5 * sin(TAU * t / gust_time)
 	var ripple: float = sin(TAU * (t * ripple_speed - along / RIPPLE_LENGTH))
+	ripple += FLUTTER_HEIGHT * sin(TAU * (t * ripple_speed * FLUTTER_SPEED - along / (RIPPLE_LENGTH * FLUTTER_LENGTH)))
 	# Squared, so the root stays put and the tip moves most.
 	return ripple * ripple_height * reach * (0.7 + 0.3 * gust) + sag * reach * reach * (1.0 - gust)
 
