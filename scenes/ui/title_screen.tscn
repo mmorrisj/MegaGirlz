@@ -114,7 +114,7 @@ position = Vector2(0, 186)
 position = Vector2(180, -18)
 script = ExtResource("hair")
 sister = NodePath("../Evie")
-length = 28
+length = 33
 thickness = 5
 offset = 0.0
 
@@ -125,7 +125,7 @@ position = Vector2(180, 0)
 position = Vector2(221, -19)
 script = ExtResource("hair")
 sister = NodePath("../Gigi")
-length = 26
+length = 31
 thickness = 7
 offset = 0.6
 
@@ -133,7 +133,7 @@ offset = 0.6
 position = Vector2(220, -14)
 script = ExtResource("hair")
 sister = NodePath("../Gigi")
-length = 22
+length = 26
 thickness = 6
 offset = 0.35
 
@@ -141,7 +141,7 @@ offset = 0.35
 position = Vector2(220, -10)
 script = ExtResource("hair")
 sister = NodePath("../Gigi")
-length = 16
+length = 20
 thickness = 4
 offset = 0.1
 
@@ -152,7 +152,7 @@ position = Vector2(222, 0)
 position = Vector2(260, -19)
 script = ExtResource("hair")
 sister = NodePath("../Lucy")
-length = 23
+length = 28
 thickness = 5
 offset = 1.7
 
