@@ -2,7 +2,6 @@ extends RefCounted
 ## The options screen, on the title and in the pause menu: music and sound
 ## volume, heard right away and remembered after the game closes.
 
-const MAIN: String = "res://scenes/main.tscn"
 
 
 func _bus_db(bus: StringName) -> float:
@@ -15,7 +14,7 @@ func _is_muted(bus: StringName) -> bool:
 
 ## The game on the title's options screen.
 func _open_title_options(ctx: TestContext) -> Main:
-	var main: Main = ctx.load_room(MAIN)
+	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)
 	await ctx.tap_key(KEY_S)
 	await ctx.tap_key(KEY_SPACE)
@@ -68,14 +67,14 @@ func test_title_options_change_both_and_are_remembered(ctx: TestContext) -> void
 	# As if the game was closed: nothing left but the file.
 	VolumeSettings.set_level(VolumeSettings.MUSIC, 10)
 	VolumeSettings.set_level(VolumeSettings.SFX, 10)
-	ctx.load_room(MAIN)
+	ctx.load_game()
 	await ctx.physics_frames(2)
 	ctx.check(VolumeSettings.get_level(VolumeSettings.MUSIC) == 8 and VolumeSettings.get_level(VolumeSettings.SFX) == 9, "The next game should start with them")
 	ctx.check(_bus_db(VolumeSettings.MUSIC) < _bus_db(VolumeSettings.SFX) and _bus_db(VolumeSettings.SFX) < 0.0, "and be heard that way")
 
 
 func test_options_in_the_pause_menu(ctx: TestContext) -> void:
-	var main: Main = ctx.load_room(MAIN)
+	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)
 	main.start_stage(main.stages[0])
 	await ctx.physics_frames(20)

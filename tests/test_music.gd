@@ -45,11 +45,22 @@ func test_songs_loop_cleanly(ctx: TestContext) -> void:
 		ctx.check(song.get_stream() == song.get_stream(), "%s should be synthesized once and reused" % path.get_file())
 
 
+func test_an_intro_plays_once(ctx: TestContext) -> void:
+	var song: ChiptuneSong = load("res://assets/audio/music/title.tres")
+	var stream: AudioStreamWAV = song.get_stream()
+	ctx.check(song.intro_steps == 64, "The title song should build up for 4 bars")
+	ctx.check(stream.loop_begin == int(round(song.get_intro_seconds() * stream.mix_rate)), "It should loop back to the end of its intro")
+	ctx.check(song.get_intro_seconds() > 6.0 and song.get_intro_seconds() < 8.0, "The intro should last about 7 seconds")
+	var plain: ChiptuneSong = load("res://assets/audio/music/stage.tres")
+	ctx.check(plain.get_intro_seconds() == 0.0 and plain.get_stream().loop_begin == 0, "A song without an intro should loop whole")
+
+
 func test_title_and_stage_play_their_music(ctx: TestContext) -> void:
-	var main: Main = ctx.load_room("res://scenes/main.tscn")
+	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)
 	var title_music: MusicPlayer = main.current.get_node("Music")
 	ctx.check(title_music.playing and title_music.song.resource_path.ends_with("title.tres"), "The title should play its song")
+	ctx.check(title_music.get_playback_position() >= title_music.song.get_intro_seconds() - 0.1, "Without the opening it should start at the main tune")
 	await ctx.tap_key(KEY_SPACE)
 	await ctx.physics_frames(3)
 	var select_music: MusicPlayer = main.current.get_node("Music")

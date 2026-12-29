@@ -34,6 +34,16 @@ func load_room(path: String = "res://scenes/levels/test_room.tscn") -> Node:
 	return add_room(load(path).instantiate())
 
 
+## Loads the whole game, straight to the title's menu. The opening is tested
+## on its own, in test_title_opening.gd.
+##
+## Main isn't named here: this script loads before the autoloads its code needs.
+func load_game() -> Node:
+	var main: Node = load("res://scenes/main.tscn").instantiate()
+	main.set(&"play_opening", false)
+	return add_room(main)
+
+
 ## Adds a scene the test has already set up as its room. Adding a second one
 ## in the same test frees the first, so it can't keep reacting to input in
 ## later tests.

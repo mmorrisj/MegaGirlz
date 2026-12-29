@@ -2,7 +2,6 @@ extends RefCounted
 ## Cleared stages are remembered after the game closes. The runner points
 ## Progress at a file of its own and deletes it after every test.
 
-const MAIN: String = "res://scenes/main.tscn"
 
 
 func _write(text: String) -> void:
@@ -41,13 +40,13 @@ func test_a_failed_save_is_reported_not_fatal(ctx: TestContext) -> void:
 
 
 func test_a_cleared_stage_is_still_clear_in_the_next_game(ctx: TestContext) -> void:
-	var main: Main = ctx.load_room(MAIN)
+	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)
 	main.start_stage(main.stages[1])
 	await ctx.physics_frames(3)
 	main.current.emit_signal(&"finished")
 	await ctx.physics_frames(3)
-	var next_game: Main = ctx.load_room(MAIN)
+	var next_game: Main = ctx.load_game()
 	await ctx.physics_frames(3)
 	next_game.show_stage_select()
 	await ctx.physics_frames(3)

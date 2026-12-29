@@ -3,11 +3,10 @@ extends RefCounted
 ## select after the stage. Loads the whole game (scenes/main.tscn) and plays it with keys:
 ## Space chooses, W/S move the cursor, Enter pauses.
 
-const MAIN: String = "res://scenes/main.tscn"
 
 
 func _start_game(ctx: TestContext) -> Main:
-	var main: Main = ctx.load_room(MAIN)
+	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)
 	return main
 
