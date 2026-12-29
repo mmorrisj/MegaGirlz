@@ -54,4 +54,4 @@ func test_a_cleared_stage_is_still_clear_in_the_next_game(ctx: TestContext) -> v
 	var marks: Array[bool] = []
 	for card: StageCard in next_game.current.find_children("*", "StageCard", true, false):
 		marks.append(card.is_cleared)
-	ctx.check(marks == ([false, true] as Array[bool]), "Only Sunset Harbor should be marked CLEAR (%s)" % [marks])
+	ctx.check(marks == ([false, true, false] as Array[bool]), "Only Sunset Harbor should be marked CLEAR (%s)" % [marks])

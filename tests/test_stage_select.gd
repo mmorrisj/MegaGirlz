@@ -126,5 +126,5 @@ func test_every_stage_is_complete(ctx: TestContext) -> void:
 		for letter in stage.title:
 			ctx.check(letter == " " or PixelLabel.FONT.has(letter), "%s: the pixel font has no '%s'" % [stage.title, letter])
 		ids.append(stage.id)
-	ctx.check(ids == ([&"magic_cliffs", &"sunset_harbor"] as Array[StringName]), "Both stages should be on the list, Magic Cliffs first (%s)" % [ids])
+	ctx.check(ids == ([&"magic_cliffs", &"sunset_harbor", &"neon_city"] as Array[StringName]), "All three stages should be on the list, in order (%s)" % [ids])
 	main.free()
