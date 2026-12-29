@@ -1,5 +1,6 @@
 extends RefCounted
-## Neon City: so far its streets, and the door that ends it.
+## Neon City: its streets, its look, and the door that ends it. The tower
+## between them has its own tests in test_neon_tower.gd.
 
 const LEVEL: String = "res://scenes/levels/neon_city.tscn"
 
@@ -15,22 +16,26 @@ func _is_solid(level: Node2D, from: Vector2, to: Vector2) -> bool:
 	return not level.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
-func test_each_sister_can_reach_the_door_with_the_shared_jump(ctx: TestContext) -> void:
+func _on_stage(ctx: TestContext, level: Node, swaps: int) -> Sister:
+	for i in swaps:
+		await ctx.tap_key(KEY_E)
+		await ctx.physics_frames(20)
+	return (level.get_node("Party") as Party).get_active()
+
+
+func test_each_sister_can_cross_the_streets_with_the_shared_jump(ctx: TestContext) -> void:
 	for turns in 3:
 		var level: Node = await _load(ctx)
 		for node in level.get_children():
 			if node is PatrolBot or node is TurretBot:
 				node.queue_free()
-		for i in turns:
-			await ctx.tap_key(KEY_E)
-			await ctx.physics_frames(20)
-		var sister: Sister = (level.get_node("Party") as Party).get_active()
-		var door: StageDoor = level.get_node("StageDoor")
+		var sister: Sister = await _on_stage(ctx, level, turns)
+		var checkpoint: Checkpoint = level.get_node("CheckpointTower")
 		var jump_left: int = 0
 		ctx.press_key(KEY_D)
 		for i in 1000:
 			await ctx.physics_frames(1)
-			if door.is_used:
+			if checkpoint.is_lit():
 				break
 			if jump_left > 0:
 				jump_left -= 1
@@ -42,7 +47,7 @@ func test_each_sister_can_reach_the_door_with_the_shared_jump(ctx: TestContext) 
 		if jump_left > 0:
 			ctx.release_key(KEY_SPACE)
 		ctx.release_key(KEY_D)
-		ctx.check(door.is_used, "%s should reach the door by running and jumping (got to x %.0f)" % [sister.name, sister.global_position.x])
+		ctx.check(checkpoint.is_lit(), "%s should reach the tower by running and jumping (got to x %.0f)" % [sister.name, sister.global_position.x])
 
 
 func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
@@ -53,7 +58,7 @@ func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
 	level.finish_delay = 0.4
 	var gigi: Sister = level.get_node("Gigi")
 	ctx.check(not level.get_node("ClearBanner").visible, "No banner before the door")
-	gigi.global_position = Vector2(level.get_node("StageDoor").position.x - 32.0, 184)
+	gigi.global_position = level.get_node("StageDoor").position + Vector2(-32, -24)
 	await ctx.tap_key(KEY_D, 20)
 	ctx.check(counts[0] == 1 and level.get_node("ClearBanner").visible, "Walking in should show Stage clear")
 	ctx.check(gigi.get_hurtbox().is_invulnerable(), "Nothing should hurt her once it's won")
@@ -63,10 +68,10 @@ func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
 	ctx.check(counts == ([1, 1] as Array[int]), "It should clear and finish once (%s)" % [counts])
 
 
-func test_everything_stands_on_the_street(ctx: TestContext) -> void:
+func test_everything_stands_on_the_ground(ctx: TestContext) -> void:
 	var level: Node = await _load(ctx)
 	ctx.check((level.get_node("Gigi") as Sister).is_on_floor(), "She should start on the street")
-	for name in ["CheckpointStreets", "StageDoor"]:
+	for name in ["CheckpointStreets", "CheckpointTower", "CheckpointRoof", "StageDoor"]:
 		var at: Vector2 = level.get_node(name).global_position
 		ctx.check(_is_solid(level, at + Vector2(0, -2), at + Vector2(0, 2)), "%s should stand on the ground" % name)
 		ctx.check(not _is_solid(level, at + Vector2(0, -24), at + Vector2(0, -3)), "%s should not be inside a wall" % name)

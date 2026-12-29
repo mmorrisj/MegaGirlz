@@ -1,6 +1,9 @@
 extends Node2D
-## Neon City, the third stage: streets at night, ending at a door; walking in
-## clears the stage. (The tower and the skyline come between them later.)
+## Neon City, the third stage: streets at night, then a tower to climb on neon
+## signs, and a door on its roof; walking in clears the stage. (The skyline
+## comes before the door later.)
+##
+## There are no pits: a fall in the tower costs height, not health.
 
 ## Emitted when the stage is over.
 signal finished
