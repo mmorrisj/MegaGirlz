@@ -1,6 +1,7 @@
 extends RefCounted
 ## Neon City: its streets, its look, and the door that ends it. The tower
-## between them has its own tests in test_neon_tower.gd.
+## and the skyline have their own tests in test_neon_tower.gd and
+## test_neon_skyline.gd.
 
 const LEVEL: String = "res://scenes/levels/neon_city.tscn"
 
@@ -71,11 +72,12 @@ func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
 func test_everything_stands_on_the_ground(ctx: TestContext) -> void:
 	var level: Node = await _load(ctx)
 	ctx.check((level.get_node("Gigi") as Sister).is_on_floor(), "She should start on the street")
-	for name in ["CheckpointStreets", "CheckpointTower", "CheckpointRoof", "StageDoor"]:
+	for name in ["CheckpointStreets", "CheckpointTower", "CheckpointRoof", "CheckpointSkyline", "StageDoor"]:
 		var at: Vector2 = level.get_node(name).global_position
 		ctx.check(_is_solid(level, at + Vector2(0, -2), at + Vector2(0, 2)), "%s should stand on the ground" % name)
 		ctx.check(not _is_solid(level, at + Vector2(0, -24), at + Vector2(0, -3)), "%s should not be inside a wall" % name)
-	ctx.check((level.get_node("TurretBotDock") as TurretBot).is_on_floor(), "The turret should stand on its dock")
+	for turret in level.get_children().filter(func(n: Node) -> bool: return n is TurretBot):
+		ctx.check(turret.is_on_floor(), "%s should stand on something" % turret.name)
 	var nearest: float = INF
 	for node in level.get_children():
 		if node is PatrolBot or node is TurretBot:
@@ -108,7 +110,8 @@ func test_the_layers_fill_the_screen_and_scroll_apart(ctx: TestContext) -> void:
 		ctx.check((copies_right - 1) * layer.repeat_size.x >= 480.0 + camera.max_offset.x, "%s should reach the right edge" % layer.name)
 	var sky: Sprite2D = level.get_node("Background/Sky/Texture")
 	ctx.check(sky.position.y <= camera.limit_top - camera.max_offset.y, "The sky should cover the top edge during a shake")
-	ctx.check(sky.position.y + sky.texture.get_height() >= 208.0, "and reach down to the street")
+	# It stays put as the camera climbs, and shows between the roofs up there.
+	ctx.check(sky.position.y + sky.texture.get_height() >= 270.0 + camera.max_offset.y, "and the bottom edge")
 
 
 func test_signs_never_flash_fast(ctx: TestContext) -> void:

@@ -50,6 +50,19 @@ func is_transitioning() -> bool:
 	return _transitioning
 
 
+## True once the active sister is more than `margin` below what the camera can
+## show in this room. Not while she is in another room the camera is about to
+## switch to, e.g. right after a respawn far below.
+func has_fallen_out(margin: float) -> bool:
+	if current_room == null or _transitioning:
+		return false
+	var at: Vector2 = party.get_active().global_position
+	var room: CameraRoom = _room_at(at)
+	if room and room != current_room:
+		return false
+	return at.y > _bottom_of(current_room) + margin
+
+
 func _start() -> void:
 	_last_position = party.get_active().global_position
 	var room: CameraRoom = _room_at(_last_position)
