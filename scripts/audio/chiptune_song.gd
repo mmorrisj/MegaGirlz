@@ -11,6 +11,12 @@ extends Resource
 const MIX_RATE: int = 22050
 ## Fade at each end of a note, in seconds, so notes don't click.
 const EDGE: float = 0.003
+## Seconds a punchy note's pitch takes to drop most of the way.
+const PUNCH_TIME: float = 0.02
+## Peaks above this are rounded off instead of clipped, so the drums and
+## bass can be loud. Nothing gets past LIMIT_CEILING.
+const LIMIT_START: float = 0.65
+const LIMIT_CEILING: float = 0.97
 
 @export var bpm: float = 150.0
 @export var steps_per_beat: int = 4
@@ -96,7 +102,7 @@ func synthesize() -> AudioStreamWAV:
 	var data := PackedByteArray()
 	data.resize(count * 2)
 	for i in count:
-		data.encode_s16(i * 2, int(clampf(mix[i], -1.0, 1.0) * 32767.0))
+		data.encode_s16(i * 2, int(limit(mix[i]) * 32767.0))
 	var stream := AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
 	stream.mix_rate = MIX_RATE
@@ -106,6 +112,15 @@ func synthesize() -> AudioStreamWAV:
 	stream.loop_begin = intro_steps * step_samples
 	stream.loop_end = count
 	return stream
+
+
+## Soft limiter: leaves quiet samples alone and squeezes loud ones.
+static func limit(value: float) -> float:
+	var size: float = absf(value)
+	if size <= LIMIT_START:
+		return value
+	var room: float = LIMIT_CEILING - LIMIT_START
+	return signf(value) * (LIMIT_START + room * tanh((size - LIMIT_START) / room))
 
 
 ## Adds one channel's notes into `mix`.
@@ -142,9 +157,12 @@ func _note(channel: ChiptuneChannel, hz: float, start: int, length: int, edge: i
 	# One-pole low-pass: each sample moves this share of the way to the wave.
 	var follow: float = 1.0 - exp(-TAU * channel.cutoff / MIX_RATE) if channel.cutoff > 0.0 else 1.0
 	var soft: float = 0.0
+	var punch: float = channel.punch
+	var punch_fall: float = exp(-1.0 / (PUNCH_TIME * MIX_RATE))
 	for s in range(start, end):
 		var t: int = s - start
-		phase += step
+		phase += step * (1.0 + punch)
+		punch *= punch_fall
 		if phase >= 1.0:
 			phase -= 1.0
 			noise = rng.randf_range(-1.0, 1.0)

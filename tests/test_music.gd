@@ -45,6 +45,12 @@ func test_songs_loop_cleanly(ctx: TestContext) -> void:
 		ctx.check(song.get_stream() == song.get_stream(), "%s should be synthesized once and reused" % path.get_file())
 
 
+func test_loud_peaks_are_rounded_off(ctx: TestContext) -> void:
+	ctx.check(ChiptuneSong.limit(0.5) == 0.5 and ChiptuneSong.limit(-0.5) == -0.5, "Quiet samples should be left alone")
+	ctx.check(ChiptuneSong.limit(0.9) > ChiptuneSong.limit(0.8), "Louder should stay louder")
+	ctx.check(ChiptuneSong.limit(5.0) < 1.0 and ChiptuneSong.limit(-5.0) > -1.0, "Nothing should clip")
+
+
 func test_an_intro_plays_once(ctx: TestContext) -> void:
 	var song: ChiptuneSong = load("res://assets/audio/music/title.tres")
 	var stream: AudioStreamWAV = song.get_stream()
