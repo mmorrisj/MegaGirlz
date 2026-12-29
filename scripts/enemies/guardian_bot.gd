@@ -32,8 +32,9 @@ const SHOCKWAVE_SCENE: PackedScene = preload("res://scenes/vfx/shockwave.tscn")
 @export var facing: int = -1
 
 @export_group("Pacing")
-## Pause after waking before the first attack.
-@export var intro_time: float = 1.0
+## Pause after waking before the first attack. Short, because it wakes only
+## once its health bar has filled up.
+@export var intro_time: float = 0.2
 ## Pause between attacks; the angry pause is used below half health.
 @export var rest_time: float = 1.1
 @export var angry_rest_time: float = 0.6

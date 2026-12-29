@@ -1,8 +1,8 @@
 class_name BossArena
 extends Node2D
 ## A Mega Man style boss fight. When the active sister walks past the
-## trigger, gates close on both sides, the boss health bar appears, and the
-## boss wakes up. (The camera is the level's job: the arena sits in its own
+## trigger, gates close on both sides, the boss health bar fills up, and
+## then the boss wakes. She keeps control meanwhile. (The camera is the level's job: the arena sits in its own
 ## CameraRoom, so the screen scrolls to it as she walks in.)
 ##
 ## A team wipe during the fight opens the room again and resets the boss, so
@@ -31,7 +31,8 @@ func _ready() -> void:
 	boss.defeated.connect(_on_boss_defeated)
 	party.team_respawned.connect(_on_team_respawned)
 	_health_bar.health = boss.get_health()
-	_health_bar.hide()
+	_health_bar.filled.connect(boss.start_fight)
+	_health_bar.clear()
 	if _clear_banner:
 		_clear_banner.hide()
 
@@ -42,8 +43,7 @@ func _on_trigger_body_entered(body: Node2D) -> void:
 	state = State.FIGHTING
 	for gate in _gates:
 		gate.close()
-	_health_bar.show()
-	boss.start_fight()
+	_health_bar.fill()
 	fight_started.emit()
 
 
@@ -66,4 +66,4 @@ func _on_boss_defeated() -> void:
 func _open_room() -> void:
 	for gate in _gates:
 		gate.open()
-	_health_bar.hide()
+	_health_bar.clear()

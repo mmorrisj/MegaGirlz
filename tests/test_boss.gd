@@ -39,6 +39,7 @@ func test_walking_in_seals_the_room(ctx: TestContext) -> void:
 	var arena: BossArena = setup[2]
 	var boss: GuardianBot = setup[3]
 	await _enter(ctx)
+	await ctx.physics_frames(60)  # its health bar fills first
 	ctx.check(arena.state == BossArena.State.FIGHTING, "Crossing the trigger should start the fight")
 	ctx.check(boss.state != GuardianBot.State.DORMANT, "The boss should wake up")
 	ctx.check(arena.get_node("LeftGate").is_closed() and arena.get_node("RightGate").is_closed(), "Both gates should close")
@@ -153,6 +154,7 @@ func test_hits_flash_the_boss_sprite(ctx: TestContext) -> void:
 	var boss: GuardianBot = setup[3]
 	var body: AnimatedSprite2D = boss.get_node("Visual/Body")
 	await _enter(ctx)
+	await ctx.physics_frames(60)  # it ignores hits until its health bar is full
 	boss.get_node("Hurtbox").receive_hit(1, Vector2.ZERO)
 	ctx.check(body.self_modulate.r > 1.5, "A hit should flash the boss sprite")
 
