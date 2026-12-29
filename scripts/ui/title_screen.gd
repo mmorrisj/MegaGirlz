@@ -27,6 +27,7 @@ signal quit_requested
 
 var _opening: Tween = null
 
+@onready var _sisters: Node2D = $Sisters
 @onready var _camera: ShakeCamera = $Camera
 @onready var _name: Node2D = $Name
 @onready var _flash: ColorRect = $Flash
@@ -41,6 +42,9 @@ func _ready() -> void:
 	_menu.chosen.connect(_on_chosen)
 	_options.closed.connect(_show_options.bind(false))
 	_flash.hide()
+	for child in _sisters.get_children():
+		if child is Sister:
+			child.hold_still()
 	if play_opening:
 		_start_opening()
 	else:

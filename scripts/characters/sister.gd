@@ -335,6 +335,12 @@ func take_over_from(other: Sister) -> void:
 	swapped_in.emit()
 
 
+## Freezes her on the first frame of whatever she is doing, e.g. to stand
+## firm in a scene instead of bobbing as she breathes.
+func hold_still() -> void:
+	_sprite.speed_scale = 0.0
+
+
 func _apply_palette() -> void:
 	var palette := _sprite.material as ShaderMaterial
 	if palette == null:

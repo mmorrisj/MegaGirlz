@@ -67,18 +67,44 @@ func test_it_plays_once_per_run(ctx: TestContext) -> void:
 	ctx.check((main.current.get_node("Menu") as PixelMenu).visible, "with the menu showing")
 
 
-func test_hair_streams_from_a_still_root(ctx: TestContext) -> void:
+func test_the_sisters_stand_firm(ctx: TestContext) -> void:
+	var main: Main = ctx.load_game()
+	await ctx.physics_frames(5)
+	for sister_name in ["Evie", "Gigi", "Lucy"]:
+		var sister: Sister = main.current.get_node("Sisters/" + sister_name)
+		var body: AnimatedSprite2D = sister.get_node("SquashPivot/Visual/Sprite")
+		var pivot: Node2D = sister.get_node("SquashPivot")
+		var place: Vector2 = body.global_position
+		var moved: bool = false
+		for i in 90:
+			await ctx.physics_frames(1)
+			moved = moved or body.animation != &"idle" or body.frame != 0 or body.global_position != place or pivot.scale != Vector2.ONE
+		ctx.check(not moved, "%s should not bob or bounce" % sister_name)
+
+
+func test_the_whole_head_of_hair_streams(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(2)
-	var locks: Array[Node] = main.current.find_children("*", "WindHair", true, false)
-	ctx.check(locks.size() >= 3, "The sisters should have hair in the wind")
-	for lock: WindHair in locks:
-		ctx.check(lock.sister != null, "%s should know whose hair it is" % lock.name)
-		var low: float = INF
-		var high: float = -INF
-		for i in 200:
-			ctx.check(lock.get_height(0, i * 0.05) == 0.0, "The root should not move")
-			var tip: float = lock.get_height(lock.length - 1, i * 0.05)
-			low = minf(low, tip)
-			high = maxf(high, tip)
-		ctx.check(high - low > 6.0, "%s's tip should swing in the wind" % lock.name)
+	var heads: Array[Node] = main.current.find_children("*", "WindHair", true, false)
+	ctx.check(heads.size() == 3, "Each sister should have hair in the wind")
+	for hair: WindHair in heads:
+		ctx.check(hair.sister != null and hair.position.distance_to(hair.sister.position) < 1.0, "%s should sit on its sister" % hair.name)
+		var over_the_face: int = 0
+		for index in hair.strands.size():
+			var strand: Vector4i = hair.strands[index]
+			if strand.x >= 0:
+				over_the_face += 1
+			ctx.check(_swing(hair, index, 0) == 0.0, "%s: a root should not move" % hair.name)
+			ctx.check(_swing(hair, index, strand.z - 1) > 3.0, "%s: a tip should swing in the wind" % hair.name)
+		ctx.check(over_the_face >= 3, "%s should start at the hairline, not only behind the head" % hair.name)
+
+
+## How far a point on a strand travels up and down over a few seconds.
+func _swing(hair: WindHair, index: int, along: int) -> float:
+	var low: float = INF
+	var high: float = -INF
+	for i in 200:
+		var sway: float = hair.get_sway(index, along, i * 0.05)
+		low = minf(low, sway)
+		high = maxf(high, sway)
+	return high - low
