@@ -1,0 +1,18 @@
+# Which layers of neon_billboard.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# The face is drawn white and tinted in game, so its color can show its mood.
+
+source = "neon_billboard.aseprite"
+
+[[sheet]]
+name = "Screen, with nothing on it"
+dir = "screen"
+layers = ["screen"]
+tags = ["off"]
+
+[[sheet]]
+name = "Face (emissive overlay)"
+dir = "face"
+layers = ["face"]
+tags = ["idle", "aim", "fire", "wave", "glitch"]
