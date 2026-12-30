@@ -31,7 +31,7 @@ jobs:
       - name: Check sprite sheets match their Aseprite source
         run: python3 -m unittest discover -s tools/sprites -v
 
-      - name: Test the parallel test runner
+      - name: Test the build tools
         run: python3 -m unittest discover -s tools -v
 
       - name: Cache Godot and web export templates
@@ -67,6 +67,11 @@ jobs:
           mkdir -p build/web
           ${{ env.GODOT }} --headless --path . --export-release "Web" build/web/index.html
           test -f build/web/index.pck
+
+      # A new name per release, so browsers don't go on playing a saved copy.
+      - name: Name the game data after its contents
+        run: |
+          python3 tools/fingerprint_web.py build/web
           ls -la build/web
 
       - uses: actions/upload-pages-artifact@v3
