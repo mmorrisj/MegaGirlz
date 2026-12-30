@@ -42,7 +42,12 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	var hurtbox := area as Hurtbox
-	if hurtbox == null or not hurtbox.receive_hit(damage, global_position, attack):
+	if hurtbox == null:
+		return
+	if hurtbox.try_block(global_position, attack):
+		_impact()
+		return
+	if not hurtbox.receive_hit(damage, global_position, attack):
 		return
 	if pierces_destroyed and hurtbox.health and hurtbox.health.is_dead():
 		_spawn_impact_spark()

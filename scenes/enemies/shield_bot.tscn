@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/shield_bot.gd" id="1_bot"]
+[ext_resource type="Script" path="res://scripts/enemies/shield_bot_visual.gd" id="2_visual"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="5_flash"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="6_hitbox"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Script" path="res://scripts/components/sprite_overlay.gd" id="7_overlay"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/shield_bot/body_frames.tres" id="8_body_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/shield_bot/glow_frames.tres" id="9_glow_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/shield_bot/shield_frames.tres" id="10_shield_frames"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/shield_clang.tres" id="sfx_clang"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/shield_break.tres" id="sfx_break"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/shield_shove.tres" id="sfx_shove"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="sfx_enemy_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/explosion.tres" id="sfx_explosion"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(26, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(14, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shield"]
+size = Vector2(6, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sight"]
+size = Vector2(180, 44)
+
+[node name="ShieldBot" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_bot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_visual")
+
+[node name="Body" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, -10)
+sprite_frames = ExtResource("8_body_frames")
+animation = &"idle"
+
+[node name="Shield" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -10)
+sprite_frames = ExtResource("10_shield_frames")
+animation = &"idle"
+script = ExtResource("7_overlay")
+source = NodePath("../Body")
+
+[node name="Glow" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -10)
+sprite_frames = ExtResource("9_glow_frames")
+animation = &"idle"
+script = ExtResource("7_overlay")
+source = NodePath("../Body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("6_hitbox")
+continuous = true
+
+[node name="Body" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(-2, -4)
+shape = SubResource("RectangleShape2D_contact")
+
+[node name="Shield" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(10, -8)
+shape = SubResource("RectangleShape2D_shield")
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_sight")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
+script = ExtResource("5_flash")
+health = NodePath("../Health")
+target = NodePath("../Visual/Body")
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+position = Vector2(8, 4)
+target_position = Vector2(0, 10)
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Hit" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_enemy_hit")
+
+[node name="Explode" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_explosion")
+
+[node name="Clang" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_clang")
+
+[node name="Break" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_break")
+
+[node name="Shove" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_shove")
+
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=3]
+[connection signal="destroyed" from="." to="Sounds/Explode" method="play"]
+[connection signal="deflected" from="." to="Sounds/Clang" method="play"]
+[connection signal="shield_broken" from="." to="Sounds/Break" method="play"]
+[connection signal="shoved" from="." to="Sounds/Shove" method="play"]

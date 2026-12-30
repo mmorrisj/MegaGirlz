@@ -168,6 +168,11 @@ Known questions for their designs:
    She has a new `cannon_fire` pose with her arm level. The clang and the shield
    break sounds come with the shield bot, the first thing to need them.
 2. **The shield bot**, also in the test room.
+   As built: it has a room of its own, `shield_bot_room.tscn` (the test room
+   plus the bot), so it doesn't get in the way of the other tests. "From above"
+   means over it: a hop and a slash from in front still bounces off, and so
+   does a smash that lands in front of the shield. It also turns to face a
+   sister behind it, which takes the same 0.5 s.
 3. **The cave** in Magic Cliffs, with both in it.
 4. **Playtest.** The maintainer decides whether bundles 2 and 3 go ahead.
 
