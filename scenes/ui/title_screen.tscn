@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/gigi.tscn" id="gigi"]
 [ext_resource type="PackedScene" path="res://scenes/characters/lucy.tscn" id="lucy"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_unbraided_frames.tres" id="unbraided"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="logo"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/sky.png" id="sky"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/buildings.png" id="buildings"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/near_buildings.png" id="near_buildings"]
@@ -159,32 +160,30 @@ offset_bottom = 270.0
 
 [node name="Name" type="Node2D" parent="."]
 
-[node name="Title" type="Node2D" parent="Name"]
-position = Vector2(240, 40)
-script = ExtResource("label")
-text = "MEGAGIRLZ"
-color = Color(1.6, 1.9, 2.4, 1)
-pixel_scale = 4
+[node name="Title" type="Sprite2D" parent="Name"]
+position = Vector2(104, 6)
+texture = ExtResource("logo")
+centered = false
 
 [node name="GigiStripe" type="ColorRect" parent="Name"]
 offset_left = 174.0
-offset_top = 74.0
+offset_top = 108.0
 offset_right = 214.0
-offset_bottom = 77.0
+offset_bottom = 111.0
 color = Color(0.36, 1.71, 1.8, 1)
 
 [node name="EvieStripe" type="ColorRect" parent="Name"]
 offset_left = 220.0
-offset_top = 74.0
+offset_top = 108.0
 offset_right = 260.0
-offset_bottom = 77.0
+offset_bottom = 111.0
 color = Color(1.8, 0.54, 1.44, 1)
 
 [node name="LucyStripe" type="ColorRect" parent="Name"]
 offset_left = 266.0
-offset_top = 74.0
+offset_top = 108.0
 offset_right = 306.0
-offset_bottom = 77.0
+offset_bottom = 111.0
 color = Color(1.8, 1.15, 0, 1)
 
 [node name="Menu" type="Node2D" parent="."]
