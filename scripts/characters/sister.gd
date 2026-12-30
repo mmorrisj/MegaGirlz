@@ -232,8 +232,11 @@ func _on_hurt(_damage: int, from: Vector2, _attack: StringName) -> void:
 func set_active(active: bool) -> void:
 	visible = active
 	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
-	_collision.disabled = not active
-	# Off stage she can't be hit. Deferred: this can run during physics.
+	# Deferred: a knock-out swaps sisters inside a physics callback, where
+	# Godot refuses to switch shapes. The next one would have no collision
+	# and fall through every floor.
+	_collision.set_deferred(&"disabled", not active)
+	# Off stage she can't be hit.
 	_hurtbox.set_deferred(&"monitorable", active)
 	if not active:
 		_stun_left = 0.0

@@ -105,3 +105,40 @@ func test_falling_after_a_checkpoint_returns_there(ctx: TestContext) -> void:
 	await ctx.physics_frames(2)
 	ctx.check(party.get_active().global_position.distance_to(hills.get_respawn_position()) < 2.0,
 		"Falling into a pit should return her to the last checkpoint")
+
+
+## Regression: a real hit knocks her out inside a physics callback, where
+## Godot refuses to switch collision shapes. The next sister then had no
+## collision and fell through every floor, one sister after the other.
+func test_the_next_sister_lands_after_an_enemy_knocks_one_out(ctx: TestContext) -> void:
+	await _check_hand_over_on_the_floor(ctx, "res://scenes/enemies/patrol_bot.tscn")
+
+
+func test_the_next_sister_lands_after_a_shot_knocks_one_out(ctx: TestContext) -> void:
+	await _check_hand_over_on_the_floor(ctx, "res://scenes/projectiles/energy_pellet.tscn")
+
+
+## Lets the thing in `scene_path` knock out every sister in turn.
+func _check_hand_over_on_the_floor(ctx: TestContext, scene_path: String) -> void:
+	var room: Node = ctx.load_room()
+	var party: Party = room.get_node("Party")
+	await ctx.physics_frames(20)
+	var start: Vector2 = party.get_active().global_position
+	for count in party.members.size():
+		var sister: Sister = party.get_active()
+		sister.get_health().take_damage(sister.get_health().max_health - 1)
+		var threat: Node2D = (load(scene_path) as PackedScene).instantiate()
+		threat.position = sister.global_position
+		room.add_child(threat)
+		for i in 90:
+			if party.is_down(sister):
+				break
+			await ctx.physics_frames(1)
+		threat.queue_free()
+		ctx.check(party.is_down(sister), "%s should be knocked out by the hit" % sister.name)
+		if count == party.members.size() - 1:
+			await _until_respawned(ctx, party)
+		await ctx.physics_frames(80)  # past the hand-over's safe moment
+		var next: Sister = party.get_active()
+		ctx.check(next.is_on_floor() and absf(next.global_position.y - start.y) < 2.0,
+			"%s should stand on the floor after %s went down (at %s)" % [next.name, sister.name, next.global_position])
