@@ -86,6 +86,7 @@ func test_the_whole_head_of_hair_streams(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(2)
 	var heads: Array[Node] = main.current.find_children("*", "WindHair", true, false)
+	heads = heads.filter(func(hair: WindHair) -> bool: return not hair.plaited)
 	ctx.check(heads.size() == 3, "Each sister should have hair in the wind")
 	for hair: WindHair in heads:
 		ctx.check(hair.sister != null and hair.position.distance_to(hair.sister.position) < 1.0, "%s should sit on its sister" % hair.name)
@@ -97,6 +98,23 @@ func test_the_whole_head_of_hair_streams(ctx: TestContext) -> void:
 			ctx.check(_swing(hair, index, 0) == 0.0, "%s: a root should not move" % hair.name)
 			ctx.check(_swing(hair, index, strand.z - 1) > 3.0, "%s: a tip should swing in the wind" % hair.name)
 		ctx.check(over_the_face >= 3, "%s should start at the hairline, not only behind the head" % hair.name)
+
+
+func test_evies_front_braid_blows_in_the_wind(ctx: TestContext) -> void:
+	var main: Main = ctx.load_game()
+	await ctx.physics_frames(2)
+	var braid: WindHair = main.current.get_node("Sisters/EvieBraid")
+	ctx.check(braid.plaited and braid.sister.name == "Evie", "It should be a braid, and Evie's")
+	ctx.check(_swing(braid, 0, 0) == 0.0, "It should stay attached to her shoulder")
+	ctx.check(_swing(braid, 0, braid.strands[0].z - 1) > 3.0, "Its end should swing")
+	# The still braid in her sprite would show through behind the moving one.
+	var windswept: Image = braid.sister.body_frames.get_frame_texture(&"idle", 0).get_image()
+	var usual: Sister = (load("res://scenes/characters/evie.tscn") as PackedScene).instantiate()
+	var still: Image = usual.body_frames.get_frame_texture(&"idle", 0).get_image()
+	usual.free()
+	var on_the_braid := Vector2i(70, 71)
+	ctx.check(still.get_pixelv(on_the_braid).a == 1.0, "In the game she should keep her usual braid")
+	ctx.check(windswept.get_pixelv(on_the_braid).a == 0.0, "On the title her still braid should be gone")
 
 
 ## How far a point on a strand travels up and down over a few seconds.

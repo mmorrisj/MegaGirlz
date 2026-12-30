@@ -43,6 +43,7 @@ class Sheet:
     name: str
     directory: Path
     layers: list[str]
+    tags: list[str] | None = None  # None: every tag in the source
 
 
 @dataclass
@@ -55,7 +56,8 @@ def load_recipe(path: Path) -> Recipe:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     base = path.parent
     sheets = [
-        Sheet(s["name"], base / s["dir"], list(s["layers"])) for s in data["sheet"]
+        Sheet(s["name"], base / s["dir"], list(s["layers"]), s.get("tags"))
+        for s in data["sheet"]
     ]
     return Recipe(base / data["source"], sheets)
 
@@ -167,8 +169,14 @@ def build(recipe: Recipe, check: bool) -> list[Path]:
     only touches what an edit actually changed."""
     sprite = read(recipe.source)
     stale: list[Path] = []
+    known = {tag.name for tag in sprite.tags}
     for sheet in recipe.sheets:
+        unknown = set(sheet.tags or []) - known
+        if unknown:
+            raise ValueError(f"{sheet.name}: no such tag: {', '.join(sorted(unknown))}")
         for tag in sprite.tags:
+            if sheet.tags is not None and tag.name not in sheet.tags:
+                continue
             image = strip(sprite, sheet.layers, tag.from_frame, tag.to_frame)
             path = sheet.directory / f"{tag.name}.png"
             if path.exists() and decode_png(path.read_bytes()) == image:

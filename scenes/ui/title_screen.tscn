@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/evie.tscn" id="evie"]
 [ext_resource type="PackedScene" path="res://scenes/characters/gigi.tscn" id="gigi"]
 [ext_resource type="PackedScene" path="res://scenes/characters/lucy.tscn" id="lucy"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/evie/evie_unbraided_frames.tres" id="unbraided"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/sky.png" id="sky"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/buildings.png" id="buildings"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/near_buildings.png" id="near_buildings"]
@@ -112,12 +113,22 @@ position = Vector2(0, 186)
 
 [node name="Evie" parent="Sisters" instance=ExtResource("evie")]
 position = Vector2(174, 0)
+body_frames = ExtResource("unbraided")
 
 [node name="EvieHair" type="Node2D" parent="Sisters" node_paths=PackedStringArray("sister")]
 position = Vector2(174, 0)
 script = ExtResource("hair")
 sister = NodePath("../Evie")
 strands = Array[Vector4i]([Vector4i(1, -24, 19, 2), Vector4i(2, -23, 22, 2), Vector4i(3, -22, 20, 3), Vector4i(4, -21, 24, 2), Vector4i(4, -20, 21, 2), Vector4i(4, -19, 17, 2), Vector4i(-2, -17, 19, 2), Vector4i(-2, -15, 15, 2), Vector4i(-3, -13, 11, 2)])
+
+[node name="EvieBraid" type="Node2D" parent="Sisters" node_paths=PackedStringArray("sister")]
+position = Vector2(174, 0)
+script = ExtResource("hair")
+sister = NodePath("../Evie")
+strands = Array[Vector4i]([Vector4i(3, -12, 24, 4)])
+plaited = true
+ripple_height = 2.2
+sag = 5.0
 
 [node name="Gigi" parent="Sisters" instance=ExtResource("gigi")]
 position = Vector2(222, 0)
