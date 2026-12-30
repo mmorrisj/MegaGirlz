@@ -50,6 +50,8 @@ func _ready() -> void:
 	shape.position = Vector2(6, 0)
 	_hitbox.add_child(shape)
 	_hitbox.hit_landed.connect(_on_hit_landed)
+	# Bounced off a shield: she still dashes past, and must come out safe.
+	_hitbox.hit_blocked.connect(_on_hit_landed)
 	# The sister sets up her own node references after her children are
 	# ready, so attach once she is.
 	_attach_hitbox.call_deferred()

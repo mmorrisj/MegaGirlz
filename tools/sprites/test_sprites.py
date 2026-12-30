@@ -135,7 +135,7 @@ class EnemyArtTest(unittest.TestCase):
     SIZE = 32
 
     def test_bots_stand_on_the_bottom_row_in_every_frame(self) -> None:
-        for bot in ("patrol_bot", "turret_bot"):
+        for bot in ("patrol_bot", "turret_bot", "shield_bot"):
             strips = sorted((self.ENEMIES / bot / "body").glob("*.png"))
             self.assertTrue(strips, f"{bot} should have body sheets")
             for path in strips:

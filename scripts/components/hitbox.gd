@@ -4,6 +4,8 @@ extends Area2D
 ## damages every Hurtbox it touches.
 
 signal hit_landed(hurtbox: Hurtbox)
+## A shield stopped it (see Hurtbox.blocker).
+signal hit_blocked(hurtbox: Hurtbox)
 
 @export var damage: int = 1
 ## Which attack this is (e.g. &"sword", &"smash"), so whatever it hits can
@@ -27,5 +29,9 @@ func _physics_process(_delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	var hurtbox := area as Hurtbox
-	if hurtbox and hurtbox.receive_hit(damage, global_position, attack):
+	if hurtbox == null:
+		return
+	if hurtbox.try_block(global_position, attack):
+		hit_blocked.emit(hurtbox)
+	elif hurtbox.receive_hit(damage, global_position, attack):
 		hit_landed.emit(hurtbox)

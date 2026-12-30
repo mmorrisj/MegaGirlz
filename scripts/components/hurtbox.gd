@@ -8,6 +8,8 @@ extends Area2D
 ## from is where the hit came from, e.g. for knockback; attack names the
 ## attack (Hitbox.attack), and damage is after damage_filter.
 signal hit(damage: int, from: Vector2, attack: StringName)
+## A shield stopped an attack coming from `from` (see blocker).
+signal blocked(from: Vector2, attack: StringName)
 
 @export var health: HealthComponent
 @export var invulnerable_time: float = 0.25
@@ -19,6 +21,11 @@ var guard: Callable
 ## -> int. Weaknesses and resistances live here (e.g. a boss that takes
 ## triple damage from a smash).
 var damage_filter: Callable
+
+## Optional shield the owner sets: func(from: Vector2, attack: StringName) ->
+## bool, true if it stops an attack coming from there. Unlike `guard`, which
+## lets attacks pass through, a blocked shot stops where it hit.
+var blocker: Callable
 
 var _invulnerable_left: float = 0.0
 
@@ -34,6 +41,15 @@ func is_invulnerable() -> bool:
 ## Ignores hits for `seconds` (e.g. right after a respawn).
 func make_invulnerable(seconds: float) -> void:
 	_invulnerable_left = maxf(_invulnerable_left, seconds)
+
+
+## Attacks call this before receive_hit(). Returns true if a shield stopped
+## the attack: it does no damage, and a projectile ends there.
+func try_block(from: Vector2, attack: StringName = &"") -> bool:
+	if not blocker.is_valid() or (health and health.is_dead()) or not blocker.call(from, attack):
+		return false
+	blocked.emit(from, attack)
+	return true
 
 
 ## Returns true if the hit counted.
