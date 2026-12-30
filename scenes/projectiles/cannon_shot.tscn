@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/cannon_shot.gd" id="1_shot"]
+
+[sub_resource type="Gradient" id="Gradient_light"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shot"]
+size = Vector2(16, 12)
+
+[node name="CannonShot" type="Area2D"]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_shot")
+attack = &"cannon"
+damage = 3
+speed = 220.0
+max_lifetime = 3.0
+impact_shake = 0.35
+pierces_destroyed = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_shot")
+
+[node name="Light" type="PointLight2D" parent="."]
+energy = 0.9
+texture = SubResource("GradientTexture2D_light")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-8, -6, 16, 12)

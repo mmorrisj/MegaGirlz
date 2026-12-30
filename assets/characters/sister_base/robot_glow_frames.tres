@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/robot_glow/throw_diagonal.png" id="pose_throw_diagonal"]
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/robot_glow/throw_up.png" id="pose_throw_up"]
 [ext_resource type="Texture2D" path="res://assets/characters/sister_base/robot_glow/rising_slash.png" id="pose_rising_slash"]
+[ext_resource type="Texture2D" path="res://assets/characters/sister_base/robot_glow/cannon_fire.png" id="pose_cannon_fire"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulejp"]
 atlas = ExtResource("1_r0jh7")
@@ -211,6 +212,10 @@ region = Rect2(256, 0, 128, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_air_slash_3"]
 atlas = ExtResource("pose_air_slash")
 region = Rect2(384, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cannon_fire_0"]
+atlas = ExtResource("pose_cannon_fire")
+region = Rect2(0, 0, 128, 96)
 
 [resource]
 animations = [{
@@ -439,5 +444,13 @@ animations = [{
 }],
 "loop": 0,
 "name": &"throw_diagonal",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cannon_fire_0")
+}],
+"loop": 0,
+"name": &"cannon_fire",
 "speed": 10.0
 }]

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gadgets/cannon_arm.gd" id="1_cannon"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/gadgets/cannon_arm/steel_frames.tres" id="2_steel"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/gadgets/cannon_arm/glow_frames.tres" id="3_glow"]
+
+[node name="CannonArm" type="Node"]
+script = ExtResource("1_cannon")
+steel_frames = ExtResource("2_steel")
+glow_frames = ExtResource("3_glow")

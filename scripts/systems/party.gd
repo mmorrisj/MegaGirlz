@@ -95,6 +95,7 @@ func respawn_team() -> void:
 	get_active().set_active(true)
 	get_active().input = _input
 	get_active().arrive_at(respawn_point, respawn_invulnerable_time)
+	get_tree().call_group(GadgetPickup.GROUP, &"restore")
 	team_respawned.emit()
 
 

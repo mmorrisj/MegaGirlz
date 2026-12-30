@@ -164,6 +164,9 @@ Known questions for their designs:
 
 1. **The system and the cannon arm**, tried in the test room: pickup, button,
    counter, art, sounds.
+   As built: pressing the button mid-slash also does nothing and costs nothing.
+   She has a new `cannon_fire` pose with her arm level. The clang and the shield
+   break sounds come with the shield bot, the first thing to need them.
 2. **The shield bot**, also in the test room.
 3. **The cave** in Magic Cliffs, with both in it.
 4. **Playtest.** The maintainer decides whether bundles 2 and 3 go ahead.

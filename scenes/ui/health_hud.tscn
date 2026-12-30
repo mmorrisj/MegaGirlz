@@ -1,7 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/health_hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/gadget_hint.gd" id="2_hint"]
 
 [node name="HealthHud" type="CanvasLayer"]
 layer = 10
 script = ExtResource("1_hud")
+
+[node name="GadgetHint" type="Node2D" parent="."]
+visible = false
+position = Vector2(240, 222)
+script = ExtResource("2_hint")
+color = Color(0.5, 1.6, 1, 1)

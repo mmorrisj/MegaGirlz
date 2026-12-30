@@ -16,6 +16,8 @@ const IMPACT_SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.t
 @export var attack: StringName = &""
 ## Screen-shake trauma added when the shot hits something (0 to disable).
 @export_range(0.0, 1.0) var impact_shake: float = 0.5
+## Flies on after a hit that destroys what it hit.
+@export var pierces_destroyed: bool = false
 
 ## Which way it flies (a unit vector). Set before adding to the tree.
 var direction: Vector2 = Vector2.RIGHT
@@ -40,8 +42,12 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	var hurtbox := area as Hurtbox
-	if hurtbox and hurtbox.receive_hit(damage, global_position, attack):
-		_impact()
+	if hurtbox == null or not hurtbox.receive_hit(damage, global_position, attack):
+		return
+	if pierces_destroyed and hurtbox.health and hurtbox.health.is_dead():
+		_spawn_impact_spark()
+		return
+	_impact()
 
 
 func _on_body_entered(body: Node2D) -> void:

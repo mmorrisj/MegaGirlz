@@ -85,6 +85,9 @@ enum AttackKind { GROUND, AIR, THROW }
 @export var hurt_stun_time: float = 0.3
 @export_range(0.0, 1.0) var hurt_shake: float = 0.35
 
+## How fast a push (e.g. a gadget's kick) fades, in px/s per second.
+@export var push_drag: float = 1000.0
+
 @export_group("Throw")
 ## How long the throwing pose holds before she can throw again.
 @export var throw_duration: float = 0.2
@@ -106,9 +109,12 @@ var throw_direction: Vector2 = Vector2.RIGHT
 var _stun_left: float = 0.0
 ## Horizontal speed carried from a launch, or 0. Ends on landing.
 var _launch_speed: float = 0.0
+## Extra horizontal speed from a push (see push_back), fading to 0.
+var _push_speed: float = 0.0
 ## Seconds since the current slash started, or -1 when not attacking.
 var _attack_time: float = -1.0
-## This sister's abilities (SisterAbility children), in child order. Each
+## This sister's abilities (SisterAbility children), in child order, and
+## then her gadget, if she carries one. Each
 ## hook asks them in this order; see _ready() for how they share a frame.
 var _abilities: Array[SisterAbility] = []
 
@@ -124,6 +130,7 @@ var _abilities: Array[SisterAbility] = []
 @onready var _thrower: ShurikenThrower = $SquashPivot/Visual/ShurikenThrower
 @onready var _health: HealthComponent = $Health
 @onready var _hurtbox: Hurtbox = $Hurtbox
+@onready var _gadget_slot: GadgetSlot = $GadgetSlot
 
 
 func _ready() -> void:
@@ -168,6 +175,7 @@ func _physics_process(delta: float) -> void:
 	if input:
 		if not ability_moving:
 			_handle_run(delta)
+			_apply_push(delta)
 			_handle_jump()
 		_handle_attack(ability_moving)
 	elif not ability_moving:
@@ -191,6 +199,21 @@ func get_hurtbox() -> Hurtbox:
 	return _hurtbox
 
 
+func get_gadget_slot() -> GadgetSlot:
+	return _gadget_slot
+
+
+## Gives her another ability while playing. It is asked after the others.
+func add_ability(ability: SisterAbility) -> void:
+	add_child(ability)
+	_abilities.append(ability)
+
+
+func remove_ability(ability: SisterAbility) -> void:
+	_abilities.erase(ability)
+	ability.queue_free()
+
+
 ## Puts her at `at`, standing still, safe for `invulnerable_time`, with the
 ## arrival beam (a respawn or a hand-over after a knock-out).
 func arrive_at(at: Vector2, invulnerable_time: float) -> void:
@@ -198,6 +221,7 @@ func arrive_at(at: Vector2, invulnerable_time: float) -> void:
 	velocity = Vector2.ZERO
 	_stun_left = 0.0
 	_launch_speed = 0.0
+	_push_speed = 0.0
 	_end_attack()
 	for ability in _abilities:
 		ability.cancel()
@@ -219,6 +243,7 @@ func _on_hurt(_damage: int, from: Vector2, _attack: StringName) -> void:
 	for ability in _abilities:
 		ability.cancel()
 	_launch_speed = 0.0
+	_push_speed = 0.0
 	var away: float = signf(global_position.x - from.x)
 	if away == 0.0:
 		away = float(-facing)
@@ -240,6 +265,7 @@ func set_active(active: bool) -> void:
 	_hurtbox.set_deferred(&"monitorable", active)
 	if not active:
 		_stun_left = 0.0
+		_push_speed = 0.0
 		input = null
 		_end_attack()
 		for ability in _abilities:
@@ -302,6 +328,11 @@ func cancel_other_abilities(keep: SisterAbility) -> void:
 ## it away (see launch_drag), instead of the usual instant air control.
 func carry_momentum(speed_x: float) -> void:
 	_launch_speed = speed_x
+
+
+## Pushes her back from where she faces, on top of her own movement.
+func push_back(speed: float) -> void:
+	_push_speed = -facing * speed
 
 
 ## Downward pull for abilities that move her themselves (e.g. the rope swing).
@@ -415,6 +446,11 @@ func _handle_run(delta: float) -> void:
 		velocity.x = target
 	if axis != 0.0:
 		_set_facing(int(signf(axis)))
+
+
+func _apply_push(delta: float) -> void:
+	velocity.x += _push_speed
+	_push_speed = move_toward(_push_speed, 0.0, push_drag * delta)
 
 
 func _handle_jump() -> void:
