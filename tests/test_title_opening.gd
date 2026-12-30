@@ -1,10 +1,11 @@
 extends RefCounted
-## The game's opening: the camera climbs the skyscraper to the sisters, the
+## The game's opening after the story (see test_opening_story.gd): the camera climbs the skyscraper to the sisters, the
 ## name lands on the beat, then the menu appears. Any button skips it.
 
 
 func _open(ctx: TestContext) -> TitleScreen:
 	var main: Main = ctx.load_room("res://scenes/main.tscn")
+	(main.current as OpeningStory).finished.emit(false)  # straight to the climb
 	await ctx.physics_frames(3)
 	return main.current
 

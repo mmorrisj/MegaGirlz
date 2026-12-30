@@ -1,7 +1,7 @@
 class_name Main
 extends Node
 ## The game's entry point. Shows one screen at a time as its child (the
-## title, stage select, or a stage) and swaps them as the player starts, restarts or
+## story, title, stage select, or a stage) and swaps them as the player starts, restarts or
 ## quits. Holding the current screen as a child, rather than using
 ## SceneTree.change_scene_to_file(), keeps the pause menu above every stage
 ## and lets tests load the whole game like any other scene.
@@ -10,9 +10,11 @@ extends Node
 ## marks it cleared, saves that (see Progress) and returns to stage select.
 
 @export var title_scene: PackedScene
+## Told once, before the title, when the game starts.
+@export var story_scene: PackedScene
 @export var stage_select_scene: PackedScene
-## Whether the title opens with the climb up the skyscraper, the first time
-## it is shown. Quitting a stage goes straight to the menu.
+## Whether the game opens with the story and then the climb up the title's
+## skyscraper. Quitting a stage goes straight to the menu.
 @export var play_opening: bool = true
 ## The stages on offer, in stage select order.
 @export var stages: Array[StageInfo] = []
@@ -31,11 +33,26 @@ func _ready() -> void:
 	cleared = Progress.load_cleared()
 	_pause_menu.restart_requested.connect(func() -> void: start_stage(stage))
 	_pause_menu.quit_requested.connect(show_title)
-	show_title()
-	# Build the stages' music while the player looks at the title.
+	if play_opening:
+		show_story()
+	else:
+		show_title()
+	# Build the stages' music while the player watches the opening.
 	for info in stages:
 		if info.song:
 			info.song.prepare()
+
+
+func show_story() -> void:
+	var story: OpeningStory = story_scene.instantiate()
+	story.finished.connect(_on_story_finished, CONNECT_DEFERRED)
+	_show(story, false)
+
+
+## A skipped story skips the climb too: one press gets to the menu.
+func _on_story_finished(skipped: bool) -> void:
+	play_opening = not skipped
+	show_title()
 
 
 func show_title() -> void:

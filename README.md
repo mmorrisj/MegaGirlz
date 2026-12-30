@@ -4,7 +4,9 @@ A side-scrolling, single-player action platformer built in **Godot 4**, in the s
 
 ## Concept
 
-The sisters fight through a series of stages to recover something lost (story TBD). One sister is on stage at a time; the player swaps instantly to whichever sister's ability fits the moment, so combat and traversal reward combining their abilities.
+Dr. Vale built the Heart, one great machine that kept every robot kind, and three daughters who each carry a spark of it. Then a masked stranger called Hush broke the Heart into three pieces and took Dr. Vale. Every robot turned hostile, except the sisters, whose own sparks kept them free. They fight through the stages to win back the pieces and find her. The opening (`scenes/ui/opening_story.tscn`) tells this before the title; its lines and timing are editable in the Inspector, and any button skips it.
+
+One sister is on stage at a time; the player swaps instantly to whichever sister's ability fits the moment, so combat and traversal reward combining their abilities.
 
 | Sister | Ability | Signature color (placeholder) |
 |---|---|---|
