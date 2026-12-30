@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://assets/audio/sfx/swap.tres" id="sfx_swap"]
 [ext_resource type="Script" path="res://scripts/components/movement_dust.gd" id="25_dust"]
 [ext_resource type="Script" path="res://scripts/components/knockout_effect.gd" id="26_knockout"]
+[ext_resource type="Script" path="res://scripts/components/gadget_slot.gd" id="27_gadget_slot"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
 resource_local_to_scene = true
@@ -138,6 +139,11 @@ shape = SubResource("RectangleShape2D_body")
 script = ExtResource("23_blink")
 hurtbox = NodePath("../Hurtbox")
 target = NodePath("../SquashPivot/Visual")
+
+[node name="GadgetSlot" type="Node" parent="." node_paths=PackedStringArray("body", "health")]
+script = ExtResource("27_gadget_slot")
+body = NodePath("..")
+health = NodePath("../Health")
 
 [node name="SquashStretch" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("2_squash")

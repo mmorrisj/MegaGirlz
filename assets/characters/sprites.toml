@@ -52,3 +52,13 @@ layers = ["slash glow"]
 name = "Robot glow: visor and chest core (emissive overlay, tinted per sister)"
 dir = "sister_base/robot_glow"
 layers = ["robot glow"]
+
+[[sheet]]
+name = "Cannon arm (gadget, drawn over any sister by a SpriteOverlay)"
+dir = "gadgets/cannon_arm/steel"
+layers = ["cannon arm"]
+
+[[sheet]]
+name = "Cannon arm glow (emissive overlay, tinted per sister)"
+dir = "gadgets/cannon_arm/glow"
+layers = ["cannon arm glow"]

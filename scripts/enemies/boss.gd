@@ -85,6 +85,10 @@ func _burst_color() -> Color:
 
 ## The Hurtbox's damage_filter.
 func _apply_weaknesses(damage: int, attack: StringName) -> int:
+	if attack == CannonArm.ATTACK:
+		# A gadget helps, but never beats finding the weakness.
+		_weak_attack = &""
+		return 1
 	var multiplier: int = _weakness_multiplier(attack)
 	_weak_attack = attack if multiplier > 1 else &""
 	return damage * multiplier

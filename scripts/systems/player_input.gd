@@ -15,6 +15,7 @@ var _attack: StringName
 var _swap_next: StringName
 var _swap_prev: StringName
 var _ability: StringName
+var _gadget: StringName
 var _move_up: StringName
 var _move_down: StringName
 var _pause: StringName
@@ -29,6 +30,7 @@ func _init(index: int) -> void:
 	_swap_next = InputBindings.action_name(index, InputBindings.SWAP_NEXT)
 	_swap_prev = InputBindings.action_name(index, InputBindings.SWAP_PREV)
 	_ability = InputBindings.action_name(index, InputBindings.ABILITY)
+	_gadget = InputBindings.action_name(index, InputBindings.GADGET)
 	_move_up = InputBindings.action_name(index, InputBindings.MOVE_UP)
 	_move_down = InputBindings.action_name(index, InputBindings.MOVE_DOWN)
 	_pause = InputBindings.action_name(index, InputBindings.PAUSE)
@@ -75,6 +77,10 @@ func is_ability_held() -> bool:
 	return Input.is_action_pressed(_ability)
 
 
+func is_gadget_just_pressed() -> bool:
+	return Input.is_action_just_pressed(_gadget)
+
+
 func is_up_held() -> bool:
 	return Input.is_action_pressed(_move_up)
 
@@ -94,4 +100,4 @@ func is_pause_just_pressed() -> bool:
 ## Any of this player's buttons except the directions, e.g. to skip a scene.
 func is_any_just_pressed() -> bool:
 	return is_jump_just_pressed() or is_attack_just_pressed() or is_ability_just_pressed() \
-			or is_swap_next_just_pressed() or is_swap_prev_just_pressed() or is_pause_just_pressed()
+			or is_gadget_just_pressed() or is_swap_next_just_pressed() or is_swap_prev_just_pressed() or is_pause_just_pressed()
