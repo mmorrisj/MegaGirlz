@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/hush_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/components/sprite_overlay.gd" id="overlay"]
+[ext_resource type="Script" path="res://scripts/components/swap_beam.gd" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/mask/kneel.png" id="mask_tex"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/body_frames.tres" id="body"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/mask_frames.tres" id="mask"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/crack_frames.tres" id="crack"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/eye_frames.tres" id="eye"]
+
+[sub_resource type="AtlasTexture" id="mask_piece"]
+atlas = ExtResource("mask_tex")
+region = Rect2(64, 66, 7, 9)
+
+[node name="HushVisual" type="Node2D"]
+script = ExtResource("visual")
+
+[node name="Outline" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("body")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("body")
+animation = &"idle"
+
+[node name="Mask" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("mask")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Crack" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("crack")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Eye" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("eye")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="FallenMask" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(3, -5)
+texture = SubResource("mask_piece")
+
+[node name="SwapBeam" type="Node2D" parent="." node_paths=PackedStringArray("sprite", "beam")]
+script = ExtResource("beam")
+sprite = NodePath("../Body")
+beam = NodePath("Beam")
+
+[node name="Beam" type="ColorRect" parent="SwapBeam"]
+offset_left = -7.0
+offset_top = -76.0
+offset_right = 7.0
+offset_bottom = 20.0
+mouse_filter = 2

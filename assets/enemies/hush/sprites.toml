@@ -28,3 +28,10 @@ layers = ["crack"]
 name = "Eye line (emissive overlay)"
 dir = "eye"
 layers = ["eye"]
+
+# For the rooftop, where her long hair blows in the wind (see WindHair).
+[[sheet]]
+name = "Hush for the wind"
+dir = "windswept"
+layers = ["body", "hair front"]
+tags = ["idle"]

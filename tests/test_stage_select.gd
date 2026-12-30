@@ -178,7 +178,10 @@ func test_an_older_save_with_every_piece_opens_it(ctx: TestContext) -> void:
 	ctx.check(main.current.scene_file_path.ends_with("heart_tower.tscn"), "Jump should start it")
 	main.current.emit_signal(&"finished")
 	await ctx.physics_frames(5)
-	ctx.check(main.cleared.has(&"heart_tower") and (main.current as StageSelect).selected == 3 and _is_on_screen(main.current, 3), "Finishing it should mark it CLEAR and come back to it")
+	ctx.check(main.current is EndingStory, "Finishing it should tell the ending")
+	main.show_stage_select()
+	await ctx.physics_frames(5)
+	ctx.check(main.cleared.has(&"heart_tower") and (main.current as StageSelect).selected == 3 and _is_on_screen(main.current, 3), "It should be marked CLEAR, with the cursor on it")
 
 
 func _is_on_screen(screen: StageSelect, index: int) -> bool:

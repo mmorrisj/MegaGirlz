@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/credits_screen.gd" id="credits"]
+[ext_resource type="PackedScene" path="res://scenes/ui/rooftop.tscn" id="rooftop"]
+[ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="glow"]
+[ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="music"]
+[ext_resource type="Resource" path="res://assets/audio/music/ending.tres" id="song"]
+
+[node name="CreditsScreen" type="Node2D"]
+script = ExtResource("credits")
+rows = PackedStringArray("=MEGA GIRLZ", "", "", "=THE SISTERS", "EVIE", "GIGI", "LUCY", "HUSH", "", "=THEIR MAKER", "DR. VALE", "", "", "=ART PACKS", "MAGIC CLIFFS", "WARPED CITY", "MEGA BOT", "", "=BY", "LUIS ZUNO", "ANSIMUZ", "", "", "=SONGS AND SOUNDS", "WRITTEN IN CODE", "", "", "=MADE WITH", "GODOT ENGINE", "", "", "", "", "", "THANK YOU", "FOR PLAYING!")
+special_colors = Dictionary[String, Color]({
+"EVIE": Color(1.6, 0.55, 1.3, 1),
+"GIGI": Color(0.36, 1.6, 1.7, 1),
+"HUSH": Color(0.75, 0.6, 1.7, 1),
+"LUCY": Color(1.7, 1.1, 0.1, 1)
+})
+
+[node name="Rooftop" parent="." instance=ExtResource("rooftop")]
+with_hush = true
+is_sunrise = true
+
+[node name="Column" type="ColorRect" parent="."]
+offset_left = 360.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.16, 0.72)
+
+[node name="Roll" type="Node2D" parent="."]
+position = Vector2(420, 282)
+
+[node name="Fade" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("glow")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0
+script = ExtResource("music")
+song = ExtResource("song")

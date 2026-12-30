@@ -10,12 +10,16 @@
 [ext_resource type="Resource" path="res://assets/stages/neon_city.tres" id="8_city"]
 [ext_resource type="Resource" path="res://assets/stages/heart_tower.tres" id="10_tower"]
 [ext_resource type="PackedScene" path="res://scenes/ui/opening_story.tscn" id="9_story"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ending_story.tscn" id="11_ending"]
+[ext_resource type="PackedScene" path="res://scenes/ui/credits_screen.tscn" id="12_credits"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 title_scene = ExtResource("2_title")
 story_scene = ExtResource("9_story")
 stage_select_scene = ExtResource("3_select")
+ending_scene = ExtResource("11_ending")
+credits_scene = ExtResource("12_credits")
 stages = Array[ExtResource("5_info")]([ExtResource("6_cliffs"), ExtResource("7_harbor"), ExtResource("8_city"), ExtResource("10_tower")])
 
 [node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

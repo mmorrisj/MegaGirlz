@@ -48,13 +48,13 @@
 [sub_resource type="RectangleShape2D" id="arena_trigger"]
 size = Vector2(16, 170)
 
-[node name="HeartTower" type="Node2D" node_paths=PackedStringArray("party", "boss", "heart_machine", "music", "clear_banner", "room_camera", "rising_dark")]
+[node name="HeartTower" type="Node2D" node_paths=PackedStringArray("party", "boss", "heart_machine", "music", "fade", "room_camera", "rising_dark")]
 script = ExtResource("level")
 party = NodePath("Party")
 boss = NodePath("Hush")
 heart_machine = NodePath("HeartMachine")
 music = NodePath("Music")
-clear_banner = NodePath("ClearBanner")
+fade = NodePath("FadeOut/Black")
 room_camera = NodePath("RoomCamera")
 rising_dark = NodePath("RisingDark")
 
@@ -337,15 +337,14 @@ party = NodePath("../Party")
 
 [node name="ReadyBanner" parent="." instance=ExtResource("ready")]
 
-[node name="ClearBanner" type="CanvasLayer" parent="."]
-layer = 10
+[node name="FadeOut" type="CanvasLayer" parent="."]
+layer = 20
 
-[node name="Label" type="Node2D" parent="ClearBanner"]
-position = Vector2(240, 80)
-script = ExtResource("label")
-text = "STAGE CLEAR"
-color = Color(2.2, 1.7, 0.8, 1)
-pixel_scale = 2
+[node name="Black" type="ColorRect" parent="FadeOut"]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="BossArena" type="Node2D" parent="." node_paths=PackedStringArray("boss", "party")]
 script = ExtResource("arena")

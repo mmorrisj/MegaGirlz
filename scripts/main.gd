@@ -7,12 +7,16 @@ extends Node
 ## and lets tests load the whole game like any other scene.
 ##
 ## A stage may have a `finished` signal (e.g. after its boss); Main then
-## marks it cleared, saves that (see Progress) and returns to stage select.
+## marks it cleared, saves that (see Progress) and returns to stage select, or
+## after the final stage tells the ending.
 
 @export var title_scene: PackedScene
 ## Told once, before the title, when the game starts.
 @export var story_scene: PackedScene
 @export var stage_select_scene: PackedScene
+## Told each time the final stage is finished, then the credits.
+@export var ending_scene: PackedScene
+@export var credits_scene: PackedScene
 ## Whether the game opens with the story and then the climb up the title's
 ## skyscraper. Quitting a stage goes straight to the menu.
 @export var play_opening: bool = true
@@ -58,6 +62,7 @@ func _on_story_finished(skipped: bool) -> void:
 func show_title() -> void:
 	var title: TitleScreen = title_scene.instantiate()
 	title.play_opening = play_opening
+	title.with_hush = stages.any(func(info: StageInfo) -> bool: return info.needs_whole_heart and cleared.has(info.id))
 	play_opening = false
 	# Deferred: the request comes from inside the screen being replaced.
 	title.start_requested.connect(show_stage_select, CONNECT_DEFERRED)
@@ -98,12 +103,29 @@ func start_stage(info: StageInfo) -> void:
 
 
 func _on_stage_finished() -> void:
-	if cleared.has(stage.id):
-		show_stage_select()
-		return
-	cleared.append(stage.id)
-	Progress.save_cleared(cleared)
-	show_stage_select(stage.id)
+	var is_first_time: bool = not cleared.has(stage.id)
+	if is_first_time:
+		cleared.append(stage.id)
+		Progress.save_cleared(cleared)
+	if stage.needs_whole_heart:
+		show_ending()
+	else:
+		show_stage_select(stage.id if is_first_time else &"")
+
+
+func show_ending() -> void:
+	var story: EndingStory = ending_scene.instantiate()
+	story.finished.connect(_on_ending_told, CONNECT_DEFERRED)
+	_show(story, false)
+
+
+## A skipped ending still shows the rooftop; one more press leaves it.
+func _on_ending_told(_skipped: bool) -> void:
+	var story: EndingStory = current
+	var credits: CreditsScreen = credits_scene.instantiate()
+	credits.song_from = story.get_line_start(story.lines.size())
+	credits.finished.connect(show_title, CONNECT_DEFERRED)
+	_show(credits, false)
 
 
 func _show(screen: Node, pausable: bool) -> void:

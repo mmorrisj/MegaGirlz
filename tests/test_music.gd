@@ -7,6 +7,7 @@ const SONGS: Array[String] = [
 	"res://assets/audio/music/title.tres",
 	"res://assets/audio/music/harbor.tres",
 	"res://assets/audio/music/city.tres",
+	"res://assets/audio/music/ending.tres",
 ]
 
 

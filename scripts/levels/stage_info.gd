@@ -15,5 +15,5 @@ extends Resource
 ## The song its Music node plays, built in the background at the title.
 @export var song: ChiptuneSong
 ## The final stage: it isn't on stage select until every piece of the Heart is
-## won back. List it last.
+## won back, and finishing it tells the ending. List it last.
 @export var needs_whole_heart: bool = false

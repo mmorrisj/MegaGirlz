@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/opening_story.tscn" id="opening"]
+[ext_resource type="Script" path="res://scripts/ui/ending_story.gd" id="ending"]
+[ext_resource type="Resource" path="res://assets/audio/music/ending.tres" id="song"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hush_visual.tscn" id="hush"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/sky_sunrise.png" id="sunrise"]
+
+[node name="EndingStory" instance=ExtResource("opening")]
+script = ExtResource("ending")
+lines = PackedStringArray("BEHIND THE MASK WAS A SISTER|NO ONE HAD REMEMBERED.", "SHE NEVER HAD A SPARK.|SO THE THREE SHARED THEIRS.", "THE HEART BEAT AGAIN,|AND THE ROBOTS REMEMBERED.", "DR. VALE CAME HOME|TO FOUR DAUGHTERS.")
+line_bars = PackedInt32Array(2, 2, 2, 2)
+next_song = null
+
+[node name="Sunrise" type="Parallax2D" parent="City" index="1"]
+repeat_size = Vector2(256, 0)
+repeat_times = 3
+
+[node name="Texture" type="Sprite2D" parent="City/Sunrise" index="0"]
+position = Vector2(0, -60)
+texture = ExtResource("sunrise")
+centered = false
+
+[node name="Hush" parent="." index="2" instance=ExtResource("hush")]
+position = Vector2(240, 122)
+scale = Vector2(3, 3)
+
+[node name="Music" parent="." index="7"]
+song = ExtResource("song")

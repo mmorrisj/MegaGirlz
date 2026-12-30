@@ -12,6 +12,8 @@ extends Node2D
 
 ## Whose hair it is: it takes her hair color, in the same three shades.
 @export var sister: Sister
+## The hair color when it isn't a Sister's.
+@export var hair_color: Color = Color.WHITE
 ## One strand each, drawn in order: x and y of its root next to her origin,
 ## its length, and its thickness at the root, all in pixels.
 @export var strands: Array[Vector4i] = []
@@ -69,7 +71,7 @@ func get_sway(index: int, along: int, time: float) -> float:
 
 
 func _draw() -> void:
-	var light: Color = sister.hair_color if sister else Color.WHITE
+	var light: Color = sister.hair_color if sister else hair_color
 	if plaited:
 		for index in strands.size():
 			_draw_plait(index, light)
