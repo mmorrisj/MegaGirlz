@@ -36,6 +36,8 @@ var _own_bottom: int = 0
 
 
 func _ready() -> void:
+	# After a moving room has moved.
+	process_physics_priority = 6
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_pan.process_mode = Node.PROCESS_MODE_ALWAYS
 	_pan.camera = camera
@@ -78,6 +80,8 @@ func _physics_process(_delta: float) -> void:
 	var moved: float = at.distance_to(_last_position)
 	_last_position = at
 	if current_room and current_room.contains(at):
+		if current_room.moves:
+			_apply_limits(current_room)
 		return
 	var room: CameraRoom = _room_at(at)
 	if room == null or room == current_room:
@@ -98,11 +102,15 @@ func _room_at(point: Vector2) -> CameraRoom:
 
 func _cut_to(room: CameraRoom) -> void:
 	current_room = room
+	_apply_limits(room)
+	room_entered.emit(room)
+
+
+func _apply_limits(room: CameraRoom) -> void:
 	camera.limit_left = room.camera_left
 	camera.limit_right = room.camera_right
 	camera.limit_top = _top_of(room)
 	camera.limit_bottom = _bottom_of(room)
-	room_entered.emit(room)
 
 
 func _transition_to(room: CameraRoom, sister: Sister) -> void:

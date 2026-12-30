@@ -134,6 +134,11 @@ bottom edge.
 For the builder: a `CameraRoom` whose limits move, still owned by
 `RoomCamera`, so no gameplay code sets the camera.
 
+As built: the order is Evie's shutter, Gigi's hatch, Lucy's gap, Evie's
+switch, Gigi's barrier, Lucy's cracked floor. The clock reads 52 seconds and
+starts 2.5 seconds after she walks in. The repair post gives back the health a
+miss costs, so a miss really costs the time.
+
 ## Hush
 
 One fixed screen, flat floor, no pits. She is a sister's size and moves

@@ -34,6 +34,9 @@ extends Node2D
 		queue_redraw()
 
 
+## Something moves this room's camera range while she is in it, and the camera
+## goes with it (see RisingDark). Needs `stacked` to move up or down.
+@export var moves: bool = false
 @export_group("Stacked")
 @export var stacked: bool = false:
 	set(value):
