@@ -9,6 +9,8 @@ signal lifted
 @export var size: Vector2 = Vector2(64, 16)
 ## Which end she comes out of: 1 right, -1 left.
 @export var exit_side: int = 1
+## A slab of cave rock instead of a metal shutter.
+@export var rock: bool = false
 @export var plate_color: Color = Color(0.2, 0.15, 0.32)
 @export var edge_color: Color = Color(0.42, 0.34, 0.6)
 
@@ -44,8 +46,11 @@ func _on_exit_reached(body: Node2D) -> void:
 
 func _draw() -> void:
 	var left: float = -size.x / 2.0
-	draw_rect(Rect2(left, -size.y, size.x, size.y), plate_color)
-	for y in range(3, int(size.y), 4):
-		draw_rect(Rect2(left, -y, size.x, 1), edge_color)
+	if rock:
+		CaveRock.draw(self, Rect2(left, -size.y, size.x, size.y))
+	else:
+		draw_rect(Rect2(left, -size.y, size.x, size.y), plate_color)
+		for y in range(3, int(size.y), 4):
+			draw_rect(Rect2(left, -y, size.x, 1), edge_color)
 	# The lit edge shows how low it hangs.
 	draw_rect(Rect2(left, -1, size.x, 1), _mark.color)

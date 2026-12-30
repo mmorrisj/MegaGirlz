@@ -3,6 +3,8 @@ extends RefCounted
 ## Plays the avalanche with real buttons, the way a player who knows it would:
 ## any sister between the cave-ins, and Lucy on the rope.
 
+const GIGI: int = 0
+const EVIE: int = 1
 const LUCY: int = 2
 ## The left edge of the shaft's inside, in pixels, and of its 26 columns.
 const LEFT: float = 2384.0
@@ -119,6 +121,45 @@ func hop(to: float, hold: int = 10) -> void:
 	await land()
 
 
+## Evie: up to the slab and under it.
+func slide_under(duct_name: String, side: int) -> void:
+	var duct: SlideDuct = prop(duct_name)
+	await swap_to(EVIE)
+	await _use_near(duct.global_position.x - side * 46.0, side, duct.is_lifted)
+
+
+## Gigi: through the wall without stopping.
+func dash_through(wall_name: String, side: int) -> void:
+	var wall: EnergyBarrier = prop(wall_name)
+	await swap_to(GIGI)
+	await _use_near(wall.global_position.x - side * 44.0, side, func() -> bool: return not wall.is_solid())
+
+
+## Runs to `x`, or starts where she is if she is past it, and holds her
+## ability until `done`.
+func _use_near(x: float, side: int, done: Callable) -> void:
+	var key: Key = KEY_D if side == 1 else KEY_A
+	ctx.press_key(key)
+	for i in 200:
+		if (who().global_position.x - x) * side >= 0.0 and who().is_on_floor():
+			break
+		await step()
+		# Rubble in the way.
+		if i > 10 and who().is_on_wall() and who().is_on_floor():
+			ctx.press_key(KEY_J)
+			await step(3)
+			ctx.release_key(KEY_J)
+			await step(12)
+	for i in 4:
+		ctx.press_key(KEY_L)
+		await step(20)
+		ctx.release_key(KEY_L)
+		if done.call():
+			break
+		await step(10)
+	ctx.release_key(key)
+
+
 ## Jumps off the edge at column `edge` and swings from every point named, in
 ## order, then lets go over the far side.
 func swing(edge: float, side: int, points: Array[String], jump: int = 14, let_go: float = 24.0) -> void:
@@ -186,9 +227,9 @@ func hop_across() -> void:
 	await run(19.2)
 	await hop(14.0)
 	await run(13.2)
-	await hop(8.0)
-	await run(4.0, 23.0)
-	await land()
+	# Over the rubble, if she goes far enough.
+	await hop(9.0)
+	await slide_under("DuctHigh", -1)
 	await run(2.5, 29.0)
 
 
@@ -199,6 +240,7 @@ func first_cave_in() -> void:
 
 
 func second_cave_in() -> void:
+	await dash_through("WallHigh", 1)
 	await run(24.0, 38.0)
 	await land()
 	await run(21.5, 45.0)
@@ -217,9 +259,11 @@ func third_cave_in() -> void:
 func final_drop() -> void:
 	await run(24.0, 70.0)
 	await land()
+	await dash_through("WallLow", -1)
 	await run(13.0, 85.0)
 	await land()
-	await run(8.0, 91.0)
+	await slide_under("DuctLow", -1)
+	await run(4.0, 91.0)
 	await land()
 	await run(40.0)
 	ctx.press_key(KEY_D)

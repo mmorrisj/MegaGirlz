@@ -1,19 +1,22 @@
 class_name EnergyBarrier
 extends StaticBody2D
-## A wall of light only Gigi's dash breaks. Once broken it stays off. Its
-## origin is the middle of its foot.
+## A wall of light only Gigi's dash breaks. Once broken it stays off. With
+## `rock` on it is a wall of rock with her light in its cracks. Its origin is
+## the middle of its foot.
 
 signal broken
 ## Something else hit it.
 signal resisted
 
 const SPARK_SCENE: PackedScene = preload("res://scenes/vfx/impact_spark.tscn")
-const WIDTH: float = 8.0
+const ROCK_WIDTH: float = 16.0
 ## Shimmer steps per second: slow, so it never flashes.
 const SHIMMER_SPEED: float = 2.0
 
 @export var height: float = 80.0
+@export var rock: bool = false
 
+var _width: float = 8.0
 var _time: float = 0.0
 var _step: int = 0
 
@@ -23,13 +26,15 @@ var _step: int = 0
 
 
 func _ready() -> void:
+	if rock:
+		_width = ROCK_WIDTH
 	var wall := RectangleShape2D.new()
-	wall.size = Vector2(WIDTH, height)
+	wall.size = Vector2(_width, height)
 	_shape.shape = wall
 	_shape.position = Vector2(0, -height / 2.0)
 	# Reaches out past the wall, which keeps other attacks' owners at a distance.
 	var reach := RectangleShape2D.new()
-	reach.size = Vector2(WIDTH + 8.0, height)
+	reach.size = Vector2(_width + 8.0, height)
 	var lock_shape: CollisionShape2D = $Lock/CollisionShape2D
 	lock_shape.shape = reach
 	lock_shape.position = _shape.position
@@ -64,7 +69,15 @@ func _break() -> void:
 
 func _draw() -> void:
 	var glow: Color = _mark.color
-	draw_rect(Rect2(-WIDTH / 2.0, -height, WIDTH, height), Color(glow.r, glow.g, glow.b, 0.22))
+	if rock:
+		CaveRock.draw(self, Rect2(-_width / 2.0, -height, _width, height))
+		# One crack from top to bottom, wandering.
+		for y in int(height):
+			var x: float = roundf(3.0 * sin(y * 0.23) + 2.0 * sin(y * 0.61))
+			draw_rect(Rect2(x, y - height, 1, 1), glow)
+			draw_rect(Rect2(x + 1, y - height, 1, 1), CaveRock.RIM)
+		return
+	draw_rect(Rect2(-_width / 2.0, -height, _width, height), Color(glow.r, glow.g, glow.b, 0.22))
 	for x: int in [-4, 3]:
 		draw_rect(Rect2(x, -height, 1, height), glow)
 	# Rungs that drift upward.
