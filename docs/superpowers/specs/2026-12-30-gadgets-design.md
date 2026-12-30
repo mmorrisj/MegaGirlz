@@ -1,6 +1,6 @@
 # Gadgets: robotic attachments with a few uses
 
-Status: proposed 2026-12-30, waiting for the maintainer's approval. Chosen by
+Status: approved 2026-12-30. Chosen by
 the maintainer: abilities that are picked up, belong to the sister who took
 them, have a use limit and are robotic attachments (rocket pack, rocket
 board, cannon arm); and that levels and enemies grow along with them.
@@ -39,7 +39,7 @@ suits this game: which sister should have it.
 ## Approaches
 
 **How a gadget joins a sister**
-1. **A part added to her (proposed).** Her dash, slide and rope are already
+1. **A part added to her (chosen).** Her dash, slide and rope are already
    separate `SisterAbility` children. `Gadget` is one more, added when she
    picks it up and removed when it is used up. Needs `Sister` to accept
    abilities during play; today she lists them once at the start.
@@ -48,7 +48,7 @@ suits this game: which sister should have it.
 3. A separate object that follows her. Never lines up with her poses.
 
 **How it is drawn**
-1. **One more layer on the shared body (proposed).** The three sisters share
+1. **One more layer on the shared body (chosen).** The three sisters share
    one body in `sisters.aseprite`, so a cannon drawn once per frame fits all
    three. It goes through `sprites.toml` like their hair and shows through
    the `SpriteOverlay` we have.
@@ -56,7 +56,7 @@ suits this game: which sister should have it.
    turns in many poses and a stiff picture would slide off it.
 
 **How it is used**
-1. **Its own button (proposed):** I or C on the keyboard, Y on a controller.
+1. **Its own button (chosen):** I or C on the keyboard, Y on a controller.
 2. Replace the ability button while she carries one. No new button, but it
    takes away her dash, slide or rope exactly when she might need it.
 
