@@ -1,6 +1,6 @@
 # The living billboard: Neon City's boss
 
-Date: 2026-12-30. Status: waiting for approval.
+Date: 2026-12-30. Status: approved.
 
 ## Why
 
@@ -49,7 +49,7 @@ fires two bolts, from two screens, before the wave.
 
 | Sister | Weakness | Effect |
 |---|---|---|
-| Gigi | Rising slash from a sign into the screen while it aims | Triple damage, and no bolt |
+| Gigi | Rising slash up into the screen while it aims, from a sign or the roof | Triple damage, and no bolt |
 | Evie | A star, thrown up or diagonally, while it aims | Double damage, and no bolt |
 | Lucy | Smash onto the dropped screen | Triple damage, and it goes back up |
 
@@ -58,7 +58,7 @@ it too. It does normal damage. Touching a screen never hurts; only the bolt
 and the wave do, 1 health each.
 
 Starting values, all `@export`: aim 1.0 s, locked 0.5 s (0.35 when angry),
-glitch 2.2 s, wave 150 px/s, health as the crane's.
+glitch 2.2 s, wave 150 px/s (0.8 s of warning, 0.55 when angry), health as the crane's.
 
 ## The arena
 
