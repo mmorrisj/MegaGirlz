@@ -4,7 +4,7 @@ extends Node2D
 ## scale, so it stays crisp at the game's integer-scaled resolution. No font
 ## file means no font license to track. Centered on the node's position.
 ##
-## Covers A-Z, 0-9, space and ! . - : > (lowercase is drawn as uppercase;
+## Covers A-Z, 0-9, space and ! . , - : > (lowercase is drawn as uppercase;
 ## other characters are left blank).
 
 const GLYPH_WIDTH: int = 5
@@ -48,6 +48,7 @@ const FONT: Dictionary = {
 	"9": [".###.", "#...#", "#...#", ".####", "....#", "....#", ".###."],
 	"!": ["..#..", "..#..", "..#..", "..#..", "..#..", ".....", "..#.."],
 	".": [".....", ".....", ".....", ".....", ".....", ".....", "..#.."],
+	",": [".....", ".....", ".....", ".....", ".....", "..#..", ".#..."],
 	"-": [".....", ".....", ".....", "#####", ".....", ".....", "....."],
 	":": [".....", "..#..", ".....", ".....", ".....", "..#..", "....."],
 	">": ["#....", ".#...", "..#..", "...#.", "..#..", ".#...", "#...."],
@@ -72,6 +73,12 @@ const FONT: Dictionary = {
 @export_range(1, 8) var pixel_scale: int = 1:
 	set(value):
 		pixel_scale = value
+		queue_redraw()
+## How many characters to draw, so text can type itself out in place. -1 is
+## all of them.
+@export var visible_characters: int = -1:
+	set(value):
+		visible_characters = value
 		queue_redraw()
 ## Font pixels between characters.
 @export var spacing: int = 1
@@ -98,7 +105,8 @@ func _draw() -> void:
 func _draw_text(origin: Vector2, ink: Color) -> void:
 	var advance: int = (GLYPH_WIDTH + spacing) * pixel_scale
 	var upper: String = text.to_upper()
-	for i in upper.length():
+	var count: int = upper.length() if visible_characters < 0 else mini(visible_characters, upper.length())
+	for i in count:
 		var rows: Array = FONT.get(upper[i], [])
 		for y in rows.size():
 			var row: String = rows[y]

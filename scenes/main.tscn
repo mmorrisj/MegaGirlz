@@ -8,10 +8,12 @@
 [ext_resource type="Resource" path="res://assets/stages/magic_cliffs.tres" id="6_cliffs"]
 [ext_resource type="Resource" path="res://assets/stages/sunset_harbor.tres" id="7_harbor"]
 [ext_resource type="Resource" path="res://assets/stages/neon_city.tres" id="8_city"]
+[ext_resource type="PackedScene" path="res://scenes/ui/opening_story.tscn" id="9_story"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 title_scene = ExtResource("2_title")
+story_scene = ExtResource("9_story")
 stage_select_scene = ExtResource("3_select")
 stages = Array[ExtResource("5_info")]([ExtResource("6_cliffs"), ExtResource("7_harbor"), ExtResource("8_city")])
 
