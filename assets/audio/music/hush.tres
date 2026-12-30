@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="ChiptuneSong" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/chiptune_song.gd" id="1_song"]
+[ext_resource type="Script" path="res://scripts/audio/chiptune_channel.gd" id="2_channel"]
+
+[sub_resource type="Resource" id="ChiptuneChannel_lead"]
+script = ExtResource("2_channel")
+notes = "D4 - - . D4 - F4 - - - D4 - . . . .\nD4 - - . D4 - A4 - - - G#4 - G4 - F4 -\nD#4 - - . D#4 - G4 - - - A#4 - G4 - D#4 -\nD4 - - - - - - - . . . . . . . .\nD4 - - . D4 - F4 - - - D4 - . . . .\nD4 - - . D4 - A4 - - - G#4 - A4 - C5 -\nD5 - - - - - C5 - A#4 - - - F4 - A#4 -\nA4 - - - - - - - C#5 - - - E5 - - -\nD4 - - D4 F4 - - - A4 - - - - - G4 F4\nF4 - - - - - D4 - A#4 - - - D5 - F4 -\nA4 - - G4 F4 - - - D5 - - - - - A4 -\nG4 - - - - - D#4 - G4 - - - - - . .\nD4 - - D4 F4 - - - A4 - - - - - C5 -\nD5 - - - - - C5 - A#4 - - - A4 - F4 -\nG4 - - - A#4 - - - D5 - - - A#4 - G4 -\nA4 - - - - - G4 - E4 - - - C#4 - - -\nD5 - - - - - - - A#4 - - - D5 - - -\nA4 - - - - - - - F4 - - - D4 - - -\nG4 - - - - - - - A#4 - - - D#5 - - -\nD5 - - - - - - - . . . . . . . .\nD5 - - - - - - - A#4 - - - D5 - - -\nE5 - - - - - - - C5 - - - G4 - - -\nC#5 - - - - - - - E5 - - - C#5 - - -\nA4 - - - C#5 - - - E5 - - - G5 - - -\nD5 - - - - - - - A#4 - - - D5 - F5 -\nE5 - - - - - D5 - C5 - - - E5 - G5 -\nF5 - - - - - E5 - D5 - - - A4 - D5 -\nF5 - - - E5 - D5 - A4 - - - - - . .\nD5 - - - - - - - A#4 - - - D5 - F5 -\nE5 - - - - - D5 - C5 - - - E5 - G5 -\nG5 - - - - - F5 - D#5 - - - A#4 - D#5 -\nE5 - - - - - - - C#5 - - - A4 - - -"
+wave = 2
+duty = 0.25
+volume = 0.182
+decay = 0.6
+cutoff = 2500.0
+punch = 0.0
+sustain = 0.75
+
+[sub_resource type="Resource" id="ChiptuneChannel_second"]
+script = ExtResource("2_channel")
+notes = ". . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA3 - - A3 D4 - - - F4 - - - - - D4 D4\nD4 - - - - - A#3 - F4 - - - A#4 - D4 -\nF4 - - D4 D4 - - - A4 - - - - - F4 -\nD#4 - - - - - A#3 - D#4 - - - - - . .\nA3 - - A3 D4 - - - F4 - - - - - A4 -\nA#4 - - - - - F4 - F4 - - - F4 - D4 -\nD4 - - - G4 - - - A#4 - - - G4 - D4 -\nE4 - - - - - E4 - C#4 - - - A3 - - -\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA#4 - - - - - - - F4 - - - A#4 - D5 -\nC5 - - - - - G4 - G4 - - - C5 - E5 -\nD5 - - - - - A4 - A4 - - - F4 - A4 -\nD5 - - - A4 - A4 - F4 - - - - - . .\nA#4 - - - - - - - F4 - - - A#4 - D5 -\nC5 - - - - - G4 - G4 - - - C5 - E5 -\nD#5 - - - - - A#4 - A#4 - - - G4 - A#4 -\nC#5 - - - - - - - A4 - - - E4 - - -"
+wave = 0
+duty = 0.25
+volume = 0.07
+decay = 0.4
+cutoff = 2400.0
+punch = 0.0
+sustain = 0.6
+
+[sub_resource type="Resource" id="ChiptuneChannel_arp"]
+script = ExtResource("2_channel")
+notes = ". . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA4 . D5 . F5 . A5 . A4 . D5 . F5 . A5 .\nA#4 . D5 . F5 . A#5 . A#4 . D5 . F5 . A#5 .\nA4 . D5 . F5 . A5 . A4 . D5 . F5 . A5 .\nA#4 . D#5 . G5 . A#5 . A#4 . D#5 . G5 . A#5 .\nA4 . D5 . F5 . A5 . A4 . D5 . F5 . A5 .\nA#4 . D5 . F5 . A#5 . A#4 . D5 . F5 . A#5 .\nA#4 . D5 . G5 . A#5 . A#4 . D5 . G5 . A#5 .\nA4 . C#5 . E5 . A5 . A4 . C#5 . E5 . A5 .\nA#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5\nA4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5\nA#4 D#5 G5 D#5 A#4 D#5 G5 D#5 A#4 D#5 G5 D#5 A#4 D#5 G5 D#5\nA4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5\nA#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5\nC5 E5 G5 E5 C5 E5 G5 E5 C5 E5 G5 E5 C5 E5 G5 E5\nA4 C#5 E5 C#5 A4 C#5 E5 C#5 A4 C#5 E5 C#5 A4 C#5 E5 C#5\nA4 C#5 E5 C#5 A4 C#5 E5 C#5 A4 C#5 E5 C#5 A4 C#5 E5 C#5\nA#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5\nC5 E5 G5 E5 C5 E5 G5 E5 C5 E5 G5 E5 C5 E5 G5 E5\nA4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5\nA4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5 A4 D5 F5 D5\nA#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5 A#4 D5 F5 D5\nC5 E5 G5 E5 C5 E5 G5 E5 C5 E5 G5 E5 C5 E5 G5 E5\nA#4 D#5 G5 D#5 A#4 D#5 G5 D#5 A#4 D#5 G5 D#5 A#4 D#5 G5 D#5\nA4 C#5 E5 C#5 A4 C#5 E5 C#5 A4 C#5 E5 C#5 A4 C#5 E5 C#5"
+wave = 0
+duty = 0.25
+volume = 0.037
+decay = 0.09
+cutoff = 2600.0
+punch = 0.0
+sustain = 0.25
+
+[sub_resource type="Resource" id="ChiptuneChannel_brass"]
+script = ExtResource("2_channel")
+notes = "D4 - - . . . D4 - D4 - - D4 - - D4 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nD#4 - - . . . D#4 - D#4 - - D#4 - - D#4 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nA#3 - - . . . A#3 - A#3 - - A#3 - - A#3 -\nA3 - - . . . A3 - A3 - - A3 - - A3 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nA#3 - - . . . A#3 - A#3 - - A#3 - - A#3 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nD#4 - - . . . D#4 - D#4 - - D#4 - - D#4 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nA#3 - - . . . A#3 - A#3 - - A#3 - - A#3 -\nG4 - - . . . G4 - G4 - - G4 - - G4 -\nA3 - - . . . A3 - A3 - - A3 - - A3 -\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA#3 - - . . . A#3 - A#3 - - A#3 - - A#3 -\nC4 - - . . . C4 - C4 - - C4 - - C4 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nD4 - - . . . D4 - D4 - - D4 - - D4 -\nA#3 - - . . . A#3 - A#3 - - A#3 - - A#3 -\nC4 - - . . . C4 - C4 - - C4 - - C4 -\nD#4 - - . . . D#4 - D#4 - - D#4 - - D#4 -\nA3 - - . . . A3 - A3 - - A3 - - A3 -"
+wave = 2
+duty = 0.25
+volume = 0.084
+decay = 0.22
+cutoff = 1700.0
+punch = 0.0
+sustain = 0.6
+
+[sub_resource type="Resource" id="ChiptuneChannel_bass"]
+script = ExtResource("2_channel")
+notes = "D3 - D3 D4 - D3 D3 - D3 - D3 D4 - D3 D4 D3\nD3 - D3 D4 - D3 D3 - D3 - D3 D4 - D3 D4 D3\nD#3 - D#3 D#4 - D#3 D#3 - D#3 - D#3 D#4 - D#3 D#4 D#3\nD3 - D3 D4 - D3 D3 - D3 - D3 D4 - D3 D4 D3\nD3 - D3 D4 - D3 D3 - D3 - D3 D4 - D3 D4 D3\nD3 - D3 D4 - D3 D3 - D3 - D3 D4 - D3 D4 D3\nA#2 - A#2 A#3 - A#2 A#2 - A#2 - A#2 A#3 - A#2 A#3 A#2\nA2 - A2 A3 - A2 A2 - A2 - A2 A3 - A2 A3 A2\nD3 - D3 D3 D3 - D3 D3 D3 - D3 D3 D3 - D4 D4\nA#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - A#3 A#3\nD3 - D3 D3 D3 - D3 D3 D3 - D3 D3 D3 - D4 D4\nD#3 - D#3 D#3 D#3 - D#3 D#3 D#3 - D#3 D#3 D#3 - D#4 D#4\nD3 - D3 D3 D3 - D3 D3 D3 - D3 D3 D3 - D4 D4\nA#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - A#2 A#2 A#2 - A#3 A#3\nG3 - G3 G3 G3 - G3 G3 G3 - G3 G3 G3 - G4 G4\nA2 - A2 A2 A2 - A2 A2 A2 - A2 A2 A2 - A3 A3\nA#2 - - - - - - - - - - - - - - -\nD3 - - - - - - - - - - - - - - -\nD#3 - - - - - - - - - - - - - - -\nD3 - - - - - - - - - - - - - - -\nA#2 - - - - - - - - - - - - - - -\nC3 - - - - - - - - - - - - - - -\nA2 - - - - - - - - - - - - - - -\nA2 - - - - - - - - - - - - - - -\nA#2 A#2 A#3 A#2 A#2 A#2 A#3 A#2 A#2 A#2 A#3 A#2 A#2 A#2 A#3 A#2\nC3 C3 C4 C3 C3 C3 C4 C3 C3 C3 C4 C3 C3 C3 C4 C3\nD3 D3 D4 D3 D3 D3 D4 D3 D3 D3 D4 D3 D3 D3 D4 D3\nD3 D3 D4 D3 D3 D3 D4 D3 D3 D3 D4 D3 D3 D3 D4 D3\nA#2 A#2 A#3 A#2 A#2 A#2 A#3 A#2 A#2 A#2 A#3 A#2 A#2 A#2 A#3 A#2\nC3 C3 C4 C3 C3 C3 C4 C3 C3 C3 C4 C3 C3 C3 C4 C3\nD#3 D#3 D#4 D#3 D#3 D#3 D#4 D#3 D#3 D#3 D#4 D#3 D#3 D#3 D#4 D#3\nA2 A2 A3 A2 A2 A2 A3 A2 A2 A2 A3 A2 A2 A2 A3 A2"
+wave = 2
+duty = 0.25
+volume = 0.465
+decay = 0.14
+cutoff = 1000.0
+punch = 0.0
+sustain = 0.6
+
+[sub_resource type="Resource" id="ChiptuneChannel_kick"]
+script = ExtResource("2_channel")
+notes = "C2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . . C2 . . . C2 . . C2 . . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . C2 C2 . . C2 . C2 . C2 C2 . . C2 .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . C2 . . . . . . . . . . . .\nC2 . . . C2 . . . C2 . . . C2 . C2 .\nC2 . . . C2 . . . C2 . . . C2 . C2 .\nC2 . . . C2 . . . C2 . . . C2 . C2 .\nC2 . . . C2 . . . C2 . . . C2 . C2 .\nC2 . . . C2 . . . C2 . . . C2 . C2 .\nC2 . . . C2 . . . C2 . . . C2 . C2 .\nC2 . . . C2 . . . C2 . . . C2 . C2 .\nC2 . . . C2 . . . C2 . . . C2 . C2 ."
+wave = 1
+duty = 0.25
+volume = 0.468
+decay = 0.12
+cutoff = 0.0
+punch = 4.0
+sustain = 0.0
+
+[sub_resource type="Resource" id="ChiptuneChannel_snare"]
+script = ExtResource("2_channel")
+notes = ". . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . A5 A5 . A5 C6 C6 C6 C6\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . A5 A5 . A5 C6 C6 C6 C6\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA5 . A5 . A5 . A5 . C6 C6 C6 C6 C6 C6 C6 C6\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . . . . . C6 - - .\n. . . . C6 - - . A5 A5 . A5 C6 C6 C6 C6"
+wave = 3
+duty = 0.25
+volume = 0.189
+decay = 0.1
+cutoff = 0.0
+punch = 0.0
+sustain = 0.0
+
+[sub_resource type="Resource" id="ChiptuneChannel_hats"]
+script = ExtResource("2_channel")
+notes = "C8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 C8 . C8 C8 . C8 . C8 C8 . C8 C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 .\nC8 . C8 . C8 . C8 . C8 . C8 . C8 . C8 ."
+wave = 3
+duty = 0.25
+volume = 0.028
+decay = 0.015
+cutoff = 0.0
+punch = 0.0
+sustain = 0.0
+
+[sub_resource type="Resource" id="ChiptuneChannel_crash"]
+script = ExtResource("2_channel")
+notes = "A6 - - - - - - - - - - - - - - -\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA6 - - - - - - - - - - - - - - -\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA6 - - - - - - - - - - - - - - -\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA6 - - - - - - - - - - - - - - -\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\nA6 - - - - - - - - - - - - - - -\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . .\n. . . . . . . . . . . . . . . ."
+wave = 3
+duty = 0.25
+volume = 0.107
+decay = 0.45
+cutoff = 0.0
+punch = 0.0
+sustain = 0.0
+
+[resource]
+script = ExtResource("1_song")
+bpm = 158.0
+channels = Array[ExtResource("2_channel")]([SubResource("ChiptuneChannel_lead"), SubResource("ChiptuneChannel_second"), SubResource("ChiptuneChannel_arp"), SubResource("ChiptuneChannel_brass"), SubResource("ChiptuneChannel_bass"), SubResource("ChiptuneChannel_kick"), SubResource("ChiptuneChannel_snare"), SubResource("ChiptuneChannel_hats"), SubResource("ChiptuneChannel_crash")])

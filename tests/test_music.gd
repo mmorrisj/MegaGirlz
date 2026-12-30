@@ -8,6 +8,8 @@ const SONGS: Array[String] = [
 	"res://assets/audio/music/harbor.tres",
 	"res://assets/audio/music/city.tres",
 	"res://assets/audio/music/ending.tres",
+	"res://assets/audio/music/climb.tres",
+	"res://assets/audio/music/hush.tres",
 ]
 
 
@@ -90,7 +92,8 @@ func test_each_stage_has_its_own_song(ctx: TestContext) -> void:
 		var music: MusicPlayer = room.get_node("Music")
 		ctx.check(music.playing, "%s should play music" % level.get_file())
 		songs.append(music.song.resource_path.get_file())
-	# The final stage borrows the city's until its own are written.
+	# The final stage starts with the city's: it stands in the city. See
+	# test_tower_music.gd for its own two.
 	ctx.check(", ".join(songs) == "stage.tres, harbor.tres, city.tres, city.tres", "Each stage should play its own song (got %s)" % ", ".join(songs))
 
 

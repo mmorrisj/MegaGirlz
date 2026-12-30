@@ -19,6 +19,9 @@ var _started_from: float = 0.0
 var _started_msec: int = 0
 ## Seconds from playing a sound to hearing it. Asked for once: it is slow.
 var _latency: float = 0.0
+## The volume set in the scene, to come back to after a fade.
+var _full_volume_db: float = 0.0
+var _fade: Tween = null
 ## Browsers hold all sound back until the first click or key.
 var _is_held_back: bool = OS.has_feature("web")
 
@@ -30,6 +33,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_full_volume_db = volume_db
 	if song:
 		stream = song.get_stream()
 		_latency = AudioServer.get_output_latency()
@@ -47,6 +51,16 @@ func play_from(seconds: float) -> void:
 	_started_from = seconds
 	_started_msec = Time.get_ticks_msec()
 	play(seconds)
+
+
+## Cuts to the start of another song, at full volume.
+func change_song(to: ChiptuneSong) -> void:
+	if _fade:
+		_fade.kill()
+	volume_db = _full_volume_db
+	song = to
+	stream = song.get_stream()
+	play_from(0.0)
 
 
 ## Jumps past the song's intro, to where its loop begins.
@@ -76,6 +90,8 @@ func keep_time(seconds: float) -> bool:
 
 ## Fades to silence over `seconds`, then stops.
 func fade_out(seconds: float) -> void:
-	var tween := create_tween()
-	tween.tween_property(self, "volume_db", -60.0, seconds)
-	tween.tween_callback(stop)
+	if _fade:
+		_fade.kill()
+	_fade = create_tween()
+	_fade.tween_property(self, "volume_db", -60.0, seconds)
+	_fade.tween_callback(stop)
