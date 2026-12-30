@@ -174,6 +174,11 @@ Known questions for their designs:
    does a smash that lands in front of the shield. It also turns to face a
    sister behind it, which takes the same 0.5 s.
 3. **The cave** in Magic Cliffs, with both in it.
+   As built: the cannon waits on the floor behind the first shield bot, where a
+   shot flies level at the next one (from a step it would pass over). Low
+   steps keep each robot in its own room. The heart shows through behind
+   the cracked rock, as a tease. The rock's cracks glow in the pickup's color
+   to hint at what opens it; every other attack bounces off.
 4. **Playtest.** The maintainer decides whether bundles 2 and 3 go ahead.
 
 Playing Magic Cliffs as it is before step 3 would help to pitch the cave right.

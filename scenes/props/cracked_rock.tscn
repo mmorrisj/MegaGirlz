@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/cracked_rock.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/ability_lock.gd" id="lock"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/rock_break.tres" id="sfx_break"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/lock_refuse.tres" id="sfx_refuse"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(32, 48)
+
+[node name="CrackedRock" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Lock" type="Area2D" parent="."]
+position = Vector2(-2, 0)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("lock")
+opens_for = &"cannon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lock"]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Break" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_break")
+
+[node name="Refuse" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("sfx_refuse")
+
+[connection signal="broken" from="." to="Sounds/Break" method="play"]
+[connection signal="resisted" from="." to="Sounds/Refuse" method="play"]

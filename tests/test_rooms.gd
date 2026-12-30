@@ -1,10 +1,10 @@
 extends RefCounted
 ## Fixed-screen rooms and Mega Man style transitions: Magic Cliffs scrolls up
-## to the boss door at x 1128, then the screen scrolls over to the boss room,
+## to the boss door at x 2568, then the screen scrolls over to the boss room,
 ## one fixed screen.
 
 const LEVEL: String = "res://scenes/levels/magic_cliffs.tscn"
-const DOOR_X: float = 1128.0
+const DOOR_X: float = 2568.0
 
 
 ## Gigi on the plateau a little before the boss door, made untouchable.
@@ -12,7 +12,7 @@ func _before_door(ctx: TestContext) -> Array:
 	var level: Node = ctx.load_room(LEVEL)
 	var gigi: Sister = level.get_node("Gigi")
 	await ctx.physics_frames(2)
-	gigi.global_position = Vector2(1060, 90)
+	gigi.global_position = Vector2(2500, 90)
 	gigi.get_hurtbox().make_invulnerable(100.0)
 	await ctx.physics_frames(20)
 	return [level, gigi, level.get_node("RoomCamera"), level.get_node("Camera2D")]
@@ -84,7 +84,7 @@ func test_respawn_cuts_back_without_a_scroll(ctx: TestContext) -> void:
 	var room_camera: RoomCamera = setup[2]
 	var camera: Camera2D = setup[3]
 	# Teleport into the boss room: a cut, not a transition.
-	gigi.global_position = Vector2(1200, 90)
+	gigi.global_position = Vector2(2640, 90)
 	await ctx.physics_frames(2)
 	ctx.check(not ctx.tree.paused, "A teleport should not freeze the game")
 	ctx.check(room_camera.current_room == room_camera.get_node("BossRoom"), "The camera should cut to the boss room")
