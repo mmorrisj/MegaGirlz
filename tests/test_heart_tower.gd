@@ -1,5 +1,6 @@
 extends RefCounted
-## The final stage. So far: the tower's lobby and the door that ends it.
+## The final stage. The tower's lobby and the door that
+## ends it for now. See test_ability_rooms.gd for the rooms between them.
 
 const LEVEL: String = "res://scenes/levels/heart_tower.tscn"
 
@@ -49,9 +50,9 @@ func test_each_sister_can_cross_the_lobby(ctx: TestContext) -> void:
 			await ctx.tap_key(KEY_E)
 			await ctx.physics_frames(20)
 		var sister: Sister = (level.get_node("Party") as Party).get_active()
-		var door: StageDoor = level.get_node("StageDoor")
-		await _run_right(ctx, level, sister, func() -> bool: return door.is_used, 1100)
-		ctx.check(door.is_used, "%s should reach the door by running and jumping (got to x %.0f)" % [sister.name, sister.global_position.x])
+		var rooms: RoomCamera = level.get_node("RoomCamera")
+		await _run_right(ctx, level, sister, func() -> bool: return rooms.current_room.name == "GigiRoom" and not rooms.is_transitioning(), 1100)
+		ctx.check(sister.global_position.x > 1870.0, "%s should reach the first room by running and jumping (got to x %.0f)" % [sister.name, sister.global_position.x])
 		ctx.check((level.get_node("CheckpointLobby") as Checkpoint).is_lit(), "past the checkpoint")
 		ctx.check(sister.get_health().health == sister.get_health().max_health, "without a scratch")
 
@@ -69,7 +70,7 @@ func test_everything_stands_on_the_ground(ctx: TestContext) -> void:
 			ctx.check(bot.is_on_floor(), "%s should stand on something" % bot.name)
 
 
-func test_the_pit_costs_one_health_and_returns_her_to_the_checkpoint(ctx: TestContext) -> void:
+func test_the_pit_returns_her_to_the_repair_post(ctx: TestContext) -> void:
 	var level: Node = await _load(ctx)
 	level.get_children().filter(_is_bot).map(func(bot: Node) -> void: bot.queue_free())
 	var gigi: Sister = level.get_node("Gigi")
@@ -78,8 +79,8 @@ func test_the_pit_costs_one_health_and_returns_her_to_the_checkpoint(ctx: TestCo
 	await ctx.physics_frames(10)
 	gigi.global_position = Vector2(960, 200)
 	await ctx.physics_frames(60)
-	ctx.check(gigi.get_health().health == gigi.get_health().max_health - 1, "The pit should cost 1 health (left %d)" % gigi.get_health().health)
-	ctx.check(absf(gigi.global_position.x - checkpoint.global_position.x) < 8.0, "and return her to the checkpoint")
+	ctx.check(gigi.get_health().health == gigi.get_health().max_health, "The post should have repaired her after the pit (left %d)" % gigi.get_health().health)
+	ctx.check(absf(gigi.global_position.x - checkpoint.global_position.x) < 8.0, "The pit should return her to the checkpoint")
 
 
 func test_the_heart_on_the_gallery_is_in_reach(ctx: TestContext) -> void:
@@ -103,7 +104,7 @@ func test_the_heart_on_the_gallery_is_in_reach(ctx: TestContext) -> void:
 	ctx.check(evie.get_health().health == evie.get_health().max_health, "and reach the heart with the jump they share (at %s)" % evie.global_position)
 
 
-func test_no_bot_can_stand_in_front_of_the_door(ctx: TestContext) -> void:
+func test_the_last_lobby_bot_stays_out_of_gigis_room(ctx: TestContext) -> void:
 	var level: Node = await _load(ctx)
 	var bot: PatrolBot = level.get_node("PatrolBotLifts")
 	var farthest: float = 0.0

@@ -19,8 +19,14 @@ signal rose
 ## After a hit she stays safe this long, so she doesn't end the rise inside an
 ## enemy that survived it.
 @export var hit_invulnerable_time: float = 0.6
+## She pushes on this long against a ceiling, so one that breaks (a hatch)
+## has time to give way without costing her any height.
+@export var ceiling_push_time: float = 0.07
 
 var _rising: bool = false
+## Upward speed, kept apart from the body's, which a ceiling sets to zero.
+var _speed: float = 0.0
+var _push_left: float = 0.0
 var _hitbox: Hitbox
 var _arc: SlashArc
 
@@ -88,7 +94,9 @@ func try_attack() -> bool:
 		return false
 	body.cancel_other_abilities(self)
 	_rising = true
-	body.velocity.y = -sqrt(2.0 * body.get_gravity_strength() * body.jump_height * height_scale)
+	_speed = -sqrt(2.0 * body.get_gravity_strength() * body.jump_height * height_scale)
+	_push_left = ceiling_push_time
+	body.velocity.y = _speed
 	_hitbox.set_deferred(&"monitoring", true)
 	_arc.play()
 	rose.emit()
@@ -98,11 +106,16 @@ func try_attack() -> bool:
 func process_movement(delta: float) -> bool:
 	if not _rising:
 		return false
-	body.velocity.y += body.get_gravity_strength() * delta
+	if body.is_on_ceiling():
+		_push_left -= delta
+	else:
+		_speed += body.get_gravity_strength() * delta
 	# At the top, or stopped by a ceiling.
-	if body.velocity.y >= 0.0:
+	if _speed >= 0.0 or _push_left <= 0.0:
+		body.velocity.y = maxf(_speed, 0.0)
 		cancel()
 		return false
+	body.velocity.y = _speed
 	# Only drifts: turning mid-slash would flip the blade.
 	body.velocity.x = signf(body.input.get_move_axis()) * steer_speed if body.input else 0.0
 	return true

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/slide_duct.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/props/sister_mark.gd" id="mark"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/lock_open.tres" id="ok"]
+
+[sub_resource type="RectangleShape2D" id="exit"]
+size = Vector2(12, 28)
+
+[node name="SlideDuct" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Exit" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("exit")
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")
+who = 1
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Open" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("ok")
+
+[connection signal="lifted" from="." to="Sounds/Open" method="play"]

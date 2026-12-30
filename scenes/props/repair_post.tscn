@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/repair_post.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/repair.tres" id="ok"]
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(16, 32)
+
+[node name="RepairPost" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("reach")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Open" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("ok")
+
+[connection signal="repaired" from="." to="Sounds/Open" method="play"]

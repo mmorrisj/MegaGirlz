@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/star_switch.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/ability_lock.gd" id="lock"]
+[ext_resource type="Script" path="res://scripts/props/sister_mark.gd" id="mark"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/lock_open.tres" id="ok"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/lock_refuse.tres" id="no"]
+
+[node name="StarSwitch" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Lock" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("lock")
+opens_for = &"shuriken"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lock"]
+
+[node name="Mark" type="Node2D" parent="."]
+script = ExtResource("mark")
+who = 1
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Open" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("ok")
+
+[node name="Refuse" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("no")
+
+[connection signal="switched" from="." to="Sounds/Open" method="play"]
+[connection signal="resisted" from="." to="Sounds/Refuse" method="play"]

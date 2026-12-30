@@ -264,6 +264,14 @@ func get_collision_shape() -> CollisionShape2D:
 	return _collision
 
 
+## False only while she is crouched (sliding) under something too low to
+## stand up in.
+func has_headroom() -> bool:
+	var height: float = (_collision.shape as RectangleShape2D).size.y
+	var rise: float = height * (1.0 - _collision.scale.y)
+	return is_zero_approx(rise) or not test_move(global_transform, Vector2(0, -rise))
+
+
 ## Animation the ability wants shown instead of movement (e.g. the dash pose),
 ## or empty.
 func get_ability_animation() -> StringName:
