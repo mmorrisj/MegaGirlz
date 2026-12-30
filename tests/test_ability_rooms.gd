@@ -63,7 +63,7 @@ func test_the_team_gets_up_even_if_lucy_falls_for_good(ctx: TestContext) -> void
 func test_posts_stand_on_the_floor_in_every_room(ctx: TestContext) -> void:
 	var level: Node2D = await TowerRooms.enter(ctx, 0, Vector2(1960, 208))
 	var posts: Array[Node] = level.get_children().filter(func(node: Node) -> bool: return node is Checkpoint)
-	ctx.check(posts.size() == 5 and posts.all(func(node: Node) -> bool: return node is RepairPost), "The lobby, each room and the way up should have one")
+	ctx.check(posts.size() == 6 and posts.all(func(node: Node) -> bool: return node is RepairPost), "The lobby, each room, the way up and the top should have one")
 	for post: RepairPost in posts:
 		var query := PhysicsRayQueryParameters2D.create(post.position + Vector2(0, -20), post.position + Vector2(0, 2), 1)
 		var found: Dictionary = level.get_world_2d().direct_space_state.intersect_ray(query)

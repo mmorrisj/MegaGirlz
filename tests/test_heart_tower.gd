@@ -120,6 +120,8 @@ func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
 	level.cleared.connect(func() -> void: counts[0] += 1)
 	level.finished.connect(func() -> void: counts[1] += 1)
 	level.finish_delay = 0.4
+	# She skips the climb here, so its screen mustn't hold her back.
+	level.get_node("RisingDark").process_mode = Node.PROCESS_MODE_DISABLED
 	var gigi: Sister = level.get_node("Gigi")
 	ctx.check(not level.get_node("ClearBanner").visible, "No banner before the door")
 	gigi.global_position = level.get_node("StageDoor").position + Vector2(-32, -24)

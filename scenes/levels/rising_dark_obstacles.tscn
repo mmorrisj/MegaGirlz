@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/slide_duct.tscn" id="slide_duct"]
+[ext_resource type="PackedScene" path="res://scenes/props/breakable_panel.tscn" id="breakable_panel"]
+[ext_resource type="PackedScene" path="res://scenes/props/neon_sign.tscn" id="neon_sign"]
+[ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="grapple_point"]
+[ext_resource type="PackedScene" path="res://scenes/props/star_switch.tscn" id="star_switch"]
+[ext_resource type="PackedScene" path="res://scenes/props/energy_barrier.tscn" id="energy_barrier"]
+[ext_resource type="PackedScene" path="res://scenes/props/sliding_ledge.tscn" id="sliding_ledge"]
+[ext_resource type="Script" path="res://scripts/levels/arena_gate.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/props/sister_mark.gd" id="mark"]
+
+[node name="RisingDarkObstacles" type="Node2D"]
+
+[node name="Duct" parent="." instance=ExtResource("slide_duct")]
+position = Vector2(3976, 176)
+size = Vector2(80, 16)
+
+[node name="LedgeLow" parent="." instance=ExtResource("sliding_ledge")]
+position = Vector2(4136, 80)
+travel = Vector2(56, 0)
+
+[node name="Hatch" parent="." instance=ExtResource("breakable_panel")]
+position = Vector2(3936, -80)
+breaks_for = &"rising_slash"
+who = 0
+cracked = false
+
+[node name="SignLow" parent="." instance=ExtResource("neon_sign")]
+position = Vector2(4088, -128)
+text = "UP"
+
+[node name="Lift" parent="." instance=ExtResource("sliding_ledge")]
+position = Vector2(4200, -336)
+width = 64.0
+travel = Vector2(0, -96)
+period = 4.5
+
+[node name="GrapplePoint" parent="." instance=ExtResource("grapple_point")]
+position = Vector2(3992, -436)
+
+[node name="GapMark" type="Node2D" parent="."]
+position = Vector2(3872, -344)
+script = ExtResource("mark")
+who = 2
+
+[node name="SwitchGate" type="StaticBody2D" parent="."]
+position = Vector2(3912, -464)
+collision_mask = 0
+script = ExtResource("gate")
+height = 48.0
+color = Color(2.1, 0.7, 1.7, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwitchGate"]
+
+[node name="Switch" parent="." node_paths=PackedStringArray("gate") instance=ExtResource("star_switch")]
+position = Vector2(3912, -592)
+gate = NodePath("../SwitchGate")
+
+[node name="Barrier" parent="." instance=ExtResource("energy_barrier")]
+position = Vector2(4008, -656)
+height = 128.0
+
+[node name="LedgeHigh" parent="." instance=ExtResource("sliding_ledge")]
+position = Vector2(4064, -704)
+travel = Vector2(96, 0)
+
+[node name="CrackedFloor" parent="." instance=ExtResource("breakable_panel")]
+position = Vector2(4048, -864)
+
+[node name="SignHigh" parent="." instance=ExtResource("neon_sign")]
+position = Vector2(3832, -928)
+text = "UP"
