@@ -17,6 +17,8 @@ const MAX_DRIFT: float = 0.15
 ## get_playback_position() can't be used for this: in a browser it runs fast.
 var _started_from: float = 0.0
 var _started_msec: int = 0
+## Seconds from playing a sound to hearing it. Asked for once: it is slow.
+var _latency: float = 0.0
 ## Browsers hold all sound back until the first click or key.
 var _is_held_back: bool = OS.has_feature("web")
 
@@ -30,6 +32,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if song:
 		stream = song.get_stream()
+		_latency = AudioServer.get_output_latency()
 		_play_from(song.get_intro_seconds() if starts_at_loop else 0.0)
 
 
@@ -50,12 +53,21 @@ func skip_intro() -> void:
 	_play_from(song.get_intro_seconds())
 
 
+func _get_played_seconds() -> float:
+	return _started_from + (Time.get_ticks_msec() - _started_msec) / 1000.0
+
+
+## How much of the song has come out of the speakers, for things that must land
+## on a beat. A little behind what has been played: sound takes time to get out.
+func get_heard_seconds() -> float:
+	return _get_played_seconds() - _latency
+
+
 ## For scenes timed to their song: call it every frame with how long the scene
 ## has run. When the game stutters the music plays on without it; this jumps
 ## the song back in step. Returns whether it had to.
 func keep_time(seconds: float) -> bool:
-	var heard: float = _started_from + (Time.get_ticks_msec() - _started_msec) / 1000.0
-	if not playing or seconds >= stream.get_length() or absf(heard - seconds) <= MAX_DRIFT:
+	if not playing or seconds >= stream.get_length() or absf(_get_played_seconds() - seconds) <= MAX_DRIFT:
 		return false
 	_play_from(seconds)
 	return true

@@ -57,6 +57,10 @@ func _physics_process(delta: float) -> void:
 	if is_opening():
 		_elapsed += delta
 		_music.keep_time(_elapsed)
+		# The song itself is the clock here: the game's own can run a few
+		# frames ahead of it, enough to hear.
+		if not _name.visible and _music.get_heard_seconds() >= _music.song.get_intro_seconds():
+			_show_name()
 	# Deferred, so the menu isn't there yet when it would read this same
 	# press as choosing START.
 	if is_opening() and _menu.input and _menu.input.is_any_just_pressed():
@@ -72,16 +76,12 @@ func _start_opening() -> void:
 	_menu.hide()
 	_hint.hide()
 	_set_climb(climb_height)
-	# The song's intro is the clock: the name lands as its main tune starts.
+	# Reaches the roof before the song's main tune, when the name lands.
 	var climb_time: float = _music.song.get_intro_seconds() - climb_delay - roof_pause
 	_opening = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_opening.tween_interval(climb_delay)
 	_opening.tween_method(_set_climb, climb_height, 0.0, maxf(climb_time, 0.1)) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	_opening.tween_interval(roof_pause)
-	_opening.tween_callback(_show_name)
-	_opening.tween_interval(menu_delay)
-	_opening.tween_callback(_end_opening)
 
 
 ## Whole pixels only, so the pixel art doesn't shimmer as it scrolls.
@@ -89,12 +89,13 @@ func _set_climb(below_roof: float) -> void:
 	_camera.position.y = roundf(below_roof)
 
 
-## The name lands with one soft flash and a shake.
+## The name lands with one soft flash and a shake, and the menu follows.
 func _show_name() -> void:
-	# The song is here by now. Browsers loop a song back to where it was last
-	# started, so start it at its loop.
-	if OS.has_feature("web"):
-		_music.skip_intro()
+	_opening.kill()
+	_set_climb(0.0)
+	_opening = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_opening.tween_interval(menu_delay)
+	_opening.tween_callback(_end_opening)
 	_name.show()
 	_camera.add_trauma(name_shake)
 	_flash.show()
