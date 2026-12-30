@@ -11,6 +11,7 @@ Files used from the pack (renamed to snake_case where needed):
 | `World/tileset.png` | `assets/tiles/magic_cliffs/tileset.png` |
 | `World/world-tileset.tres` | `assets/tiles/magic_cliffs/magic_cliffs_tileset.tres` (texture path updated) |
 | `World/sky.png`, `clouds.png`, `sea.png`, `far-grounds.png` | `assets/backgrounds/magic_cliffs/` |
+| (derived from `World/tileset.png`) | `assets/tiles/magic_cliffs/cave.png`: cave floor, walls and ceiling, made by `tools/backgrounds/build_cave.py` |
 | `Player/spritesheets/*.png` | `assets/characters/sister_base/` (recolored per sister by a shader) |
 | (built from the sheets above) | `assets/characters/sisters.aseprite`: all frames with one tag per animation, split into shared and per-sister layers (see the README's *Sister sprites*) |
 | `Enemies/ShurikenDude/Shuriken/shuriken.png` | `assets/projectiles/shuriken.png` (Evie's thrown star) |

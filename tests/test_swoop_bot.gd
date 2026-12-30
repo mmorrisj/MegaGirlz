@@ -156,10 +156,10 @@ func test_two_stars_from_below_destroy_it(ctx: TestContext) -> void:
 	ctx.check(destroyed[0], "Two stars thrown straight up should destroy it")
 
 
-func test_level_has_two_with_room_to_fly(ctx: TestContext) -> void:
+func test_level_has_three_with_room_to_fly(ctx: TestContext) -> void:
 	var level: Node = ctx.load_room("res://scenes/levels/magic_cliffs.tscn")
 	var bots: Array = level.get_children().filter(func(n: Node) -> bool: return n is SwoopBot)
-	ctx.check(bots.size() == 2, "Magic Cliffs should have two swoop bots, has %d" % bots.size())
+	ctx.check(bots.size() == 3, "Magic Cliffs should have three swoop bots, has %d" % bots.size())
 	var starts: Array = bots.map(func(b: SwoopBot) -> Vector2: return b.global_position)
 	await ctx.physics_frames(120)
 	for i in bots.size():

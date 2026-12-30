@@ -89,7 +89,7 @@ func test_no_pause_during_a_room_transition(ctx: TestContext) -> void:
 	var main: Main = await _start_stage(ctx)
 	var gigi: Sister = main.current.get_node("Gigi")
 	var pause: PauseMenu = main.get_node("PauseMenu")
-	gigi.global_position = Vector2(1100, 90)
+	gigi.global_position = Vector2(2540, 90)
 	gigi.get_hurtbox().make_invulnerable(100.0)
 	await ctx.physics_frames(10)
 	ctx.press_key(KEY_D)
@@ -108,7 +108,7 @@ func test_clearing_the_stage_returns_to_stage_select(ctx: TestContext) -> void:
 	var stage: Node = main.current
 	stage.finish_delay = 0.2
 	var boss: GuardianBot = stage.get_node("GuardianBot")
-	stage.get_node("Gigi").global_position = Vector2(1150, 90)
+	stage.get_node("Gigi").global_position = Vector2(2590, 90)
 	await ctx.physics_frames(10)
 	await ctx.tap_key(KEY_D, 25)
 	boss.get_health().take_damage(boss.get_health().max_health)
