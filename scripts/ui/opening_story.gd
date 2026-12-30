@@ -35,7 +35,7 @@ var _input: PlayerInput = null
 @onready var _rows: Array[Node] = $Text.get_children()
 @onready var _sky: CanvasItem = $City/Sky
 @onready var _buildings: Array[CanvasItem] = [$City/Skyline, $City/Buildings]
-@onready var _heart: Node2D = $Heart
+@onready var _heart: HeartPieces = $Heart
 @onready var _fade: ColorRect = $Fade
 @onready var _music: MusicPlayer = $Music
 
@@ -50,9 +50,7 @@ func _ready() -> void:
 		story.tween_interval(line_bars[i] * get_bar_seconds() - (fade_time if i == lines.size() - 1 else 0.0))
 	story.tween_property(_fade, "color:a", 1.0, fade_time).from(0.0)
 	story.tween_callback(_finish.bind(false))
-	var pulse: Tween = _tween().set_loops()
-	pulse.tween_property(_heart, "modulate", Color(0.7, 0.7, 0.7), get_bar_seconds() / 4.0)
-	pulse.tween_property(_heart, "modulate", Color.WHITE, get_bar_seconds() / 4.0)
+	_heart.beat(get_bar_seconds() / 2.0)
 
 
 func _physics_process(_delta: float) -> void:
@@ -103,8 +101,9 @@ func _break_heart() -> void:
 		lights.tween_callback(_set_lights.bind(not is_dark))
 		lights.tween_interval(0.12)
 	var flight: Tween = _tween().set_parallel()
-	for i in _heart.get_child_count():
-		var piece: Node2D = _heart.get_child(i)
+	var pieces: Array[PixelShape] = _heart.get_pieces()
+	for i in pieces.size():
+		var piece: PixelShape = pieces[i]
 		# It cracks open first, hangs there, then the pieces are gone.
 		flight.tween_property(piece, "position", piece.position + piece_flights[i].normalized() * 7.0, 0.15)
 		flight.tween_property(piece, "position", piece.position + piece_flights[i], 1.1) \

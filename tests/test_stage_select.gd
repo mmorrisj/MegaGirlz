@@ -118,6 +118,49 @@ func test_finishing_twice_marks_it_once_and_keeps_the_cursor(ctx: TestContext) -
 	ctx.check((main.current as StageSelect).selected == 1, "The cursor should be on the stage just played")
 
 
+func test_a_cleared_stage_gives_its_piece_of_the_heart(ctx: TestContext) -> void:
+	var main: Main = load(MAIN).instantiate()
+	main.play_opening = false
+	ctx.add_room(main)
+	await ctx.physics_frames(3)
+	main.show_stage_select()
+	await ctx.physics_frames(2)
+	ctx.check(_lit_pieces(main) == [false, false, false], "The Heart should start empty")
+	for i in main.stages.size():
+		main.start_stage(main.stages[i])
+		await ctx.physics_frames(3)
+		main.current.emit_signal(&"finished")
+		await ctx.physics_frames(5)
+		var heart: HeartPieces = main.current.get_node("Heart")
+		var piece: PixelShape = heart.get_pieces()[main.stages[i].heart_piece]
+		ctx.check(not piece.visible, "The new piece should not be in place at once")
+		await ctx.physics_frames(110)
+		ctx.check(piece.visible and piece.position == Vector2.ZERO, "It should fly into its place")
+		ctx.check(_lit_pieces(main).count(true) == i + 1, "Each stage should add one piece (%s)" % [_lit_pieces(main)])
+	ctx.check((main.current.get_node("Heart") as HeartPieces).is_whole(), "All three stages should make it whole")
+	main.show_stage_select()
+	await ctx.physics_frames(3)
+	ctx.check(_lit_pieces(main) == [true, true, true], "Coming back, the pieces should already be in place")
+
+
+func _lit_pieces(main: Main) -> Array:
+	return (main.current.get_node("Heart") as HeartPieces).get_pieces().map(func(piece: PixelShape) -> bool: return piece.visible)
+
+
+func test_every_stage_hides_its_own_piece(ctx: TestContext) -> void:
+	var main: Main = load(MAIN).instantiate()
+	var pieces: Array[int] = []
+	for stage in main.stages:
+		pieces.append(stage.heart_piece)
+		var level: Node = stage.scene.instantiate()
+		var banners: Array[Node] = level.find_children("*", "ClearBanner", true, false)
+		ctx.check(banners.size() == 1 and (banners[0] as ClearBanner).piece == stage.heart_piece, "%s: the clear banner should show the stage's own piece" % stage.id)
+		level.free()
+	pieces.sort()
+	ctx.check(pieces == ([0, 1, 2] as Array[int]), "The stages should hold one piece each (%s)" % [pieces])
+	main.free()
+
+
 func test_every_stage_is_complete(ctx: TestContext) -> void:
 	var main: Main = load(MAIN).instantiate()
 	var ids: Array[StringName] = []

@@ -30,7 +30,7 @@
 [ext_resource type="Resource" path="res://assets/audio/sfx/gate.tres" id="sfx_gate"]
 [ext_resource type="PackedScene" path="res://scenes/ui/health_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ready_banner.tscn" id="ready"]
-[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="label"]
+[ext_resource type="PackedScene" path="res://scenes/ui/clear_banner.tscn" id="clear_banner"]
 [ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/stage_clear.tres" id="clear"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="music"]
@@ -255,15 +255,8 @@ party = NodePath("../Party")
 
 [node name="ReadyBanner" parent="." instance=ExtResource("ready")]
 
-[node name="ClearBanner" type="CanvasLayer" parent="."]
-layer = 10
-
-[node name="Label" type="Node2D" parent="ClearBanner"]
-position = Vector2(240, 80)
-script = ExtResource("label")
-text = "STAGE CLEAR"
-color = Color(2.2, 1.7, 0.8, 1)
-pixel_scale = 2
+[node name="ClearBanner" parent="." instance=ExtResource("clear_banner")]
+piece = 1
 
 [node name="ClearSound" type="Node" parent="."]
 script = ExtResource("sfx")
