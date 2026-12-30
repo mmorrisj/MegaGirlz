@@ -10,14 +10,17 @@ static var _material: ShaderMaterial
 
 ## Leaves an afterimage where `body` is now. brightness above 1.0 glows.
 static func spawn(body: Sister, brightness: float, fade_time: float) -> Afterimage:
+	return spawn_from(body, body.get_sprite(), body.signature_color, brightness, fade_time)
+
+
+## The same for any character: `sprite` is its picture, `color` the ghost's.
+static func spawn_from(body: Node2D, sprite: AnimatedSprite2D, color: Color, brightness: float, fade_time: float) -> Afterimage:
 	if _material == null:
 		_material = ShaderMaterial.new()
 		_material.shader = SILHOUETTE_SHADER
-	var sprite: AnimatedSprite2D = body.get_sprite()
 	var ghost := Afterimage.new()
 	ghost.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	ghost.material = _material
-	var color: Color = body.signature_color
 	ghost.modulate = Color(color.r * brightness, color.g * brightness, color.b * brightness, 0.7)
 	# Added to the level so the trail stays behind, just before the sister in
 	# the tree so it draws behind her but in front of the level art.

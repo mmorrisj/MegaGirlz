@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/hush.gd" id="boss"]
+[ext_resource type="Script" path="res://scripts/enemies/hush_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="flash"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx"]
+[ext_resource type="Script" path="res://scripts/components/sprite_overlay.gd" id="overlay"]
+[ext_resource type="Script" path="res://scripts/components/swap_beam.gd" id="beam"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/mask/kneel.png" id="mask_tex"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/body_frames.tres" id="body"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/mask_frames.tres" id="mask"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/crack_frames.tres" id="crack"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/hush/eye_frames.tres" id="eye"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="s_enemy_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/weak_hit.tres" id="s_weak_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/hush_warn.tres" id="s_hush_warn"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/dash.tres" id="s_dash"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/throw.tres" id="s_throw"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/jump.tres" id="s_jump"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/smash.tres" id="s_smash"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/mask_crack.tres" id="s_mask_crack"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/mask_fall.tres" id="s_mask_fall"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(12, 40)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(22, 40)
+
+[sub_resource type="RectangleShape2D" id="contact"]
+size = Vector2(24, 26)
+
+[sub_resource type="RectangleShape2D" id="sight"]
+size = Vector2(960, 400)
+
+[sub_resource type="AtlasTexture" id="mask_piece"]
+atlas = ExtResource("mask_tex")
+region = Rect2(64, 66, 7, 9)
+
+[node name="Hush" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+
+[node name="AimLines" type="Node2D" parent="Visual"]
+position = Vector2(14, -4)
+
+[node name="Level" type="Line2D" parent="Visual/AimLines"]
+points = PackedVector2Array(0, 0, 460, 0)
+width = 2.0
+default_color = Color(1.2, 0.36, 0.96, 0.4)
+
+[node name="Diagonal" type="Line2D" parent="Visual/AimLines"]
+points = PackedVector2Array(0, 0, 200, -200)
+width = 2.0
+default_color = Color(1.2, 0.36, 0.96, 0.4)
+
+[node name="Up" type="Line2D" parent="Visual/AimLines"]
+points = PackedVector2Array(0, 0, 0, -200)
+width = 2.0
+default_color = Color(1.2, 0.36, 0.96, 0.4)
+
+[node name="Outline" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("body")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Body" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("body")
+animation = &"idle"
+
+[node name="Mask" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("mask")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Crack" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("crack")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Eye" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("eye")
+animation = &"idle"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="FallenMask" type="Sprite2D" parent="Visual"]
+visible = false
+position = Vector2(3, -5)
+texture = SubResource("mask_piece")
+
+[node name="SwapBeam" type="Node2D" parent="Visual" node_paths=PackedStringArray("sprite", "beam")]
+script = ExtResource("beam")
+sprite = NodePath("../Body")
+beam = NodePath("Beam")
+
+[node name="Beam" type="ColorRect" parent="Visual/SwapBeam"]
+offset_left = -7.0
+offset_top = -76.0
+offset_right = 7.0
+offset_bottom = 20.0
+mouse_filter = 2
+
+[node name="Marker" type="Node2D" parent="."]
+visible = false
+top_level = true
+
+[node name="Spot" type="ColorRect" parent="Marker"]
+offset_left = -26.0
+offset_top = -3.0
+offset_right = 26.0
+mouse_filter = 2
+color = Color(1.9, 1.2, 0.1, 0.9)
+
+[node name="Column" type="ColorRect" parent="Marker"]
+offset_left = -14.0
+offset_top = -112.0
+offset_right = 14.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(1, 0.64, 0, 0.13)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 28
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+invulnerable_time = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("hitbox")
+continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(0, 7)
+shape = SubResource("contact")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
+script = ExtResource("flash")
+health = NodePath("../Health")
+target = NodePath("../Visual/Body")
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+shape = SubResource("sight")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Hit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_enemy_hit")
+
+[node name="WeakHit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_weak_hit")
+pitch_jitter = 0.0
+
+[node name="Warn" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_hush_warn")
+pitch_jitter = 0.0
+
+[node name="Dash" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_dash")
+
+[node name="Throw" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_throw")
+
+[node name="Leap" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_jump")
+
+[node name="Land" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_smash")
+
+[node name="MaskCrack" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_mask_crack")
+
+[node name="MaskFall" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_mask_fall")
+
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=3]
+[connection signal="weak_point_hit" from="." to="Sounds/WeakHit" method="play" unbinds=1]
+[connection signal="warned" from="." to="Sounds/Warn" method="play"]
+[connection signal="dashed" from="." to="Sounds/Dash" method="play"]
+[connection signal="threw" from="." to="Sounds/Throw" method="play"]
+[connection signal="leapt" from="." to="Sounds/Leap" method="play"]
+[connection signal="landed" from="." to="Sounds/Land" method="play"]
+[connection signal="mask_cracked" from="." to="Sounds/MaskCrack" method="play"]
+[connection signal="unmasked" from="." to="Sounds/MaskFall" method="play"]

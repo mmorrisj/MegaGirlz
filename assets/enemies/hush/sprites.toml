@@ -1,0 +1,30 @@
+# Which layers of hush.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# Her poses started from the sisters' shared body (sisters.aseprite), painted
+# in her own colors; her hair, mask and kneeling pose are hers alone. The mask
+# is a sheet of its own because it cracks at half health and falls off at the
+# end. "eye" is drawn white and tinted in game with the color of the style she
+# is fighting in.
+
+source = "hush.aseprite"
+
+[[sheet]]
+name = "Hush without her mask"
+dir = "body"
+layers = ["hair back", "body", "hair front"]
+
+[[sheet]]
+name = "Mask"
+dir = "mask"
+layers = ["mask"]
+
+[[sheet]]
+name = "Cracks in the mask"
+dir = "crack"
+layers = ["crack"]
+
+[[sheet]]
+name = "Eye line (emissive overlay)"
+dir = "eye"
+layers = ["eye"]

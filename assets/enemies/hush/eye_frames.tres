@@ -1,0 +1,210 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/dash_ready.png" id="dash_ready"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/dash.png" id="dash"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/skid.png" id="skid"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/star_ready.png" id="star_ready"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/star_throw.png" id="star_throw"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/spent.png" id="spent"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/leap.png" id="leap"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/hover.png" id="hover"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/plunge.png" id="plunge"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/stuck.png" id="stuck"]
+[ext_resource type="Texture2D" path="res://assets/enemies/hush/eye/kneel.png" id="kneel"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("idle")
+region = Rect2(256, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("idle")
+region = Rect2(384, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="dash_ready_0"]
+atlas = ExtResource("dash_ready")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="dash_0"]
+atlas = ExtResource("dash")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="dash_1"]
+atlas = ExtResource("dash")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="skid_0"]
+atlas = ExtResource("skid")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="skid_1"]
+atlas = ExtResource("skid")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="star_ready_0"]
+atlas = ExtResource("star_ready")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="star_ready_1"]
+atlas = ExtResource("star_ready")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="star_throw_0"]
+atlas = ExtResource("star_throw")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="spent_0"]
+atlas = ExtResource("spent")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="leap_0"]
+atlas = ExtResource("leap")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="hover_0"]
+atlas = ExtResource("hover")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="plunge_0"]
+atlas = ExtResource("plunge")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="plunge_1"]
+atlas = ExtResource("plunge")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="stuck_0"]
+atlas = ExtResource("stuck")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="kneel_0"]
+atlas = ExtResource("kneel")
+region = Rect2(0, 0, 128, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dash_ready_0")
+}],
+"loop": false,
+"name": &"dash_ready",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dash_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("dash_1")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("skid_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("skid_1")
+}],
+"loop": false,
+"name": &"skid",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("star_ready_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("star_ready_1")
+}],
+"loop": false,
+"name": &"star_ready",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("star_throw_0")
+}],
+"loop": false,
+"name": &"star_throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spent_0")
+}],
+"loop": false,
+"name": &"spent",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("leap_0")
+}],
+"loop": false,
+"name": &"leap",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hover_0")
+}],
+"loop": false,
+"name": &"hover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("plunge_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("plunge_1")
+}],
+"loop": true,
+"name": &"plunge",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stuck_0")
+}],
+"loop": false,
+"name": &"stuck",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("kneel_0")
+}],
+"loop": false,
+"name": &"kneel",
+"speed": 5.0
+}]

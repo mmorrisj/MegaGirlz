@@ -1,6 +1,6 @@
 extends RefCounted
-## The final stage. The tower's lobby and the door that
-## ends it for now. See test_ability_rooms.gd for the rooms between them.
+## The final stage's lobby. See test_ability_rooms.gd and test_rising_dark.gd for
+## what comes after it, and test_hush_arena.gd for its end.
 
 const LEVEL: String = "res://scenes/levels/heart_tower.tscn"
 
@@ -60,7 +60,7 @@ func test_each_sister_can_cross_the_lobby(ctx: TestContext) -> void:
 func test_everything_stands_on_the_ground(ctx: TestContext) -> void:
 	var level: Node = await _load(ctx)
 	ctx.check((level.get_node("Gigi") as Sister).is_on_floor(), "She should start on the floor")
-	for name in ["CheckpointLobby", "StageDoor"]:
+	for name in ["CheckpointLobby"]:
 		var at: Vector2 = level.get_node(name).global_position
 		ctx.check(_is_solid(level, at + Vector2(0, -2), at + Vector2(0, 2)), "%s should stand on the floor" % name)
 		ctx.check(not _is_solid(level, at + Vector2(0, -24), at + Vector2(0, -3)), "%s should not be inside a wall" % name)
@@ -112,26 +112,6 @@ func test_the_last_lobby_bot_stays_out_of_gigis_room(ctx: TestContext) -> void:
 		await ctx.physics_frames(1)
 		farthest = maxf(farthest, bot.global_position.x)
 	ctx.check(farthest > 1600.0 and farthest < 1700.0, "It should turn back at the step (got to x %.0f)" % farthest)
-
-
-func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
-	var level: Node = await _load(ctx)
-	var counts: Array[int] = [0, 0]
-	level.cleared.connect(func() -> void: counts[0] += 1)
-	level.finished.connect(func() -> void: counts[1] += 1)
-	level.finish_delay = 0.4
-	# She skips the climb here, so its screen mustn't hold her back.
-	level.get_node("RisingDark").process_mode = Node.PROCESS_MODE_DISABLED
-	var gigi: Sister = level.get_node("Gigi")
-	ctx.check(not level.get_node("ClearBanner").visible, "No banner before the door")
-	gigi.global_position = level.get_node("StageDoor").position + Vector2(-32, -24)
-	await ctx.tap_key(KEY_D, 20)
-	ctx.check(counts[0] == 1 and level.get_node("ClearBanner").visible, "Walking in should show Stage clear")
-	ctx.check(gigi.get_hurtbox().is_invulnerable(), "Nothing should hurt her once it's won")
-	await ctx.tap_key(KEY_A, 20)
-	await ctx.tap_key(KEY_D, 20)
-	await ctx.physics_frames(10)
-	ctx.check(counts == ([1, 1] as Array[int]), "It should clear and finish once (%s)" % [counts])
 
 
 func test_the_layers_fill_the_screen_and_scroll_apart(ctx: TestContext) -> void:

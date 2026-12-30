@@ -5,7 +5,7 @@ extends Node2D
 ## top shows the same clock.
 ##
 ## It starts when she enters `room` and starts over, obstacles and all, each
-## time she is put back outside it. It only moves the room; RoomCamera moves the
+## time she is put back to where she came in. It only moves the room; RoomCamera moves the
 ## camera. Everything counts physics frames, so pausing stops the clock.
 
 signal started
@@ -88,7 +88,8 @@ func get_time_left() -> float:
 
 func _on_room_entered(entered: CameraRoom) -> void:
 	if entered != room:
-		if _state != State.WAITING:
+		# Back below the shaft. Going on from the top leaves it as it is.
+		if _state != State.WAITING and entered.area_left < room.area_left:
 			_reset()
 	elif _state == State.WAITING:
 		_state = State.CLIMBING
