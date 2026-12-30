@@ -164,6 +164,14 @@ color is never the only sign.
 - Health 28 to start with (the billboard has 24), touch damage only while
   she is attacking. A team wipe resets her, as with every boss.
 
+As built: Evie's opening is 1.6 seconds, not 1.2, because her level star is
+still crossing the floor when it starts. Between her lines means a jump over
+the level star. The short wave runs 64 px to each side. Her pictures have a
+source file of their own (`assets/enemies/hush/hush.aseprite`), started from
+the sisters' body, so her hair and mask are real layers. The quiet room is the
+top of the climb, and its repair post is the fight's checkpoint. When her mask
+falls, the great machine around the Heart lights up, then Stage clear.
+
 ## The end of the fight
 
 At zero health she isn't destroyed. She drops to one knee and the mask

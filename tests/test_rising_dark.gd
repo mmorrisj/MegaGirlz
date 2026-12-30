@@ -18,11 +18,10 @@ func test_it_can_be_climbed_in_time(ctx: TestContext) -> void:
 		ctx.check(sister.get_health().health == sister.get_health().max_health, "%s should not have been caught" % sister.name)
 	for i in pilot.spare.size():
 		ctx.check(pilot.spare[i] >= 2.0, "Step %d should leave 2 s in hand (%.1f)" % [i + 1, pilot.spare[i]])
-	# The screen catches up, and the door is there to walk through.
-	var cleared: Array[bool] = [false]
-	level.connect("cleared", func() -> void: cleared[0] = true)
-	await pilot.walk_to(4168)
-	await ctx.physics_frames(30)
-	ctx.check(cleared[0], "The door at the top should clear the stage")
+	# The screen catches up, and the way on to the last room is open.
+	await ctx.physics_frames(60)
 	ctx.check((level.get_node("RoomCamera") as RoomCamera).camera.limit_top == -1198, "The screen should settle on the top room")
-
+	await pilot.walk_to(4260)
+	await ctx.physics_frames(60)
+	ctx.check((level.get_node("RoomCamera") as RoomCamera).current_room.name == &"HushArena", "She should walk on into the last room (at %s)" % pilot.who().global_position)
+	ctx.check(dark.get_node("RisingDarkObstacles") != null and not (pilot.prop("Hatch") as BreakablePanel).is_solid(), "Going on should not start the climb over")
