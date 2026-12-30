@@ -126,7 +126,7 @@ func test_a_cleared_stage_gives_its_piece_of_the_heart(ctx: TestContext) -> void
 	main.show_stage_select()
 	await ctx.physics_frames(2)
 	ctx.check(_lit_pieces(main) == [false, false, false], "The Heart should start empty")
-	for i in main.stages.size():
+	for i in 3:
 		main.start_stage(main.stages[i])
 		await ctx.physics_frames(3)
 		main.current.emit_signal(&"finished")
@@ -143,6 +143,85 @@ func test_a_cleared_stage_gives_its_piece_of_the_heart(ctx: TestContext) -> void
 	ctx.check(_lit_pieces(main) == [true, true, true], "Coming back, the pieces should already be in place")
 
 
+func _titles(main: Main) -> Array:
+	return main.get_open_stages().map(func(stage: StageInfo) -> String: return stage.title)
+
+
+func test_the_final_stage_waits_for_the_whole_heart(ctx: TestContext) -> void:
+	var main: Main = load(MAIN).instantiate()
+	ctx.check(main.stages.back().needs_whole_heart and main.stages.filter(func(s: StageInfo) -> bool: return s.needs_whole_heart).size() == 1, "Only the last stage should be the final one")
+	var ids: Array[StringName] = [&"magic_cliffs", &"sunset_harbor", &"neon_city"]
+	for missing in ids:
+		main.cleared = ids.filter(func(id: StringName) -> bool: return id != missing)
+		ctx.check(not _titles(main).has("THE HEART") and _titles(main).size() == 3, "Without %s it should not be offered (%s)" % [missing, _titles(main)])
+	main.cleared = [&"neon_city", &"some_old_stage", &"magic_cliffs", &"sunset_harbor"]
+	ctx.check(_titles(main).back() == "THE HEART", "With all three pieces it should be (%s)" % [_titles(main)])
+	main.free()
+
+
+func test_an_older_save_with_every_piece_opens_it(ctx: TestContext) -> void:
+	Progress.save_cleared([&"magic_cliffs", &"sunset_harbor", &"neon_city"])
+	var main: Main = load(MAIN).instantiate()
+	main.play_opening = false
+	ctx.add_room(main)
+	await ctx.physics_frames(3)
+	main.show_stage_select()
+	await ctx.physics_frames(3)
+	var screen: StageSelect = main.current
+	ctx.check(screen.stages.size() == 4 and screen.selected == 0, "All four should be there, the cursor on the first")
+	await ctx.tap_key(KEY_A)
+	ctx.check(screen.selected == 3, "Left should wrap to the final stage")
+	await ctx.physics_frames(20)
+	ctx.check(_is_on_screen(screen, 3), "and scroll to it")
+	await ctx.tap_key(KEY_SPACE)
+	await ctx.physics_frames(5)
+	ctx.check(main.current.scene_file_path.ends_with("heart_tower.tscn"), "Jump should start it")
+	main.current.emit_signal(&"finished")
+	await ctx.physics_frames(5)
+	ctx.check(main.cleared.has(&"heart_tower") and (main.current as StageSelect).selected == 3 and _is_on_screen(main.current, 3), "Finishing it should mark it CLEAR and come back to it")
+
+
+func _is_on_screen(screen: StageSelect, index: int) -> bool:
+	var card: Node2D = screen.find_children("*", "StageCard", true, false)[index]
+	return card.visible and card.global_position.x >= 66.0 and card.global_position.x <= 414.0
+
+
+func test_every_selected_card_is_on_screen(ctx: TestContext) -> void:
+	for count in [1, 3, 4, 6]:
+		var screen: StageSelect = load(SELECT).instantiate()
+		for i in count:
+			screen.stages.append(_stage(StringName("s%d" % i), "S"))
+		ctx.add_room(screen)
+		await ctx.physics_frames(3)
+		for i in count:
+			ctx.check(screen.selected == i and _is_on_screen(screen, i), "%d stages: number %d should be on screen when selected" % [count, i + 1])
+			await ctx.tap_key(KEY_D)
+			await ctx.physics_frames(18)
+
+
+func test_the_last_piece_reveals_the_final_stage(ctx: TestContext) -> void:
+	Progress.save_cleared([&"sunset_harbor", &"neon_city"])
+	var main: Main = load(MAIN).instantiate()
+	main.play_opening = false
+	ctx.add_room(main)
+	await ctx.physics_frames(3)
+	main.start_stage(main.stages[0])
+	await ctx.physics_frames(3)
+	main.current.emit_signal(&"finished")
+	await ctx.physics_frames(5)
+	var screen: StageSelect = main.current
+	var card: Node2D = screen.find_children("*", "StageCard", true, false)[3]
+	ctx.check(not card.visible and screen.selected == 0, "The final card should not be there yet")
+	await ctx.tap_key(KEY_A)
+	ctx.check(screen.selected == 2, "or be reachable (selected %d)" % screen.selected)
+	await ctx.physics_frames(110)
+	ctx.check((screen.get_node("Heart") as HeartPieces).is_whole(), "The piece should land")
+	ctx.check(card.visible and screen.selected == 3 and _is_on_screen(screen, 3), "and the card should slide in under the cursor")
+	main.show_stage_select()
+	await ctx.physics_frames(3)
+	ctx.check((main.current as StageSelect).selected == 0, "Next time the cursor should be on the stage just played")
+
+
 func _lit_pieces(main: Main) -> Array:
 	return (main.current.get_node("Heart") as HeartPieces).get_pieces().map(func(piece: PixelShape) -> bool: return piece.visible)
 
@@ -151,6 +230,9 @@ func test_every_stage_hides_its_own_piece(ctx: TestContext) -> void:
 	var main: Main = load(MAIN).instantiate()
 	var pieces: Array[int] = []
 	for stage in main.stages:
+		if stage.needs_whole_heart:
+			ctx.check(stage.heart_piece == -1, "The final stage has no piece to give")
+			continue
 		pieces.append(stage.heart_piece)
 		var level: Node = stage.scene.instantiate()
 		var banners: Array[Node] = level.find_children("*", "ClearBanner", true, false)
@@ -170,5 +252,5 @@ func test_every_stage_is_complete(ctx: TestContext) -> void:
 		for letter in stage.title:
 			ctx.check(letter == " " or PixelLabel.FONT.has(letter), "%s: the pixel font has no '%s'" % [stage.title, letter])
 		ids.append(stage.id)
-	ctx.check(ids == ([&"magic_cliffs", &"sunset_harbor", &"neon_city"] as Array[StringName]), "All three stages should be on the list, in order (%s)" % [ids])
+	ctx.check(ids == ([&"magic_cliffs", &"sunset_harbor", &"neon_city", &"heart_tower"] as Array[StringName]), "All the stages should be on the list, in order (%s)" % [ids])
 	main.free()

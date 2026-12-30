@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StageInfo" format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/stage_info.gd" id="1_info"]
+[ext_resource type="Texture2D" path="res://assets/stages/heart_tower.png" id="2_picture"]
+[ext_resource type="PackedScene" path="res://scenes/levels/heart_tower.tscn" id="3_scene"]
+[ext_resource type="Resource" path="res://assets/audio/music/city.tres" id="4_song"]
+
+[resource]
+script = ExtResource("1_info")
+id = &"heart_tower"
+title = "THE HEART"
+picture = ExtResource("2_picture")
+scene = ExtResource("3_scene")
+song = ExtResource("4_song")
+needs_whole_heart = true

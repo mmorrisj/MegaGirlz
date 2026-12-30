@@ -1,6 +1,6 @@
 # The final stage: Hush and the Heart
 
-Status: proposed 2026-12-30. Chosen by the maintainer: who Hush is,
+Status: approved 2026-12-30. Chosen by the maintainer: who Hush is,
 obstacles that need one sister's ability, and a moving, timed section.
 
 ## Why
