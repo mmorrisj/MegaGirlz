@@ -13,8 +13,8 @@ Heart: she can move fast, but she can't see far ahead.
 ## Goals
 
 - A rush of about 25 to 30 seconds, four screens deep.
-- ~~Any sister can do it alone.~~ Changed by the maintainer: three cave-ins need
-  Lucy's rope (see "As built, step 2"). Any sister can do the rest.
+- ~~Any sister can do it alone.~~ Changed by the maintainer: it takes all three
+  sisters' abilities (see "As built, step 2" and "step 3").
 - Each sister's own move saves a little time somewhere.
 - Being caught always feels fair: she could see or hear it coming.
 
@@ -153,6 +153,14 @@ The way out moved another 352 px down. The rock comes at 20 px a second and is
 never more than 200 px above her. A clean run takes about 22 s. After the second
 and third holes she drops further than the screen shows; both drops end on
 plain floor.
+
+As built, step 3: the maintainer asked for places that need Gigi and Evie too.
+In order: Evie slides under a slab in the lane below the broken ledges, Lucy
+swings over the first cave-in, Gigi dashes through a wall on its far side, Lucy
+crosses the two longer cave-ins, Gigi dashes through a second wall and Evie
+slides under a second slab. Each is marked with the sister's name, symbol and
+color. When any sister is knocked out, being caught once brings her back at the
+post, as for Lucy.
 
 The maintainer's playtest then decides the speed. That is the one thing tests
 can't judge.

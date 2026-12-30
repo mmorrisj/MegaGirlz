@@ -86,6 +86,54 @@ func test_only_the_rope_crosses_the_third_cave_in(ctx: TestContext) -> void:
 	await _check_hole_needs_the_rope(ctx, HOLES[2])
 
 
+## Gigi's walls and Evie's slabs: everything the other two can do on the way
+## leaves them on this side, and hers gets her through.
+func _check_only_one_gets_past(ctx: TestContext, prop_name: String, owner: int, side: int, col: float, row: float) -> void:
+	var pilot: AvalanchePilot = await _start(ctx)
+	for boulder in pilot.avalanche.get_props().get_children():
+		if boulder is FallingBoulder or boulder is Rubble:
+			boulder.free()
+	var block: Node2D = pilot.prop(prop_name)
+	var key: Key = KEY_D if side == 1 else KEY_A
+	var passed := func() -> bool: return (pilot.who().global_position.x - block.global_position.x) * side > 0.0
+	for index in 3:
+		if index == owner:
+			continue
+		for button: Key in [KEY_L, KEY_J, KEY_SPACE]:
+			await _place(pilot, index, col, row)
+			ctx.press_key(key)
+			for i in 5:
+				await ctx.tap_key(button, 4)
+				await ctx.physics_frames(8)
+			ctx.release_key(key)
+			ctx.check(not passed.call(), "%s should not get past %s" % [pilot.who().name, prop_name])
+	await _place(pilot, owner, col, row)
+	ctx.press_key(key)
+	await ctx.tap_key(KEY_L)
+	for i in 60:
+		if passed.call():
+			break
+		await ctx.physics_frames(1)
+	ctx.release_key(key)
+	ctx.check(passed.call(), "%s should get past %s (at %s)" % [pilot.who().name, prop_name, pilot.who().global_position])
+
+
+func test_only_evie_gets_under_the_first_slab(ctx: TestContext) -> void:
+	await _check_only_one_gets_past(ctx, "DuctHigh", AvalanchePilot.EVIE, -1, 9.0, 27.0)
+
+
+func test_only_gigi_gets_through_the_first_wall(ctx: TestContext) -> void:
+	await _check_only_one_gets_past(ctx, "WallHigh", AvalanchePilot.GIGI, 1, 20.0, 36.0)
+
+
+func test_only_gigi_gets_through_the_second_wall(ctx: TestContext) -> void:
+	await _check_only_one_gets_past(ctx, "WallLow", AvalanchePilot.GIGI, -1, 22.0, 83.0)
+
+
+func test_only_evie_gets_under_the_second_slab(ctx: TestContext) -> void:
+	await _check_only_one_gets_past(ctx, "DuctLow", AvalanchePilot.EVIE, -1, 14.0, 89.0)
+
+
 ## The two longer holes take one swing after another: a single one falls short
 ## however late she lets go.
 func test_the_long_cave_ins_need_more_than_one_swing(ctx: TestContext) -> void:
@@ -123,27 +171,29 @@ func test_a_fall_costs_a_health_and_puts_her_back_on_the_ledge(ctx: TestContext)
 	ctx.check(pilot.avalanche.is_running() and gigi.global_position.y > pilot.avalanche.room.camera_top + 40.0, "and be on screen")
 
 
-## Lucy may be knocked out on the way. The post in front of the shaft brings
-## her back, so nobody is ever stuck without the rope.
-func test_the_post_brings_lucy_back(ctx: TestContext) -> void:
-	var pilot: AvalanchePilot = await _start(ctx)
-	var lucy: Sister = pilot.party.members[AvalanchePilot.LUCY]
-	lucy.get_health().take_damage(99)
-	await ctx.physics_frames(5)
-	ctx.check(pilot.party.is_down(lucy), "Setup: Lucy should be down")
-	pilot.party.fall_into_pit()
-	await ctx.physics_frames(20)
-	ctx.check(not pilot.party.is_down(lucy) and lucy.get_health().health == lucy.get_health().max_health, "Being caught should bring her back at the post")
+## Any of them may be knocked out on the way. The post in front of the shaft
+## brings her back, so nobody is ever stuck without her ability.
+func test_the_post_brings_everyone_back(ctx: TestContext) -> void:
+	for index in 3:
+		var pilot: AvalanchePilot = await _start(ctx)
+		var sister: Sister = pilot.party.members[index]
+		sister.get_health().take_damage(99)
+		await ctx.physics_frames(60)
+		ctx.check(pilot.party.is_down(sister), "Setup: %s should be down" % sister.name)
+		pilot.party.fall_into_pit()
+		await ctx.physics_frames(20)
+		ctx.check(not pilot.party.is_down(sister) and sister.get_health().health == sister.get_health().max_health, "Being caught should bring %s back at the post" % sister.name)
+		await ctx.reset()
 
 
 func test_every_sister_clears_the_rubble(ctx: TestContext) -> void:
 	for index in 3:
 		var pilot: AvalanchePilot = await _start(ctx)
 		var rubble: Rubble = pilot.prop("Rubble")
-		await _place(pilot, index, 14.0, 27.0)
+		await _place(pilot, index, 15.0, 27.0)
 		await ctx.tap_key(KEY_A, 60)
 		ctx.check(rubble.is_solid() and pilot.who().global_position.x > rubble.global_position.x, "Walking should not clear it")
-		await _place(pilot, index, 13.0, 27.0)
+		await _place(pilot, index, 14.0, 27.0)
 		ctx.press_key(KEY_A)
 		await ctx.physics_frames(2)
 		await ctx.tap_key(KEY_L if index == 0 else KEY_J)
