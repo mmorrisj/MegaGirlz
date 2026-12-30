@@ -10,8 +10,12 @@ change this script and run it again.
 
 Columns 0-6 are solid rock, and the block from column 8 on is the wall behind:
 hazier, and not solid.
+
+Also writes boulders.png, the loose rock of the avalanche in the same colors:
+one 32 px cell for each size, big to small.
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -26,6 +30,10 @@ COLUMNS, ROWS = 17, 8
 # The wall behind is mixed with this, as if seen through damp air.
 HAZE = (72, 112, 122)
 HAZE_AMOUNT = 0.42
+# Dark outline, body, lit side and rim, as in the pack's cave walls.
+BOULDER_COLORS = ((25, 49, 51, 255), (56, 90, 93, 255), (78, 130, 125, 255), (133, 212, 179, 255))
+BOULDER_CELL = 32
+BOULDER_RADII = (15.5, 13.0, 10.0, 6.5)
 
 
 def crop(image: Image, x: int, y: int, width: int, height: int) -> Image:
@@ -110,10 +118,51 @@ def build(pack: Image) -> Image:
     return sheet
 
 
+def boulder(radius: float, seed: int) -> Image:
+    """A lump with flat faces, lit from the upper left."""
+    image = Image.blank(BOULDER_CELL, BOULDER_CELL)
+    middle = (BOULDER_CELL - 1) / 2
+    faces = 7
+    outline, body, lit, rim = BOULDER_COLORS
+    for y in range(BOULDER_CELL):
+        for x in range(BOULDER_CELL):
+            dx, dy = x - middle, y - middle
+            angle = math.atan2(dy, dx) + seed
+            face = math.floor(angle / math.tau * faces)
+            # Distance to the flat side of a seven-sided stone.
+            center = (face + 0.5) * math.tau / faces
+            depth = radius * 0.94 - math.hypot(dx, dy) * math.cos(angle - center)
+            if depth < 0:
+                continue
+            light = -math.cos(center - seed - math.pi / 4)
+            if depth < 1.5:
+                color = outline
+            elif light > 0.75 and depth < 3:
+                color = rim
+            elif light > 0.2 and depth < radius * 0.6:
+                color = lit
+            elif light < -0.6 and depth < radius * 0.3:
+                color = outline
+            else:
+                color = body
+            image.set(x, y, color)
+    return image
+
+
+def build_boulders() -> Image:
+    sheet = Image.blank(BOULDER_CELL * len(BOULDER_RADII), BOULDER_CELL)
+    for index, radius in enumerate(BOULDER_RADII):
+        paste(sheet, boulder(radius, index), index * BOULDER_CELL // TILE, 0)
+    return sheet
+
+
 def main() -> None:
     sheet = build(decode_png((TILES / "tileset.png").read_bytes()))
     (TILES / "cave.png").write_bytes(encode_png(sheet))
     print(f"cave.png {sheet.width}x{sheet.height}")
+    boulders = build_boulders()
+    (TILES / "boulders.png").write_bytes(encode_png(boulders))
+    print(f"boulders.png {boulders.width}x{boulders.height}")
 
 
 if __name__ == "__main__":

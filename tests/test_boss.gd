@@ -12,7 +12,7 @@ func _at_arena(ctx: TestContext) -> Array:
 	var level: Node = ctx.load_room(LEVEL)
 	var gigi: Sister = level.get_node("Gigi")
 	await ctx.physics_frames(2)
-	gigi.global_position = Vector2(2590, 90)
+	gigi.global_position = Vector2(3342, 1114)
 	gigi.get_hurtbox().make_invulnerable(100.0)
 	await ctx.physics_frames(20)
 	return [level, gigi, level.get_node("BossArena"), level.get_node("GuardianBot")]
@@ -46,7 +46,7 @@ func test_walking_in_seals_the_room(ctx: TestContext) -> void:
 	ctx.check(arena.get_node("BossHealthBar").visible, "The boss health bar should appear")
 	# She can't walk back out.
 	await ctx.tap_key(KEY_A, 60)
-	ctx.check(gigi.global_position.x > 2568.0, "The left gate should block her (x %.0f)" % gigi.global_position.x)
+	ctx.check(gigi.global_position.x > 3320.0, "The left gate should block her (x %.0f)" % gigi.global_position.x)
 
 
 func test_boss_fires_volleys_and_leaps_at_her(ctx: TestContext) -> void:

@@ -1,18 +1,21 @@
 extends RefCounted
 ## The cave in Magic Cliffs: shield bots, the cannon arm, and cracked rock
 ## that only the cannon opens. Everything on the way through can be done
-## without it.
+## without it. The avalanche between the hall and the way out has tests of
+## its own (test_avalanche.gd).
 
 const LEVEL: String = "res://scenes/levels/magic_cliffs.tscn"
 const CANNON: GadgetKind = preload("res://assets/gadgets/cannon_arm.tres")
-## From the mouth to the boss's island.
+## From the mouth to the shaft, and from its bottom to the boss's island.
 const FROM: int = 1108
-const TO: int = 2476
+const TO: int = 2340
+const OUT_FROM: int = 2836
+const OUT_TO: int = 3228
 
 
-func _floor_y(level: Node2D, x: float) -> float:
+func _floor_y(level: Node2D, x: float, from_y: float) -> float:
 	# From inside the cave, under its ceiling.
-	var query := PhysicsRayQueryParameters2D.create(Vector2(x, 100), Vector2(x, 260), 1)
+	var query := PhysicsRayQueryParameters2D.create(Vector2(x, from_y), Vector2(x, from_y + 160), 1)
 	var hit: Dictionary = level.get_world_2d().direct_space_state.intersect_ray(query)
 	return hit.position.y if hit else NAN
 
@@ -41,8 +44,8 @@ func test_no_pits_and_room_to_stand(ctx: TestContext) -> void:
 	_clear_robots(level)
 	await ctx.physics_frames(3)
 	var space: PhysicsDirectSpaceState2D = level.get_world_2d().direct_space_state
-	for x in range(FROM, TO, 4):
-		var floor_y: float = _floor_y(level, x)
+	for x: int in range(FROM, TO, 4) + range(OUT_FROM, OUT_TO, 4):
+		var floor_y: float = _floor_y(level, x, 100.0 if x < TO else 1124.0)
 		if is_nan(floor_y):
 			ctx.check(false, "There should be floor at x %d" % x)
 			continue
@@ -109,7 +112,7 @@ func test_a_shot_from_the_pickup_hits_the_next_robot(ctx: TestContext) -> void:
 
 
 func test_the_cannon_opens_the_rock_to_the_heart(ctx: TestContext) -> void:
-	var setup: Array = await _enter(ctx, 0, Vector2(2215, 150))
+	var setup: Array = await _enter(ctx, 0, Vector2(2967, 1174))
 	var level: Node2D = setup[0]
 	var gigi: Sister = setup[1]
 	var rock: CrackedRock = level.get_node("CrackedRock")
@@ -120,7 +123,7 @@ func test_the_cannon_opens_the_rock_to_the_heart(ctx: TestContext) -> void:
 	await ctx.physics_frames(40)
 	await ctx.tap_key(KEY_L)
 	await ctx.physics_frames(40)
-	ctx.check(rock.is_solid() and gigi.global_position.x < 2256.0, "Her sword and her dash should not break it")
+	ctx.check(rock.is_solid() and gigi.global_position.x < 3008.0, "Her sword and her dash should not break it")
 	gigi.get_gadget_slot().take(CANNON)
 	await ctx.tap_key(KEY_I)
 	await ctx.physics_frames(40)
@@ -131,7 +134,7 @@ func test_the_cannon_opens_the_rock_to_the_heart(ctx: TestContext) -> void:
 
 func test_stars_and_smashes_bounce_off_the_rock(ctx: TestContext) -> void:
 	for index: int in [1, 2]:
-		var setup: Array = await _enter(ctx, index, Vector2(2240, 150))
+		var setup: Array = await _enter(ctx, index, Vector2(2992, 1174))
 		var rock: CrackedRock = setup[0].get_node("CrackedRock")
 		_clear_robots(setup[0])
 		var refused: Array[int] = [0]
