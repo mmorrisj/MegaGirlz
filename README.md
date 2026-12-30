@@ -123,6 +123,18 @@ Never edit the exported PNGs by hand; the next build overwrites them. `python -m
 
 Hush, the last boss, has `assets/enemies/hush/hush.aseprite` with its own `sprites.toml`: 128×96 frames like the sisters', whose shared body her poses started from. Her mask, its cracks and her eye line are sheets of their own, because the mask cracks at half health and falls off at the end, and the eye takes the color of the style she fights in. Her outline is a shader (`assets/vfx/outline.gdshader`), not art.
 
+## Editing the songs
+
+Each song in `assets/audio/music/` is text that the game turns into sound. To edit one in a music program, take it out as MIDI and bring it back:
+
+```
+python tools/song_midi.py export climb
+python tools/song_midi.py import midi/climb.mid --check
+python tools/song_midi.py import midi/climb.mid
+```
+
+`--check` only says what would change. Only changed notes and the speed are written; volumes and the sound of each part stay in the `.tres` file, so tune those in the Inspector. Keep the track names, one note at a time per part, and notes on the 16th grid. An MP3 can't be brought back, only MIDI. MIDI players use their own instruments, so judge the sound in the game.
+
 ## Suggested project layout
 
 ```

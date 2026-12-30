@@ -9,6 +9,9 @@ export_credentials.cfg
 build/
 exports/
 
+# Songs taken out for editing (tools/song_midi.py)
+/midi/
+
 # OS / editor
 .DS_Store
 Thumbs.db
