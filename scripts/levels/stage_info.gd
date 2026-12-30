@@ -10,5 +10,7 @@ extends Resource
 ## A 128x72 crop of the running game (see tools/capture_stage_picture.gd).
 @export var picture: Texture2D
 @export var scene: PackedScene
+## The piece of the Heart won by clearing it. Its ClearBanner shows the same.
+@export_enum("None:-1", "Left:0", "Right:1", "Bottom:2") var heart_piece: int = -1
 ## The song its Music node plays, built in the background at the title.
 @export var song: ChiptuneSong

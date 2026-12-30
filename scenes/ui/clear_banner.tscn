@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/clear_banner.gd" id="1_banner"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_label"]
+[ext_resource type="PackedScene" path="res://scenes/ui/heart.tscn" id="3_heart"]
+
+[node name="ClearBanner" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_banner")
+
+[node name="Label" type="Node2D" parent="."]
+position = Vector2(240, 50)
+script = ExtResource("2_label")
+text = "STAGE CLEAR"
+color = Color(2.2, 1.7, 0.8, 1)
+pixel_scale = 2
+
+[node name="Heart" parent="." instance=ExtResource("3_heart")]
+position = Vector2(240, 92)
+show_empty = true
+
+[node name="Caption" type="Node2D" parent="."]
+position = Vector2(240, 134)
+script = ExtResource("2_label")
+text = "A PIECE OF THE HEART!"
+color = Color(0.92, 0.95, 1, 1)
+pixel_scale = 2

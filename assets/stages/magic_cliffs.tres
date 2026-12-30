@@ -12,3 +12,4 @@ title = "MAGIC CLIFFS"
 picture = ExtResource("2_picture")
 scene = ExtResource("3_scene")
 song = ExtResource("4_song")
+heart_piece = 0

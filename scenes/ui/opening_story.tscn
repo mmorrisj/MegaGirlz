@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/opening_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="label"]
-[ext_resource type="Script" path="res://scripts/ui/pixel_shape.gd" id="shape"]
+[ext_resource type="PackedScene" path="res://scenes/ui/heart.tscn" id="heart"]
 [ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="glow"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="music"]
 [ext_resource type="Resource" path="res://assets/audio/music/story.tres" id="song"]
@@ -49,26 +49,8 @@ position = Vector2(-60, 112)
 texture = ExtResource("near_buildings")
 centered = false
 
-[node name="Heart" type="Node2D" parent="."]
+[node name="Heart" parent="." instance=ExtResource("heart")]
 position = Vector2(240, 62)
-
-[node name="Left" type="Node2D" parent="Heart"]
-script = ExtResource("shape")
-rows = PackedStringArray("..##.......", ".####......", "#####......", "######.....", "#####......", "######.....", ".####......", "..##.......", "...........", "...........", "...........")
-color = Color(1.7, 0.3, 0.55, 1)
-pixel_scale = 4
-
-[node name="Right" type="Node2D" parent="Heart"]
-script = ExtResource("shape")
-rows = PackedStringArray(".......##..", "......####.", ".....######", "......#####", ".....######", ".......####", ".......###.", ".......##..", "...........", "...........", "...........")
-color = Color(1.7, 0.3, 0.55, 1)
-pixel_scale = 4
-
-[node name="Bottom" type="Node2D" parent="Heart"]
-script = ExtResource("shape")
-rows = PackedStringArray("...........", "...........", "...........", "...........", "...........", "......#....", ".....##....", "....###....", "...#####...", "....###....", ".....#.....")
-color = Color(1.7, 0.3, 0.55, 1)
-pixel_scale = 4
 
 [node name="Band" type="ColorRect" parent="."]
 offset_top = 188.0

@@ -65,10 +65,12 @@ func show_title() -> void:
 	_show(title, false)
 
 
-func show_stage_select() -> void:
+## `just_cleared` is the stage finished just now, if it was the first time.
+func show_stage_select(just_cleared: StringName = &"") -> void:
 	var screen: StageSelect = stage_select_scene.instantiate()
 	screen.stages = stages
 	screen.cleared = cleared
+	screen.just_cleared = just_cleared
 	screen.selected = maxi(stages.find(stage), 0)
 	screen.stage_chosen.connect(start_stage, CONNECT_DEFERRED)
 	screen.back_requested.connect(show_title, CONNECT_DEFERRED)
@@ -84,10 +86,12 @@ func start_stage(info: StageInfo) -> void:
 
 
 func _on_stage_finished() -> void:
-	if not cleared.has(stage.id):
-		cleared.append(stage.id)
-		Progress.save_cleared(cleared)
-	show_stage_select()
+	if cleared.has(stage.id):
+		show_stage_select()
+		return
+	cleared.append(stage.id)
+	Progress.save_cleared(cleared)
+	show_stage_select(stage.id)
 
 
 func _show(screen: Node, pausable: bool) -> void:

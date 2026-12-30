@@ -5,6 +5,7 @@
 [ext_resource type="Environment" path="res://assets/vfx/glow_environment.tres" id="3_glow"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="4_music"]
 [ext_resource type="Resource" path="res://assets/audio/music/title.tres" id="5_song"]
+[ext_resource type="PackedScene" path="res://scenes/ui/heart.tscn" id="6_heart"]
 
 [node name="StageSelect" type="Node2D"]
 script = ExtResource("1_select")
@@ -15,17 +16,22 @@ offset_bottom = 270.0
 color = Color(0.05, 0.06, 0.12, 1)
 
 [node name="Heading" type="Node2D" parent="."]
-position = Vector2(240, 44)
+position = Vector2(240, 36)
 script = ExtResource("2_label")
 text = "SELECT STAGE"
 color = Color(1.6, 1.9, 2.4, 1)
 pixel_scale = 2
 
 [node name="Cards" type="Node2D" parent="."]
-position = Vector2(240, 128)
+position = Vector2(240, 116)
+
+[node name="Heart" parent="." instance=ExtResource("6_heart")]
+position = Vector2(240, 218)
+show_empty = true
+pixel_scale = 3
 
 [node name="Hint" type="Node2D" parent="."]
-position = Vector2(240, 248)
+position = Vector2(240, 255)
 script = ExtResource("2_label")
 text = "JUMP TO START  -  PAUSE FOR TITLE"
 color = Color(0.45, 0.48, 0.58, 1)
