@@ -63,13 +63,7 @@ jobs:
       - name: Run the tests against the exported game data
         run: |
           ${{ env.GODOT }} --headless --path . --export-pack "Test pack" build/test/MegaGirlz.pck
-          # Run from outside the project so only the pack is loaded.
-          set -o pipefail
-          cd /tmp
-          ${{ env.GODOT }} --headless --main-pack "$GITHUB_WORKSPACE/build/test/MegaGirlz.pck" \
-            -s res://tests/run_tests.gd | tee test-output.txt
-          # A run that quits early (e.g. a menu's QUIT) exits 0 without a summary.
-          grep -qE "^[0-9]+ tests, 0 failed" test-output.txt
+          python3 tools/run_tests.py --godot ${{ env.GODOT }} --pack build/test/MegaGirlz.pck
 
       - uses: actions/upload-artifact@v4
         with:

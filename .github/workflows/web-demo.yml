@@ -31,6 +31,9 @@ jobs:
       - name: Check sprite sheets match their Aseprite source
         run: python3 -m unittest discover -s tools/sprites -v
 
+      - name: Test the parallel test runner
+        run: python3 -m unittest discover -s tools -v
+
       - name: Cache Godot and web export templates
         id: cache
         uses: actions/cache@v4
@@ -57,11 +60,7 @@ jobs:
         run: ${{ env.GODOT }} --headless --import --path .
 
       - name: Run tests
-        run: |
-          set -o pipefail
-          ${{ env.GODOT }} --headless --path . -s res://tests/run_tests.gd | tee test-output.txt
-          # A run that quits early (e.g. a menu's QUIT) exits 0 without a summary.
-          grep -qE "^[0-9]+ tests, 0 failed" test-output.txt
+        run: python3 tools/run_tests.py --godot ${{ env.GODOT }}
 
       - name: Export web build
         run: |
