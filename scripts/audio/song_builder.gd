@@ -21,6 +21,9 @@ var _step_samples: int
 ## Notes still to add, as [channel, pitch, first step, steps].
 var _notes: Array[Array] = []
 var _next_note: int = 0
+## Notes already worked out, as [channel, pitch, steps] to samples. Songs
+## repeat most of theirs, and adding one again is much quicker.
+var _tones: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _mix := PackedFloat32Array()
 var _data := PackedByteArray()
@@ -88,7 +91,7 @@ func _work(msec: float) -> bool:
 		# Each channel's noise starts the same, whatever the others play.
 		if _next_note == 0 or _notes[_next_note - 1][0] != note[0]:
 			_rng.seed = 7
-		_add_note(note[0], note[1], note[2] * _step_samples, note[3] * _step_samples)
+		_add_note(note[0], note[1], note[2] * _step_samples, note[3])
 		_next_note += 1
 		if Time.get_ticks_usec() > stop:
 			return false
@@ -118,7 +121,23 @@ func _read_notes(channel: ChiptuneChannel) -> int:
 
 
 ## Adds one note into the mix.
-func _add_note(channel: ChiptuneChannel, hz: float, start: int, length: int) -> void:
+func _add_note(channel: ChiptuneChannel, hz: float, start: int, steps: int) -> void:
+	var tone: PackedFloat32Array
+	if channel.wave == ChiptuneChannel.Wave.NOISE:
+		tone = _make_tone(channel, hz, steps * _step_samples)  # No two alike.
+	else:
+		var key: Array = [channel, hz, steps]
+		if not _tones.has(key):
+			_tones[key] = _make_tone(channel, hz, steps * _step_samples)
+		tone = _tones[key]
+	for i in tone.size():
+		_mix[start + i] += tone[i]
+
+
+## One note's samples.
+func _make_tone(channel: ChiptuneChannel, hz: float, length: int) -> PackedFloat32Array:
+	var tone := PackedFloat32Array()
+	tone.resize(length)
 	var edge: int = maxi(int(EDGE * ChiptuneSong.MIX_RATE), 1)
 	var step: float = hz / ChiptuneSong.MIX_RATE
 	var phase: float = 0.0
@@ -129,14 +148,12 @@ func _add_note(channel: ChiptuneChannel, hz: float, start: int, length: int) -> 
 	var volume: float = channel.volume
 	var wave: int = channel.wave
 	var duty: float = channel.duty
-	var end: int = mini(start + length, _mix.size())
 	# One-pole low-pass: each sample moves this share of the way to the wave.
 	var follow: float = 1.0 - exp(-TAU * channel.cutoff / ChiptuneSong.MIX_RATE) if channel.cutoff > 0.0 else 1.0
 	var soft: float = 0.0
 	var punch: float = channel.punch
 	var punch_fall: float = exp(-1.0 / (PUNCH_TIME * ChiptuneSong.MIX_RATE))
-	for s in range(start, end):
-		var t: int = s - start
+	for t in length:
 		phase += step * (1.0 + punch)
 		punch *= punch_fall
 		if phase >= 1.0:
@@ -155,7 +172,8 @@ func _add_note(channel: ChiptuneChannel, hz: float, start: int, length: int) -> 
 		level *= fall
 		if t < edge:
 			env *= float(t) / edge
-		elif end - s < edge:
-			env *= float(end - s) / edge
+		elif length - t < edge:
+			env *= float(length - t) / edge
 		soft += (value - soft) * follow
-		_mix[s] += soft * env * volume
+		tone[t] = soft * env * volume
+	return tone
