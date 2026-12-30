@@ -12,7 +12,7 @@ func _before_door(ctx: TestContext) -> Array:
 	var level: Node = ctx.load_room(LEVEL)
 	var gigi: Sister = level.get_node("Gigi")
 	await ctx.physics_frames(2)
-	gigi.global_position = Vector2(3252, 1114)
+	gigi.global_position = Vector2(3252, 1466)
 	gigi.get_hurtbox().make_invulnerable(100.0)
 	await ctx.physics_frames(20)
 	return [level, gigi, level.get_node("RoomCamera"), level.get_node("Camera2D")]
@@ -87,7 +87,7 @@ func test_respawn_cuts_back_without_a_scroll(ctx: TestContext) -> void:
 	var room_camera: RoomCamera = setup[2]
 	var camera: Camera2D = setup[3]
 	# Teleport into the boss room: a cut, not a transition.
-	gigi.global_position = Vector2(3392, 1114)
+	gigi.global_position = Vector2(3392, 1466)
 	await ctx.physics_frames(2)
 	ctx.check(not ctx.tree.paused, "A teleport should not freeze the game")
 	ctx.check(room_camera.current_room == room_camera.get_node("BossRoom"), "The camera should cut to the boss room")

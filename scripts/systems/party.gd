@@ -84,9 +84,15 @@ func return_to_checkpoint() -> void:
 ## Falling out of the stage costs the active sister 1 health and puts the
 ## team back at the checkpoint.
 func fall_into_pit() -> void:
+	fall_back_to(respawn_point)
+
+
+## The same, but back to a place of its own instead of the checkpoint, e.g.
+## the edge she fell from.
+func fall_back_to(at: Vector2) -> void:
 	get_active().get_health().take_damage(1)
 	if not is_down(get_active()):
-		return_to_checkpoint()
+		get_active().arrive_at(at, handover_invulnerable_time)
 
 
 func respawn_team() -> void:

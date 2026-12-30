@@ -21,7 +21,7 @@ func _fight(ctx: TestContext, sister_name: String, gap: float) -> Array:
 	ctx.check(level.get_node("Party").get_active() == sister, "%s should be on stage" % sister_name)
 	sister.get_hurtbox().make_invulnerable(100.0)
 	var boss: GuardianBot = level.get_node("GuardianBot")
-	sister.global_position = Vector2(boss.global_position.x - gap, 1112)
+	sister.global_position = Vector2(boss.global_position.x - gap, 1464)
 	await ctx.physics_frames(20)
 	boss.start_fight()
 	boss._state_left = 100.0  # rest: no attacks unless a test sets one up
@@ -100,7 +100,7 @@ func test_gigi_dash_hits_hard_while_it_is_dazed(ctx: TestContext) -> void:
 	await ctx.physics_frames(15)
 	ctx.check(before - health.health == 1, "A dash through it should do 1 normally (did %d)" % (before - health.health))
 	await _until_hittable(ctx, boss)
-	gigi.global_position = Vector2(boss.global_position.x - 50.0, 1112)
+	gigi.global_position = Vector2(boss.global_position.x - 50.0, 1464)
 	gigi._set_facing(1)
 	await ctx.physics_frames(15)
 	# Fresh from a landing it is dazed: its glow dims and the dash hits hard.
