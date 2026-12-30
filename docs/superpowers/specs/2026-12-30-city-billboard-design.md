@@ -58,7 +58,7 @@ it too. It does normal damage. Touching a screen never hurts; only the bolt
 and the wave do, 1 health each.
 
 Starting values, all `@export`: aim 1.0 s, locked 0.5 s (0.35 when angry),
-glitch 2.2 s, wave 150 px/s (0.8 s of warning, 0.55 when angry), health as the crane's.
+glitch 2.2 s, wave 150 px/s (0.8 s of warning, 0.55 when angry), health 24 (the crane has 18; at 18 a scripted fight using every weakness took 15 seconds).
 
 ## The arena
 

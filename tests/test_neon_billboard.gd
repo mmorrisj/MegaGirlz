@@ -117,7 +117,7 @@ func test_the_bolt_hurts_but_stepping_aside_works(ctx: TestContext) -> void:
 			var setup: Array = await _at(ctx, 3560.0, 0, true)
 			var boss: NeonBillboard = setup[2]
 			if angry:
-				boss.get_health().take_damage(9)
+				boss.get_health().take_damage(boss.get_health().max_health / 2)
 			boss.start_fight()
 			await _until(ctx, boss, State.LOCKED)
 			if runs:
