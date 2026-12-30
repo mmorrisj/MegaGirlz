@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/billboard_screen.gd" id="screen"]
+[ext_resource type="Texture2D" path="res://assets/enemies/neon_billboard/screen/off.png" id="panel"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/neon_billboard/face_frames.tres" id="face"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_screen"]
+size = Vector2(80, 48)
+
+[node name="BillboardScreen" type="Node2D"]
+script = ExtResource("screen")
+
+[node name="Panel" type="Sprite2D" parent="."]
+texture = ExtResource("panel")
+
+[node name="Face" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("face")
+animation = &"idle"
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+invulnerable_time = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_screen")

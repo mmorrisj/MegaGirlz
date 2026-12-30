@@ -72,7 +72,7 @@ func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
 func test_everything_stands_on_the_ground(ctx: TestContext) -> void:
 	var level: Node = await _load(ctx)
 	ctx.check((level.get_node("Gigi") as Sister).is_on_floor(), "She should start on the street")
-	for name in ["CheckpointStreets", "CheckpointTower", "CheckpointRoof", "CheckpointSkyline", "StageDoor"]:
+	for name in ["CheckpointStreets", "CheckpointTower", "CheckpointRoof", "CheckpointSkyline", "CheckpointArena", "StageDoor"]:
 		var at: Vector2 = level.get_node(name).global_position
 		ctx.check(_is_solid(level, at + Vector2(0, -2), at + Vector2(0, 2)), "%s should stand on the ground" % name)
 		ctx.check(not _is_solid(level, at + Vector2(0, -24), at + Vector2(0, -3)), "%s should not be inside a wall" % name)

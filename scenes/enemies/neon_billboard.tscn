@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/neon_billboard.gd" id="boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/billboard_screen.tscn" id="screen"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="sfx_enemy_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/explosion.tres" id="sfx_explosion"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/weak_hit.tres" id="sfx_weak_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/billboard_warn.tres" id="sfx_billboard_warn"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/billboard_bolt.tres" id="sfx_billboard_bolt"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/billboard_wave.tres" id="sfx_billboard_wave"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/billboard_glitch.tres" id="sfx_billboard_glitch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sight"]
+size = Vector2(384, 300)
+
+[node name="NeonBillboard" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("boss")
+
+[node name="Beam" type="Line2D" parent="."]
+visible = false
+width = 1.0
+
+[node name="ScreenLeft" parent="." instance=ExtResource("screen")]
+position = Vector2(-120, 0)
+
+[node name="ScreenMiddle" parent="." instance=ExtResource("screen")]
+
+[node name="ScreenRight" parent="." instance=ExtResource("screen")]
+position = Vector2(120, 0)
+
+[node name="RoofGlow" type="Line2D" parent="."]
+visible = false
+position = Vector2(0, 124)
+points = PackedVector2Array(-22, -1, 22, -1)
+width = 3.0
+default_color = Color(2, 1.1, 0.4, 1)
+
+[node name="Bolt" type="Line2D" parent="."]
+visible = false
+width = 9.0
+default_color = Color(2.6, 1.7, 1.9, 1)
+
+[node name="BoltHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoltHitbox"]
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 24
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_sight")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Hit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_enemy_hit")
+
+[node name="Explode" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_explosion")
+volume_db = 3.0
+
+[node name="WeakHit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_weak_hit")
+pitch_jitter = 0.0
+
+[node name="Warn" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_billboard_warn")
+pitch_jitter = 0.0
+
+[node name="Bolt" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_billboard_bolt")
+
+[node name="Wave" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_billboard_wave")
+
+[node name="Glitch" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_billboard_glitch")
+pitch_jitter = 0.0
+
+[connection signal="defeated" from="." to="Sounds/Explode" method="play"]
+[connection signal="weak_point_hit" from="." to="Sounds/WeakHit" method="play" unbinds=1]
+[connection signal="warned" from="." to="Sounds/Warn" method="play"]
+[connection signal="struck" from="." to="Sounds/Bolt" method="play"]
+[connection signal="wave_sent" from="." to="Sounds/Wave" method="play"]
+[connection signal="glitched" from="." to="Sounds/Glitch" method="play"]

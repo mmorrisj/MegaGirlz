@@ -1,6 +1,7 @@
 extends RefCounted
 ## Neon City's skyline: rooftops with pits between them, from the top of the
-## tower to the door, and an optional heart for each sister.
+## tower to the door, and an optional heart for each sister. Its boss has its
+## own tests in test_neon_billboard.gd.
 
 const LEVEL: String = "res://scenes/levels/neon_city.tscn"
 
@@ -34,7 +35,7 @@ func _run_to_the_door(ctx: TestContext, level: Node, sister: Sister) -> bool:
 	var door: StageDoor = level.get_node("StageDoor")
 	var jump_left: int = 0
 	ctx.press_key(KEY_D)
-	for i in 1200:
+	for i in 1500:
 		await ctx.physics_frames(1)
 		if door.is_used:
 			break
@@ -59,6 +60,8 @@ func test_each_sister_can_cross_with_the_shared_jump(ctx: TestContext) -> void:
 		for node in level.get_children():
 			if node is PatrolBot or node is TurretBot or node is SwoopBot:
 				node.queue_free()
+		level.get_node("BossArena").queue_free()
+		level.get_node("NeonBillboard").queue_free()
 		var sister: Sister = await _place(ctx, level, turns, Vector2(1640, -390))
 		var arrived: bool = await _run_to_the_door(ctx, level, sister)
 		ctx.check(arrived, "%s should reach the door by running and jumping (got to %s)" % [sister.name, sister.global_position])

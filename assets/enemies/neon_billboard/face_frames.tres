@@ -1,0 +1,91 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/neon_billboard/face/idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/neon_billboard/face/aim.png" id="aim"]
+[ext_resource type="Texture2D" path="res://assets/enemies/neon_billboard/face/fire.png" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/enemies/neon_billboard/face/wave.png" id="wave"]
+[ext_resource type="Texture2D" path="res://assets/enemies/neon_billboard/face/glitch.png" id="glitch"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle")
+region = Rect2(0, 0, 88, 56)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle")
+region = Rect2(88, 0, 88, 56)
+
+[sub_resource type="AtlasTexture" id="aim_0"]
+atlas = ExtResource("aim")
+region = Rect2(0, 0, 88, 56)
+
+[sub_resource type="AtlasTexture" id="fire_0"]
+atlas = ExtResource("fire")
+region = Rect2(0, 0, 88, 56)
+
+[sub_resource type="AtlasTexture" id="wave_0"]
+atlas = ExtResource("wave")
+region = Rect2(0, 0, 88, 56)
+
+[sub_resource type="AtlasTexture" id="glitch_0"]
+atlas = ExtResource("glitch")
+region = Rect2(0, 0, 88, 56)
+
+[sub_resource type="AtlasTexture" id="glitch_1"]
+atlas = ExtResource("glitch")
+region = Rect2(88, 0, 88, 56)
+
+[sub_resource type="AtlasTexture" id="glitch_2"]
+atlas = ExtResource("glitch")
+region = Rect2(176, 0, 88, 56)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.6666666666666667
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_0")
+}],
+"loop": true,
+"name": &"aim",
+"speed": 1.6666666666666667
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fire_0")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("wave_0")
+}],
+"loop": true,
+"name": &"wave",
+"speed": 1.6666666666666667
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("glitch_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("glitch_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("glitch_2")
+}],
+"loop": true,
+"name": &"glitch",
+"speed": 2.5
+}]
