@@ -4,7 +4,8 @@ extends Node2D
 ## out under the night city, while the Heart shines, then breaks into three
 ## and leaves the city dark. The title's climb up the tower follows it.
 ##
-## The song is the clock: each line lasts a whole number of its bars.
+## Each line lasts a whole number of the song's bars, and the song is kept in
+## step with the story.
 
 ## The story is over, or a button skipped it.
 signal finished(skipped: bool)
@@ -30,6 +31,7 @@ signal finished(skipped: bool)
 const STEPS_PER_BAR: int = 16
 
 var _is_over: bool = false
+var _elapsed: float = 0.0
 var _input: PlayerInput = null
 
 @onready var _rows: Array[Node] = $Text.get_children()
@@ -53,9 +55,16 @@ func _ready() -> void:
 	_heart.beat(get_bar_seconds() / 2.0)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_elapsed += delta
+	_music.keep_time(_elapsed)
 	if _input and _input.is_any_just_pressed():
 		_finish(true)
+
+
+## Seconds the story has run.
+func get_elapsed() -> float:
+	return _elapsed
 
 
 func get_bar_seconds() -> float:

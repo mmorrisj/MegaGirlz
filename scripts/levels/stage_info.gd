@@ -14,3 +14,6 @@ extends Resource
 @export_enum("None:-1", "Left:0", "Right:1", "Bottom:2") var heart_piece: int = -1
 ## The song its Music node plays, built in the background at the title.
 @export var song: ChiptuneSong
+## The final stage: it isn't on stage select until every piece of the Heart is
+## won back. List it last.
+@export var needs_whole_heart: bool = false

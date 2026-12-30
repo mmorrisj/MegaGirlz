@@ -65,13 +65,25 @@ func show_title() -> void:
 	_show(title, false)
 
 
+## The stages to offer: all but the final one until the Heart is whole. Worked
+## out from the cleared stages, so an older save opens it too.
+func get_open_stages() -> Array[StageInfo]:
+	var won: Array[int] = []
+	for info in stages:
+		if cleared.has(info.id):
+			won.append(info.heart_piece)
+	var is_whole: bool = HeartPieces.Piece.values().all(func(piece: int) -> bool: return won.has(piece))
+	return stages.filter(func(info: StageInfo) -> bool: return is_whole or not info.needs_whole_heart)
+
+
 ## `just_cleared` is the stage finished just now, if it was the first time.
 func show_stage_select(just_cleared: StringName = &"") -> void:
 	var screen: StageSelect = stage_select_scene.instantiate()
-	screen.stages = stages
+	var open: Array[StageInfo] = get_open_stages()
+	screen.stages = open
 	screen.cleared = cleared
 	screen.just_cleared = just_cleared
-	screen.selected = maxi(stages.find(stage), 0)
+	screen.selected = maxi(open.find(stage), 0)
 	screen.stage_chosen.connect(start_stage, CONNECT_DEFERRED)
 	screen.back_requested.connect(show_title, CONNECT_DEFERRED)
 	_show(screen, false)

@@ -26,6 +26,8 @@ signal quit_requested
 @export_range(0.0, 1.0) var name_shake: float = 0.7
 
 var _opening: Tween = null
+## Seconds the opening has run.
+var _elapsed: float = 0.0
 
 @onready var _sisters: Node2D = $Sisters
 @onready var _camera: ShakeCamera = $Camera
@@ -51,7 +53,10 @@ func _ready() -> void:
 		_music.skip_intro()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if is_opening():
+		_elapsed += delta
+		_music.keep_time(_elapsed)
 	# Deferred, so the menu isn't there yet when it would read this same
 	# press as choosing START.
 	if is_opening() and _menu.input and _menu.input.is_any_just_pressed():
@@ -86,6 +91,10 @@ func _set_climb(below_roof: float) -> void:
 
 ## The name lands with one soft flash and a shake.
 func _show_name() -> void:
+	# The song is here by now. Browsers loop a song back to where it was last
+	# started, so start it at its loop.
+	if OS.has_feature("web"):
+		_music.skip_intro()
 	_name.show()
 	_camera.add_trauma(name_shake)
 	_flash.show()
