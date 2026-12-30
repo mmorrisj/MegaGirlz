@@ -73,14 +73,14 @@ func process_movement(delta: float) -> bool:
 	var input: PlayerInput = body.input
 	if is_sliding():
 		_slide_left -= delta
-		if input and input.is_jump_just_pressed() and _has_headroom():
+		if input and input.is_jump_just_pressed() and body.has_headroom():
 			_end_slide()
 			return false
 		if not body.is_on_floor():
 			_end_slide()
 			return false
 		if _slide_left <= 0.0:
-			if _has_headroom():
+			if body.has_headroom():
 				_end_slide()
 				return false
 			# Still under something low: keep sliding until she can stand.
@@ -148,11 +148,6 @@ func _end_slide() -> void:
 
 
 ## True when there is room above her to stand up at full height.
-func _has_headroom() -> bool:
-	var rise: float = _standing_height * (1.0 - crouch_height)
-	return not body.test_move(body.global_transform, Vector2(0, -rise))
-
-
 func _spawn_dust() -> void:
 	var dust: CPUParticles2D = DUST_SCENE.instantiate()
 	dust.color = Color(0.85, 0.8, 0.65)

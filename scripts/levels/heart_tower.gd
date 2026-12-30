@@ -1,7 +1,7 @@
 extends Node2D
 ## The Heart, the final stage: the inside of the title screen's skyscraper.
-## So far it is the lobby, up to a door that clears the stage; the climb, Hush
-## and the ending come next (docs/superpowers/specs/2026-12-30-final-stage-design.md).
+## So far it is the lobby and a room for each sister's moves, up to a door that
+## clears the stage; the climb, Hush and the ending come next (docs/superpowers/specs/2026-12-30-final-stage-design.md).
 
 ## Emitted when the stage is over.
 signal finished

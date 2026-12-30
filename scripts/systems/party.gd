@@ -66,8 +66,11 @@ func _physics_process(delta: float) -> void:
 
 
 ## Hands control to the next sister still standing, `step` (1 or -1) at a
-## time along the roster, wrapping around. Does nothing if no one else is.
+## time along the roster, wrapping around. Does nothing if no one else is, or
+## if she is sliding under something too low for the next one to stand.
 func swap_by(step: int) -> void:
+	if not get_active().has_headroom():
+		return
 	var index: int = _next_standing(step)
 	if index != _active_index:
 		_hand_over(index)
@@ -93,6 +96,15 @@ func respawn_team() -> void:
 	get_active().input = _input
 	get_active().arrive_at(respawn_point, respawn_invulnerable_time)
 	team_respawned.emit()
+
+
+func _repair_team(post: RepairPost) -> void:
+	var hurt: Array[Sister] = members.filter(func(sister: Sister) -> bool:
+		return sister.get_health().health < sister.get_health().max_health)
+	for sister in hurt:
+		sister.get_health().restore()
+	if not hurt.is_empty():
+		post.repaired.emit()
 
 
 func _next_standing(step: int) -> int:
@@ -142,7 +154,11 @@ func _connect_checkpoints() -> void:
 
 
 func _on_checkpoint_reached(checkpoint: Checkpoint, sister: Sister) -> void:
-	if sister != get_active() or checkpoint == _checkpoint:
+	if sister != get_active():
+		return
+	if checkpoint is RepairPost:
+		_repair_team(checkpoint)
+	if checkpoint == _checkpoint:
 		return
 	if _checkpoint:
 		_checkpoint.set_lit(false, Color.WHITE)

@@ -98,9 +98,12 @@ every room. It is the exam, so here the right sister is required.
 - **Easy to read:** each obstacle glows in that sister's color and carries
   her own symbol, so color is never the only sign.
 - **The wrong sister loses time, not health.** The gap is the exception: a
-  fall there costs 1 health, as pits always do.
+  fall there costs 1 health, as pits always do. (As built, the repair post
+  she returns to gives it back, so a fall costs only time.)
 - Bots and neon signs make the trials harder once the obstacle is clear.
-- The first obstacle in each trial is simple; the last combines both.
+- The first obstacle in each trial is simple; the last combines both. (As
+  built: not in Lucy's room, where one screen has no space for a third.)
+- An obstacle that has given way stays open, so everyone can go back.
 
 ### Never stuck: repair posts
 
