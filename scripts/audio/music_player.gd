@@ -10,6 +10,17 @@ extends AudioStreamPlayer
 @export var starts_at_loop: bool = false
 
 
+## How far the song may be from keep_time()'s clock, in seconds.
+const MAX_DRIFT: float = 0.15
+
+## Where in the song playback last started, and when (Time.get_ticks_msec()).
+## get_playback_position() can't be used for this: in a browser it runs fast.
+var _started_from: float = 0.0
+var _started_msec: int = 0
+## Browsers hold all sound back until the first click or key.
+var _is_held_back: bool = OS.has_feature("web")
+
+
 ## Its own volume setting. In _init(), so a scene can still pick another bus.
 func _init() -> void:
 	bus = VolumeSettings.MUSIC
@@ -19,12 +30,35 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if song:
 		stream = song.get_stream()
-		play(song.get_intro_seconds() if starts_at_loop else 0.0)
+		_play_from(song.get_intro_seconds() if starts_at_loop else 0.0)
+
+
+func _input(event: InputEvent) -> void:
+	if _is_held_back and event.is_pressed():
+		_is_held_back = false
+		_started_msec = 0  # So keep_time() starts it again, in step.
+
+
+func _play_from(seconds: float) -> void:
+	_started_from = seconds
+	_started_msec = Time.get_ticks_msec()
+	play(seconds)
 
 
 ## Jumps past the song's intro, to where its loop begins.
 func skip_intro() -> void:
-	play(song.get_intro_seconds())
+	_play_from(song.get_intro_seconds())
+
+
+## For scenes timed to their song: call it every frame with how long the scene
+## has run. When the game stutters the music plays on without it; this jumps
+## the song back in step. Returns whether it had to.
+func keep_time(seconds: float) -> bool:
+	var heard: float = _started_from + (Time.get_ticks_msec() - _started_msec) / 1000.0
+	if not playing or seconds >= stream.get_length() or absf(heard - seconds) <= MAX_DRIFT:
+		return false
+	_play_from(seconds)
+	return true
 
 
 ## Fades to silence over `seconds`, then stops.
