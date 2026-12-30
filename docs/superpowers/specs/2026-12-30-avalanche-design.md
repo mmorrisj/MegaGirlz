@@ -1,6 +1,6 @@
 # The avalanche: a race down through the Magic Cliffs cave
 
-Status: waiting for approval. The maintainer's idea: "the cave should have an
+Status: approved; step 1 (the shaft) is built. The maintainer's idea: "the cave should have an
 avalanche, where instead of climbing they have to navigate going down under a
 time pressure scene". Everything else here is a proposal.
 
@@ -41,7 +41,7 @@ Heart: she can move fast, but she can't see far ahead.
    playing well makes no difference.
 
 The chosen way borrows a little from the third: the rock is never more than
-about one screen behind, so the pressure doesn't go away.
+half a screen behind, so the pressure doesn't go away.
 
 ## What the player meets
 
@@ -80,7 +80,7 @@ cracked floor at once.
 - The rock comes down at a steady speed. It is set so that a clean run by a
   practiced player has about a third more time than it needs, measured with
   each sister, and it is one number to change.
-- More than about one screen behind her, it catches up to that distance.
+- More than half a screen behind her, it catches up to that distance.
 - Touching it costs 1 health and puts her back at the checkpoint at the top.
   The shaft starts over with everything in place. The team being knocked out
   does the same, with full health, as anywhere.
@@ -113,7 +113,7 @@ cracked floor at once.
   to spare; the spare time is printed so the speed can be judged.
 - Standing still gets her caught, costs 1 health and starts it all over.
 - From every ledge, the next one is on screen before she drops.
-- Getting ahead never leaves the rock more than a screen behind.
+- Getting ahead never leaves the rock more than half a screen behind.
 - Swapping, pausing and being knocked out on the way down leave nothing broken.
 - The boss, his room and the stage's ending work where they are now.
 
@@ -123,6 +123,11 @@ cracked floor at once.
    and plain ledges. Playable from end to end.
 2. **The dangers:** cracked floor, boulders, rubble, each sister's shortcut,
    sounds, and the final speed.
+
+As built, step 1: the way out moved 1,024 px down and 752 px to the right. A
+clean run takes about 29 s. The rock comes at 30 px a second and is never more
+than 140 px above her, so it shows at the top of the screen near the end of
+each ledge. Standing still for about 4 seconds gets her caught.
 
 The maintainer's playtest then decides the speed. That is the one thing tests
 can't judge.

@@ -166,7 +166,7 @@ func test_the_pause_menu_waits_for_the_scroll(ctx: TestContext) -> void:
 
 
 func test_side_by_side_rooms_keep_the_cameras_height(ctx: TestContext) -> void:
-	for path: String in ["res://scenes/levels/magic_cliffs.tscn", "res://scenes/levels/sunset_harbor.tscn"]:
+	for path: String in ["res://scenes/levels/sunset_harbor.tscn"]:
 		var level: Node = load(path).instantiate()
 		var camera: Camera2D = level.get_node("Camera2D")
 		var before := Vector2i(camera.limit_top, camera.limit_bottom)

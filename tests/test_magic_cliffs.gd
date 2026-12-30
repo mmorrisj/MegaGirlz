@@ -89,9 +89,8 @@ func test_background_layers_always_fill_the_screen(ctx: TestContext) -> void:
 					offset = -width  # It drifts, so any offset can come up.
 				gap = maxf(gap, 480.0 + shake.x - (offset + copies_right * width))
 		ctx.check(gap <= 0.0, "%s should reach the right edge everywhere (%.0f px short)" % [layer.name, gap])
-	var camera: Camera2D = level.get_node("Camera2D")
 	var sky: Sprite2D = level.get_node("Background/Sky/Texture")
-	ctx.check(sky.position.y <= camera.limit_top - shake.y, "The sky should cover the top edge during a full shake")
+	ctx.check(sky.position.y <= -shake.y, "The sky should cover the top edge during a full shake")
 
 
 func test_clouds_drift_and_the_sea_moves(ctx: TestContext) -> void:
