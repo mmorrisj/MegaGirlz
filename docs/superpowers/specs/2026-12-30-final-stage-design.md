@@ -209,6 +209,9 @@ second goes to the title. The ending's song is the title's, slowed from 144 to
 - Lights in the tower come back on as she is beaten.
 - Two songs: the climb, and Hush's own fight. Driving, like the stages. The
   ending reuses the title theme, slower.
+  As built: the climb's song steps up in key twice as time runs out and starts
+  its last chorus with ten seconds left. Hush's is the title's tune gone dark,
+  with a quiet, lonely part in the middle. Between the two it is silent.
 - Nothing flashes more than 3 times a second.
 
 ## Order of work, one pull request each

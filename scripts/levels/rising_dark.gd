@@ -76,6 +76,15 @@ func is_climbing() -> bool:
 	return _state == State.CLIMBING
 
 
+func has_escaped() -> bool:
+	return _state == State.ESCAPED
+
+
+## Seconds since the climb started.
+func get_elapsed() -> float:
+	return _elapsed
+
+
 ## Where the dark's edge is now.
 func get_dark_y() -> float:
 	return _start_top + _screen_height - dark_depth - speed * maxf(_elapsed - start_delay, 0.0)

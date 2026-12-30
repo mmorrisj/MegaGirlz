@@ -16,7 +16,12 @@ signal cleared
 @export var music: MusicPlayer
 ## Covers the screen; it fades in at the end.
 @export var fade: ColorRect
-## The ending's song, built while the Heart lights up.
+@export var arena: BossArena
+## The climb's song. Its last chorus starts as the countdown turns red.
+@export var climb_song: ChiptuneSong = preload("res://assets/audio/music/climb.tres")
+## Hush's own song: the title's tune, gone dark.
+@export var hush_song: ChiptuneSong = preload("res://assets/audio/music/hush.tres")
+## Played by the ending, which follows this stage.
 @export var ending_song: ChiptuneSong = preload("res://assets/audio/music/ending.tres")
 @export var room_camera: RoomCamera
 @export var rising_dark: RisingDark
@@ -28,22 +33,56 @@ signal cleared
 @export var light_time: float = 1.6
 @export var finish_delay: float = 2.0
 @export var fade_time: float = 0.8
+## Seconds the music takes to fall silent after the climb and the fight.
+@export var hush_time: float = 1.5
+
+## The song playing now; null for silence.
+@onready var _song: ChiptuneSong = music.song
+@onready var _stage_song: ChiptuneSong = music.song
 
 
 func _ready() -> void:
 	boss.defeated.connect(_on_boss_defeated)
 	boss.unmasked.connect(_on_boss_unmasked)
 	rising_dark.caught.connect(party.fall_into_pit)
+	# In the order they are needed. The way up leaves time for all three.
+	for song: ChiptuneSong in [climb_song, hush_song, ending_song]:
+		song.prepare()
 
 
 func _physics_process(_delta: float) -> void:
 	if room_camera.has_fallen_out(fall_margin):
 		party.fall_into_pit()
+	_update_music()
+
+
+## The menu stops the climb but not its song: puts it back in step.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED and is_node_ready() and _song == climb_song and rising_dark.is_climbing():
+		music.keep_time(rising_dark.get_elapsed())
+
+
+func _update_music() -> void:
+	var song: ChiptuneSong = _pick_song()
+	if song == _song:
+		return
+	_song = song
+	if song:
+		music.change_song(song)
+	else:
+		music.fade_out(hush_time)
+
+
+## The song for where they are. It is silent between the climb and Hush.
+func _pick_song() -> ChiptuneSong:
+	if arena.state == BossArena.State.FIGHTING:
+		return hush_song
+	if arena.state == BossArena.State.CLEARED or rising_dark.has_escaped():
+		return null
+	return climb_song if rising_dark.is_climbing() else _stage_song
 
 
 func _on_boss_defeated() -> void:
-	music.fade_out(1.5)
-	ending_song.prepare()
 	# Nothing may hurt them once she is beaten.
 	for sister in party.members:
 		sister.get_hurtbox().make_invulnerable(60.0)

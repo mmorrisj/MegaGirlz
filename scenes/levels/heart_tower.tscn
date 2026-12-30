@@ -48,12 +48,13 @@
 [sub_resource type="RectangleShape2D" id="arena_trigger"]
 size = Vector2(16, 170)
 
-[node name="HeartTower" type="Node2D" node_paths=PackedStringArray("party", "boss", "heart_machine", "music", "fade", "room_camera", "rising_dark")]
+[node name="HeartTower" type="Node2D" node_paths=PackedStringArray("party", "boss", "arena", "heart_machine", "music", "fade", "room_camera", "rising_dark")]
 script = ExtResource("level")
 party = NodePath("Party")
 boss = NodePath("Hush")
 heart_machine = NodePath("HeartMachine")
 music = NodePath("Music")
+arena = NodePath("BossArena")
 fade = NodePath("FadeOut/Black")
 room_camera = NodePath("RoomCamera")
 rising_dark = NodePath("RisingDark")
