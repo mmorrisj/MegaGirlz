@@ -33,7 +33,7 @@ func _ready() -> void:
 	if song:
 		stream = song.get_stream()
 		_latency = AudioServer.get_output_latency()
-		_play_from(song.get_intro_seconds() if starts_at_loop else 0.0)
+		play_from(song.get_intro_seconds() if starts_at_loop else 0.0)
 
 
 func _input(event: InputEvent) -> void:
@@ -42,7 +42,8 @@ func _input(event: InputEvent) -> void:
 		_started_msec = 0  # So keep_time() starts it again, in step.
 
 
-func _play_from(seconds: float) -> void:
+## Plays the song from `seconds` on.
+func play_from(seconds: float) -> void:
 	_started_from = seconds
 	_started_msec = Time.get_ticks_msec()
 	play(seconds)
@@ -50,7 +51,7 @@ func _play_from(seconds: float) -> void:
 
 ## Jumps past the song's intro, to where its loop begins.
 func skip_intro() -> void:
-	_play_from(song.get_intro_seconds())
+	play_from(song.get_intro_seconds())
 
 
 func _get_played_seconds() -> float:
@@ -69,7 +70,7 @@ func get_heard_seconds() -> float:
 func keep_time(seconds: float) -> bool:
 	if not playing or seconds >= stream.get_length() or absf(_get_played_seconds() - seconds) <= MAX_DRIFT:
 		return false
-	_play_from(seconds)
+	play_from(seconds)
 	return true
 
 

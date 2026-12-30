@@ -37,7 +37,7 @@ func test_the_camera_climbs_to_the_sisters_then_the_menu(ctx: TestContext) -> vo
 	ctx.check(absf(name_frame / 60.0 - beat) < 0.15, "The name should land as the main tune starts (%.2f s, not %.2f)" % [beat, name_frame / 60.0])
 	ctx.check(menu_frame > name_frame and not title.is_opening(), "The menu should end the opening")
 	for sister_name in ["Evie", "Gigi", "Lucy"]:
-		var sister: Sister = title.get_node("Sisters/" + sister_name)
+		var sister: Sister = title.get_node("Rooftop/Sisters/" + sister_name)
 		var body: AnimatedSprite2D = sister.get_node("SquashPivot/Visual/Sprite")
 		ctx.check(sister.is_on_floor() and body.animation == &"idle", "%s should stand on the roof" % sister_name)
 
@@ -72,7 +72,7 @@ func test_the_sisters_stand_firm(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(5)
 	for sister_name in ["Evie", "Gigi", "Lucy"]:
-		var sister: Sister = main.current.get_node("Sisters/" + sister_name)
+		var sister: Sister = main.current.get_node("Rooftop/Sisters/" + sister_name)
 		var body: AnimatedSprite2D = sister.get_node("SquashPivot/Visual/Sprite")
 		var pivot: Node2D = sister.get_node("SquashPivot")
 		var place: Vector2 = body.global_position
@@ -88,6 +88,7 @@ func test_the_whole_head_of_hair_streams(ctx: TestContext) -> void:
 	await ctx.physics_frames(2)
 	var heads: Array[Node] = main.current.find_children("*", "WindHair", true, false)
 	heads = heads.filter(func(hair: WindHair) -> bool: return not hair.plaited)
+	heads = heads.filter(func(hair: WindHair) -> bool: return hair.is_visible_in_tree())
 	ctx.check(heads.size() == 3, "Each sister should have hair in the wind")
 	for hair: WindHair in heads:
 		ctx.check(hair.sister != null and hair.position.distance_to(hair.sister.position) < 1.0, "%s should sit on its sister" % hair.name)
@@ -104,7 +105,7 @@ func test_the_whole_head_of_hair_streams(ctx: TestContext) -> void:
 func test_evies_front_braid_blows_in_the_wind(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(2)
-	var braid: WindHair = main.current.get_node("Sisters/EvieBraid")
+	var braid: WindHair = main.current.get_node("Rooftop/Sisters/EvieBraid")
 	ctx.check(braid.plaited and braid.sister.name == "Evie", "It should be a braid, and Evie's")
 	ctx.check(_swing(braid, 0, 0) == 0.0, "It should stay attached to her shoulder")
 	ctx.check(_swing(braid, 0, braid.strands[0].z - 1) > 3.0, "Its end should swing")

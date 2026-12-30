@@ -62,7 +62,7 @@ func test_beaten_she_kneels_and_the_stage_is_won(ctx: TestContext) -> void:
 	var counts: Array[int] = [0, 0]
 	level.connect("cleared", func() -> void: counts[0] += 1)
 	level.connect("finished", func() -> void: counts[1] += 1)
-	level.set("finish_delay", 0.4)
+	level.set("finish_delay", 0.2)
 	(level.get_node("BossArena") as BossArena)._on_trigger_body_entered(HushFight.who(level))
 	await ctx.physics_frames(60)
 	# In the air, over her mark: she should come down before she kneels.
@@ -75,7 +75,8 @@ func test_beaten_she_kneels_and_the_stage_is_won(ctx: TestContext) -> void:
 	ctx.check(not level.get_node("BossArena/LeftGate").is_closed(), "The gates should open")
 	await ctx.physics_frames(60)
 	ctx.check(not visual.is_masked(), "Then the mask should fall")
-	await ctx.physics_frames(200)
-	ctx.check(counts == ([1, 1] as Array[int]) and level.get_node("ClearBanner").visible, "The stage should clear and finish once (%s)" % [counts])
+	ctx.check((level.get_node("HeartMachine") as HeartMachine).light == 0.0, "The Heart should wait for the sparks")
+	await ctx.physics_frames(280)
+	ctx.check(counts == ([1, 1] as Array[int]) and (level.get_node("FadeOut/Black") as ColorRect).color.a == 1.0, "The stage should fade out, clear and finish once (%s)" % [counts])
 	ctx.check((level.get_node("HeartMachine") as HeartMachine).light == 1.0, "The Heart should be lit")
 	ctx.check(HushFight.lost(HushFight.who(level).get_health()) == 0, "Nothing should have hurt her after that")

@@ -195,6 +195,11 @@ Hush stays on the roof from then on.
 Dr. Vale is not drawn; there is no art for her, and the story works in
 words. (Our call.)
 
+As built: finishing the stage fades to black, with no Stage clear, and is
+saved before the ending starts. One press skips the story to the rooftop, a
+second goes to the title. The ending's song is the title's, slowed from 144 to
+98 beats a minute, softer, and it runs on from the story into the credits.
+
 ## Look and sound
 
 - Tower inside: Neon City's tiles in a cooler, quieter palette, dark wall

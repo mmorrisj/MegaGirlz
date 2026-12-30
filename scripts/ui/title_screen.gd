@@ -14,6 +14,8 @@ signal quit_requested
 
 ## Whether to play the opening. Set it before adding the screen to the tree.
 @export var play_opening: bool = false
+## Whether Hush stands with the others. Set it before adding the screen too.
+@export var with_hush: bool = false
 @export_group("Opening")
 ## How far below the roof the camera starts, in pixels.
 @export var climb_height: float = 1040.0
@@ -29,7 +31,6 @@ var _opening: Tween = null
 ## Seconds the opening has run.
 var _elapsed: float = 0.0
 
-@onready var _sisters: Node2D = $Sisters
 @onready var _camera: ShakeCamera = $Camera
 @onready var _name: Node2D = $Name
 @onready var _flash: ColorRect = $Flash
@@ -44,9 +45,7 @@ func _ready() -> void:
 	_menu.chosen.connect(_on_chosen)
 	_options.closed.connect(_show_options.bind(false))
 	_flash.hide()
-	for child in _sisters.get_children():
-		if child is Sister:
-			child.hold_still()
+	($Rooftop as Rooftop).with_hush = with_hush
 	if play_opening:
 		_start_opening()
 	else:
