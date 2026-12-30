@@ -29,7 +29,8 @@ func _on_line_shown(index: int) -> void:
 		spark_line:
 			var sparks := SparkFlight.new()
 			add_child(sparks)
-			sparks.fly(Vector2(240, 290), _hush.position, get_bar_seconds())
+			# From the sky, so they stay clear of the words.
+			sparks.fly(Vector2(240, -20), _hush.position, get_bar_seconds())
 			sparks.arrived.connect(_on_sparks_arrived)
 		heart_line:
 			_mend_heart()
