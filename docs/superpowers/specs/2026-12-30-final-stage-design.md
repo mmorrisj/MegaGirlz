@@ -1,6 +1,7 @@
 # The final stage: Hush and the Heart
 
-Status: proposed 2026-12-30. Hush's identity was chosen by the maintainer.
+Status: proposed 2026-12-30. Chosen by the maintainer: who Hush is,
+obstacles that need one sister's ability, and a moving, timed section.
 
 ## Why
 
@@ -9,19 +10,24 @@ select and the story stops. This stage finishes the game.
 
 ## Goals
 
-- A stage that opens when the Heart is whole, and tests all three sisters.
+- A stage that opens when the Heart is whole, and is the hardest so far.
+- Obstacles only one sister can handle, so the player must swap.
+- A section where the stage itself moves and time runs out.
 - A last boss who is a person: Hush, the sister Dr. Vale built first.
 - An ending that closes every thread of the opening, then credits.
 
 ## Not now
 
 - Refighting earlier bosses, new enemies, playing as Hush.
+- A time limit on the rest of the stage, or changes to earlier stages.
 - Choices or several endings. A longer game, an easy mode, co-op.
 
 ## What would make it a failure
 
 - Hush winning by speed. Each move must be announced and avoidable.
-- A sister who can't win alone, or a climb only one of them can do.
+- Getting stuck because the sister an obstacle needs is knocked out.
+- Not being able to tell which sister an obstacle needs.
+- Losing more than a minute of progress to one mistake.
 - An ending that feels like punishing Hush rather than bringing her home.
 
 ## Approaches
@@ -65,14 +71,65 @@ The inside of the skyscraper on the title screen. Shorter than Neon City.
 | Section | What happens |
 |---|---|
 | Lobby | Safe start and a few bots; checkpoint |
-| Three trials | One fixed screen each, suited to Gigi, Evie, then Lucy |
-| The shaft | Two screens straight up that reward all three; checkpoint |
-| The Heart | The silent machine, and Hush |
+| Three trials | One fixed screen per sister. Learn her obstacles, no clock |
+| The rising dark | The screen climbs by itself for about 50 seconds |
+| The Heart | A quiet room, a checkpoint, then Hush |
 
-- **Every sister can pass every room.** The suited sister is faster or
-  gets a heart for it. If two are down, the last can still finish.
-- Uses what exists: patrol, turret and swoop bots, neon signs, grapple
-  points, stacked rooms. A fall in the shaft costs height, not health.
+```
+                          [ the Heart: Hush ]
+                          [ rising dark, 5 screens up ]
+ lobby > Gigi > Evie > Lucy > repair post ^
+```
+
+This stage breaks the rule of the first three, where every sister can pass
+every room. It is the exam, so here the right sister is required.
+
+### Obstacles that need one sister
+
+| Sister | Obstacle | What gets through |
+|---|---|---|
+| Gigi | Energy barrier: pushes everyone else back | Her dash |
+| Gigi | Ceiling hatch over a ledge | Her rising slash |
+| Evie | Low duct | Her slide |
+| Evie | Switch up out of reach, at an angle | A star thrown diagonally |
+| Lucy | Cracked floor | Her smash |
+| Lucy | A gap too wide to jump or dash | Her rope |
+
+- **Easy to read:** each obstacle glows in that sister's color and carries
+  her own symbol, so color is never the only sign.
+- **The wrong sister loses time, not health.** The gap is the exception: a
+  fall there costs 1 health, as pits always do.
+- Bots and neon signs make the trials harder once the obstacle is clear.
+- The first obstacle in each trial is simple; the last combines both.
+
+### Never stuck: repair posts
+
+Today a knocked-out sister stays down until the whole team falls. With
+required sisters that could leave the player stuck, so this stage's
+checkpoints are repair posts: touching one brings everyone back at full
+health, as often as needed. There is one before each trial, before the
+rising dark and before Hush. The way back to a post is always open.
+
+### The rising dark
+
+Hush shuts the tower down from below. Its lights go out floor by floor and
+the screen climbs at a steady pace, while the darkness follows at its
+bottom edge.
+
+- **The time limit is visible twice:** the dark edge, and a countdown at
+  the top of the screen (about 50 seconds). Both show the same clock.
+- **The stage moves:** lift platforms, sliding ledges and neon signs.
+- **Six required swaps,** each obstacle type once, in a new order. Each is
+  on screen at least 3 seconds before it must be passed.
+- **Missing it** (caught by the dark, or a needed sister is down) costs the
+  active sister 1 health and restarts this section at its repair post.
+- **No bots here.** The clock and the swaps are the challenge.
+- Pausing stops the clock. Nothing can crush her against a wall or ceiling.
+- Starting speed 24 px/s, one number to tune. A player who swaps promptly
+  should finish each step with about 2 seconds to spare.
+
+For the builder: a `CameraRoom` whose limits move, still owned by
+`RoomCamera`, so no gameplay code sets the camera.
 
 ## Hush
 
@@ -91,7 +148,7 @@ color is never the only sign.
   of 0.5 s. Her mask cracks at half health, so the change is easy to see.
 - She never uses the same style twice in a row.
 - **Any hit counts** while she isn't mid-attack, so every sister can win
-  alone from the floor.
+  alone from the floor. A sister down mid-fight never makes it unwinnable.
 - **Weaknesses: answer with the next sister.** During an opening, Evie's
   stars do double to the Gigi style, Lucy's smash triple to the Evie style,
   and Gigi's dash triple to the Lucy style. Swapping is the key, as it has
@@ -136,18 +193,21 @@ words. (Our call.)
 ## Order of work, one pull request each
 
 1. **The unlock and the lobby:** the fourth card and a short, playable stage.
-2. **The trials and the shaft.**
-3. **Hush:** art, sounds, the fight and her arena.
-4. **The ending:** her unmasking, the story, the roof with four, credits.
-5. **Songs and polish.**
+2. **The trials:** the six obstacles and the repair posts.
+3. **The rising dark.**
+4. **Hush:** art, sounds, the fight and her arena.
+5. **The ending:** her unmasking, the story, the roof with four, credits.
+6. **Songs and polish.**
 
 Until the ending is in, beating the stage shows Stage clear and returns to
-stage select. A playtest of all three bosses is most useful before step 3.
+stage select. A playtest of all three bosses is most useful before step 4.
 
 ## How we know it works
 
 - Tests: the card appears only with a whole Heart, including from an old
-  save; every room is passable by each sister alone; every attack is
+  save; each obstacle opens for its sister and move, and for nothing else; a
+  knocked-out sister is back after a repair post; the rising dark can be
+  finished at its real speed, restarts cleanly, and stops while paused; every attack is
   announced and can be avoided; each weakness, and only in its style; no
   style twice in a row; the reset after a team wipe; the ending plays, can
   be skipped, and returns to the title with Hush there.
