@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/rubble.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/rock_break.tres" id="break"]
+
+[sub_resource type="RectangleShape2D" id="heap"]
+size = Vector2(28, 48)
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(44, 46)
+
+[node name="Rubble" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("heap")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -24)
+shape = SubResource("reach")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Break" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("break")
+
+[connection signal="broken" from="." to="Sounds/Break" method="play"]

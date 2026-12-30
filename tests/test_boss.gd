@@ -12,7 +12,7 @@ func _at_arena(ctx: TestContext) -> Array:
 	var level: Node = ctx.load_room(LEVEL)
 	var gigi: Sister = level.get_node("Gigi")
 	await ctx.physics_frames(2)
-	gigi.global_position = Vector2(3342, 1114)
+	gigi.global_position = Vector2(3342, 1466)
 	gigi.get_hurtbox().make_invulnerable(100.0)
 	await ctx.physics_frames(20)
 	return [level, gigi, level.get_node("BossArena"), level.get_node("GuardianBot")]

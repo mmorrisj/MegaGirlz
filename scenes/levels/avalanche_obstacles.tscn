@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/crumbling_floor.tscn" id="crumbling_floor"]
+[ext_resource type="PackedScene" path="res://scenes/props/cave_in.tscn" id="cave_in"]
+[ext_resource type="PackedScene" path="res://scenes/props/rubble.tscn" id="rubble"]
+[ext_resource type="PackedScene" path="res://scenes/props/falling_boulder.tscn" id="falling_boulder"]
+[ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="grapple_point"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="label"]
+
+[sub_resource type="RectangleShape2D" id="trigger"]
+size = Vector2(80, 16)
+
+[node name="AvalancheObstacles" type="Node2D"]
+
+[node name="BoulderFirst" parent="." instance=ExtResource("falling_boulder")]
+position = Vector2(2608, 368)
+
+[node name="Rubble" parent="." instance=ExtResource("rubble")]
+position = Vector2(2544, 432)
+
+[node name="FloorOne" parent="." instance=ExtResource("crumbling_floor")]
+position = Vector2(2464, 576)
+tiles = 14
+hold_time = 0.2
+
+[node name="TriggerOne" type="Area2D" parent="."]
+position = Vector2(2424, 480)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerOne"]
+shape = SubResource("trigger")
+
+[node name="CaveInOne" parent="." instance=ExtResource("cave_in")]
+position = Vector2(2464, 672)
+width = 224.0
+back_to = Vector2(2416, 556)
+
+[node name="PointOne" parent="." instance=ExtResource("grapple_point")]
+position = Vector2(2576, 480)
+
+[node name="MarkOne" type="Node2D" parent="."]
+position = Vector2(2424, 512)
+script = ExtResource("label")
+text = "LUCY"
+pixel_scale = 1
+color = Color(1.6, 0.8, 0.1, 1)
+
+[node name="FloorTwo" parent="." instance=ExtResource("crumbling_floor")]
+position = Vector2(2464, 816)
+tiles = 15
+hold_time = 0.2
+
+[node name="TriggerTwo" type="Area2D" parent="."]
+position = Vector2(2776, 656)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerTwo"]
+shape = SubResource("trigger")
+
+[node name="CaveInTwo" parent="." instance=ExtResource("cave_in")]
+position = Vector2(2464, 912)
+width = 240.0
+back_to = Vector2(2752, 764)
+
+[node name="PointTwo" parent="." instance=ExtResource("grapple_point")]
+position = Vector2(2624, 728)
+
+[node name="PointThree" parent="." instance=ExtResource("grapple_point")]
+position = Vector2(2520, 728)
+
+[node name="MarkTwo" type="Node2D" parent="."]
+position = Vector2(2768, 736)
+script = ExtResource("label")
+text = "LUCY"
+pixel_scale = 1
+color = Color(1.6, 0.8, 0.1, 1)
+
+[node name="FloorThree" parent="." instance=ExtResource("crumbling_floor")]
+position = Vector2(2464, 1120)
+tiles = 16
+hold_time = 0.2
+
+[node name="TriggerThree" type="Area2D" parent="."]
+position = Vector2(2424, 960)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerThree"]
+shape = SubResource("trigger")
+
+[node name="CaveInThree" parent="." instance=ExtResource("cave_in")]
+position = Vector2(2464, 1232)
+width = 256.0
+back_to = Vector2(2416, 1068)
+
+[node name="PointFour" parent="." instance=ExtResource("grapple_point")]
+position = Vector2(2520, 1000)
+
+[node name="PointFive" parent="." instance=ExtResource("grapple_point")]
+position = Vector2(2600, 1000)
+
+[node name="PointSix" parent="." instance=ExtResource("grapple_point")]
+position = Vector2(2680, 1000)
+
+[node name="MarkThree" type="Node2D" parent="."]
+position = Vector2(2424, 1040)
+script = ExtResource("label")
+text = "LUCY"
+pixel_scale = 1
+color = Color(1.6, 0.8, 0.1, 1)
+
+[node name="BoulderDrop" parent="." instance=ExtResource("falling_boulder")]
+position = Vector2(2704, 1264)
+
+[node name="CrackedHigh" parent="." instance=ExtResource("crumbling_floor")]
+position = Vector2(2576, 1328)
+tiles = 5
+underfoot = true
+
+[node name="BoulderLane" parent="." instance=ExtResource("falling_boulder")]
+position = Vector2(2552, 1360)
+
+[node name="CrackedLow" parent="." instance=ExtResource("crumbling_floor")]
+position = Vector2(2496, 1424)
+tiles = 5
+underfoot = true
+
+[node name="BoulderLast" parent="." instance=ExtResource("falling_boulder")]
+position = Vector2(2608, 1456)
+
+[connection signal="body_entered" from="TriggerOne" to="FloorOne" method="cave_in"]
+[connection signal="body_entered" from="TriggerTwo" to="FloorTwo" method="cave_in"]
+[connection signal="body_entered" from="TriggerThree" to="FloorThree" method="cave_in"]

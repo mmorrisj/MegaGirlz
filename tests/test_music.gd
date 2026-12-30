@@ -118,7 +118,7 @@ func test_music_fades_when_the_boss_falls(ctx: TestContext) -> void:
 	var music: MusicPlayer = level.get_node("Music")
 	var gigi: Sister = level.get_node("Gigi")
 	await ctx.physics_frames(2)
-	gigi.global_position = Vector2(3342, 1114)
+	gigi.global_position = Vector2(3342, 1466)
 	gigi.get_hurtbox().make_invulnerable(100.0)
 	await ctx.physics_frames(10)
 	await ctx.tap_key(KEY_D, 25)

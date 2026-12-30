@@ -45,7 +45,7 @@ func test_no_pits_and_room_to_stand(ctx: TestContext) -> void:
 	await ctx.physics_frames(3)
 	var space: PhysicsDirectSpaceState2D = level.get_world_2d().direct_space_state
 	for x: int in range(FROM, TO, 4) + range(OUT_FROM, OUT_TO, 4):
-		var floor_y: float = _floor_y(level, x, 100.0 if x < TO else 1124.0)
+		var floor_y: float = _floor_y(level, x, 100.0 if x < TO else 1476.0)
 		if is_nan(floor_y):
 			ctx.check(false, "There should be floor at x %d" % x)
 			continue
@@ -112,7 +112,7 @@ func test_a_shot_from_the_pickup_hits_the_next_robot(ctx: TestContext) -> void:
 
 
 func test_the_cannon_opens_the_rock_to_the_heart(ctx: TestContext) -> void:
-	var setup: Array = await _enter(ctx, 0, Vector2(2967, 1174))
+	var setup: Array = await _enter(ctx, 0, Vector2(2967, 1526))
 	var level: Node2D = setup[0]
 	var gigi: Sister = setup[1]
 	var rock: CrackedRock = level.get_node("CrackedRock")
@@ -134,7 +134,7 @@ func test_the_cannon_opens_the_rock_to_the_heart(ctx: TestContext) -> void:
 
 func test_stars_and_smashes_bounce_off_the_rock(ctx: TestContext) -> void:
 	for index: int in [1, 2]:
-		var setup: Array = await _enter(ctx, index, Vector2(2992, 1174))
+		var setup: Array = await _enter(ctx, index, Vector2(2992, 1526))
 		var rock: CrackedRock = setup[0].get_node("CrackedRock")
 		_clear_robots(setup[0])
 		var refused: Array[int] = [0]

@@ -6,8 +6,9 @@ extends Node2D
 ##
 ## It starts when she enters `room`: the way back is blocked, the ground
 ## rumbles, and `floor_piece` gives way under her. Leaving the shaft at its
-## bottom ends it. Being put back in front of it starts it over. It only
-## moves the room; RoomCamera moves the camera (see also RisingDark, which
+## bottom ends it. Being put back in front of it starts it over, obstacles and
+## all. A fall into a CaveIn puts her back on its ledge, and the rock gives her
+## a little room again. It only moves the room; RoomCamera moves the camera (see also RisingDark, which
 ## goes up). Everything counts physics frames, so pausing stops it.
 
 signal started
@@ -17,6 +18,8 @@ signal broke_loose
 signal caught
 ## She got out at the bottom.
 signal escaped
+## The active sister fell into a CaveIn and belongs back at `to`.
+signal fell(to: Vector2)
 
 enum State { WAITING, RUMBLING, RUNNING, ESCAPED }
 
@@ -31,14 +34,20 @@ enum State { WAITING, RUMBLING, RUNNING, ESCAPED }
 @export var exit_door: RockDoor
 @export var run_sign: CanvasLayer
 @export var pebbles: CPUParticles2D
+## Everything in the shaft that can be used up. Made anew for every try.
+@export var obstacles: PackedScene
+## Played again and again, louder as the rock comes closer.
+@export var rumble: SfxPlayer
 
 @export_group("Chase")
 ## Pixels per second. The one number that sets the difficulty.
-@export var speed: float = 30.0
+@export var speed: float = 20.0
 ## Seconds of rumbling before the floor gives way.
 @export var warning_time: float = 1.5
 ## The rock is never farther above her than this.
-@export var longest_lead: float = 140.0
+@export var longest_lead: float = 200.0
+## After a fall into a cave-in the rock is at least this far above her.
+@export var fall_lead: float = 180.0
 ## Where the rock starts, above the top of the screen.
 @export var start_above: float = 40.0
 ## How long RUN! stays up after the floor gives way.
@@ -46,9 +55,9 @@ enum State { WAITING, RUMBLING, RUNNING, ESCAPED }
 
 @export_group("Screen")
 ## The room's camera_top at the bottom of the shaft.
-@export var lowest_top: float = 994.0
+@export var lowest_top: float = 1346.0
 ## She is kept this far below the top of the screen: more to see below.
-@export var follow_below_top: float = 90.0
+@export var follow_below_top: float = 100.0
 ## How quickly the screen catches up with her, per second.
 @export var follow_rate: float = 8.0
 
@@ -58,6 +67,8 @@ var _start_top: float = 0.0
 var _screen_height: float = 0.0
 var _screen_top: float = 0.0
 var _rock_y: float = 0.0
+var _props: Node2D = null
+var _rumble_left: float = 0.0
 
 
 func _ready() -> void:
@@ -77,9 +88,39 @@ func has_escaped() -> bool:
 	return _state == State.ESCAPED
 
 
+## Seconds since she walked in.
+func get_elapsed() -> float:
+	return _elapsed
+
+
 ## The lower edge of the falling rock.
 func get_rock_y() -> float:
 	return _rock_y
+
+
+func get_props() -> Node2D:
+	return _props
+
+
+func _renew_obstacles() -> void:
+	if _props:
+		remove_child(_props)
+		_props.queue_free()
+	_props = obstacles.instantiate()
+	# Level with the sisters; only the rock is in front of them.
+	_props.z_index = -z_index
+	add_child(_props)
+	for node in _props.get_children():
+		if node is CaveIn:
+			(node as CaveIn).fell_in.connect(_on_fell_in)
+
+
+func _on_fell_in(to: Vector2) -> void:
+	if _state != State.RUNNING:
+		return
+	_rock_y = minf(_rock_y, to.y - fall_lead)
+	_move_screen(minf(_screen_top, to.y - follow_below_top))
+	fell.emit(to)
 
 
 func _on_room_entered(entered: CameraRoom) -> void:
@@ -113,6 +154,8 @@ func _reset() -> void:
 	floor_piece.restore()
 	run_sign.hide()
 	pebbles.emitting = false
+	# Not in the middle of a physics step.
+	_renew_obstacles.call_deferred()
 	queue_redraw()
 
 
@@ -132,6 +175,7 @@ func _physics_process(delta: float) -> void:
 	# A light, steady tremble.
 	if fmod(_elapsed, 0.4) < delta:
 		ShakeCamera.shake(get_tree(), 0.35)
+	_rumble(delta)
 	if _state == State.RUMBLING:
 		if _elapsed >= warning_time:
 			_state = State.RUNNING
@@ -148,6 +192,16 @@ func _physics_process(delta: float) -> void:
 			caught.emit()
 	pebbles.global_position = Vector2((room.camera_left + room.camera_right) / 2.0, room.camera_top - 6.0)
 	queue_redraw()
+
+
+func _rumble(delta: float) -> void:
+	_rumble_left -= delta
+	if _rumble_left > 0.0:
+		return
+	_rumble_left = 0.45
+	var lead: float = party.get_active().global_position.y - _rock_y
+	rumble.volume_db = remap(clampf(lead, 20.0, longest_lead), 20.0, longest_lead, -1.0, -13.0)
+	rumble.play()
 
 
 func _follow(sister_y: float, delta: float) -> void:

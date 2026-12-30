@@ -13,7 +13,8 @@ Heart: she can move fast, but she can't see far ahead.
 ## Goals
 
 - A rush of about 25 to 30 seconds, four screens deep.
-- Any sister can do it alone. This is an early stage; swapping is never needed.
+- ~~Any sister can do it alone.~~ Changed by the maintainer: three cave-ins need
+  Lucy's rope (see "As built, step 2"). Any sister can do the rest.
 - Each sister's own move saves a little time somewhere.
 - Being caught always feels fair: she could see or hear it coming.
 
@@ -109,10 +110,11 @@ cracked floor at once.
 
 ## Tests
 
-- Each sister gets down with real button presses, alone and unhurt, with time
+- Whoever starts, the team gets down with real button presses, unhurt, with time
   to spare; the spare time is printed so the speed can be judged.
 - Standing still gets her caught, costs 1 health and starts it all over.
-- From every ledge, the next one is on screen before she drops.
+- No jump, double jump, dash or slide crosses a cave-in, and one swing does not
+  cross the longer two.
 - Getting ahead never leaves the rock more than half a screen behind.
 - Swapping, pausing and being knocked out on the way down leave nothing broken.
 - The boss, his room and the stage's ending work where they are now.
@@ -128,6 +130,29 @@ As built, step 1: the way out moved 1,024 px down and 752 px to the right. A
 clean run takes about 29 s. The rock comes at 30 px a second and is never more
 than 140 px above her, so it shows at the top of the screen near the end of
 each ledge. Standing still for about 4 seconds gets her caught.
+
+As built, step 2: the maintainer asked for a varied route instead of running
+back and forth, with cave-ins that need Lucy's rope and several swings where
+possible. From the top:
+
+- a plain ledge, then **broken ledges** to hop across; falling between them
+  lands on a lane blocked by rubble, under a boulder
+- the **first cave-in**: one swing
+- the **second**: two swings
+- the **third**: two or three swings, past three points
+- the **final drop**: two cracked floors with boulders, then a sprint, over a
+  low shelf or (Evie) under it with a slide
+
+The far sides of the two longer holes are about level with the near ones. Lower
+down, a single swing carries her across (measured), as she has longer to fly.
+A fall into a hole costs 1 health and puts her back on its ledge, and the rock
+backs off to 180 px. The post in front of the shaft is a repair post, so when
+Lucy is knocked out, being caught once brings her back: nobody gets stuck.
+
+The way out moved another 352 px down. The rock comes at 20 px a second and is
+never more than 200 px above her. A clean run takes about 22 s. After the second
+and third holes she drops further than the screen shows; both drops end on
+plain floor.
 
 The maintainer's playtest then decides the speed. That is the one thing tests
 can't judge.

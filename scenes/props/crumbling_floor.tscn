@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/crumbling_floor.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/ability_lock.gd" id="lock"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/crumble.tres" id="crumble"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/rock_break.tres" id="break"]
+
+[node name="CrumblingFloor" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Feet" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Feet"]
+
+[node name="Lock" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("lock")
+opens_for = &"smash"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lock"]
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Shake" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("crumble")
+
+[node name="Break" type="Node" parent="Sounds"]
+script = ExtResource("sfx_player")
+recipe = ExtResource("break")
+
+[connection signal="shaking" from="." to="Sounds/Shake" method="play"]
+[connection signal="broke" from="." to="Sounds/Break" method="play"]

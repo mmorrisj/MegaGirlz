@@ -23,6 +23,7 @@ signal finished
 func _ready() -> void:
 	boss_arena.cleared.connect(_on_cleared)
 	avalanche.caught.connect(party.fall_into_pit)
+	avalanche.fell.connect(party.fall_back_to)
 
 
 func _on_cleared() -> void:
