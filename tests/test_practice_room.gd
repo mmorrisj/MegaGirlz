@@ -21,6 +21,19 @@ func test_a_known_name_starts_its_room(ctx: TestContext) -> void:
 	ctx.check(main.cleared.is_empty(), "Practice should not count as progress")
 
 
+func test_the_sky_run_can_be_practiced_without_saving(ctx: TestContext) -> void:
+	var main: Main = ctx.load_game()
+	await ctx.physics_frames(3)
+	ctx.check(main.start_practice("sky"), "There should be a room called sky")
+	await ctx.physics_frames(30)
+	var party: Party = main.current.get_node("Party")
+	ctx.check(absf(party.get_active().global_position.x - 2720.0) < 10.0 and party.get_active().is_on_floor(), "She should stand in front of the run (at %s)" % party.get_active().global_position)
+	main.current.emit_signal("finished")
+	await ctx.physics_frames(3)
+	ctx.check(main.current is TitleScreen, "Finishing should lead to the title")
+	ctx.check(main.cleared.is_empty() and Progress.load_cleared().is_empty(), "and save nothing")
+
+
 func test_any_other_name_is_ignored(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)

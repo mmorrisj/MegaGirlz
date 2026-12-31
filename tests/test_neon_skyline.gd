@@ -1,7 +1,7 @@
 extends RefCounted
 ## Neon City's skyline: rooftops with pits between them, from the top of the
-## tower to the door, and an optional heart for each sister. Its boss has its
-## own tests in test_neon_billboard.gd.
+## tower to the sky run, with an optional heart for Gigi and Evie. The run and
+## the boss have their own tests in test_sky_run.gd and test_neon_billboard.gd.
 
 const LEVEL: String = "res://scenes/levels/neon_city.tscn"
 
@@ -30,14 +30,15 @@ func _place(ctx: TestContext, level: Node, swaps: int, at: Vector2) -> Sister:
 	return sister
 
 
-## Runs right, jumping only at edges and walls. True if she gets to the door.
-func _run_to_the_door(ctx: TestContext, level: Node, sister: Sister) -> bool:
-	var door: StageDoor = level.get_node("StageDoor")
+## Runs right, jumping only at edges and walls. True if she gets to the post
+## in front of the sky run.
+func _run_to_the_sky(ctx: TestContext, level: Node, sister: Sister) -> bool:
+	var post: RepairPost = level.get_node("RepairPostSky")
 	var jump_left: int = 0
 	ctx.press_key(KEY_D)
 	for i in 1500:
 		await ctx.physics_frames(1)
-		if door.is_used:
+		if post.is_lit():
 			break
 		if jump_left > 0:
 			jump_left -= 1
@@ -51,7 +52,7 @@ func _run_to_the_door(ctx: TestContext, level: Node, sister: Sister) -> bool:
 	if jump_left > 0:
 		ctx.release_key(KEY_SPACE)
 	ctx.release_key(KEY_D)
-	return door.is_used
+	return post.is_lit()
 
 
 func test_each_sister_can_cross_with_the_shared_jump(ctx: TestContext) -> void:
@@ -60,11 +61,9 @@ func test_each_sister_can_cross_with_the_shared_jump(ctx: TestContext) -> void:
 		for node in level.get_children():
 			if node is PatrolBot or node is TurretBot or node is SwoopBot:
 				node.queue_free()
-		level.get_node("BossArena").queue_free()
-		level.get_node("NeonBillboard").queue_free()
 		var sister: Sister = await _place(ctx, level, turns, Vector2(1640, -390))
-		var arrived: bool = await _run_to_the_door(ctx, level, sister)
-		ctx.check(arrived, "%s should reach the door by running and jumping (got to %s)" % [sister.name, sister.global_position])
+		var arrived: bool = await _run_to_the_sky(ctx, level, sister)
+		ctx.check(arrived, "%s should reach the sky run by running and jumping (got to %s)" % [sister.name, sister.global_position])
 		ctx.check(sister.get_health().health == sister.get_health().max_health, "%s should not fall in on the way" % sister.name)
 
 
@@ -122,7 +121,7 @@ func test_swoop_bots_never_guard_a_gap(ctx: TestContext) -> void:
 	for swoop in level.get_children().filter(func(n: Node) -> bool: return n is SwoopBot):
 		homes[swoop] = swoop.position  # Before it starts to drift.
 	await ctx.physics_frames(5)
-	ctx.check(homes.size() == 2, "There should be two swoop bots")
+	ctx.check(homes.size() == 1, "There should be one swoop bot")
 	for swoop in homes:
 		for offset in range(int(-swoop.guard_range), int(swoop.guard_range) + 1, 4):
 			var from := homes[swoop] + Vector2(offset, 20)
@@ -158,24 +157,3 @@ func test_evie_can_hit_the_high_turret_at_an_angle(ctx: TestContext) -> void:
 	await ctx.physics_frames(30)
 	ctx.check(turret.get_health().health < turret.get_health().max_health, "A diagonal star from the roof should hit the turret above")
 
-
-func test_lucy_can_swing_up_to_her_heart(ctx: TestContext) -> void:
-	var level: Node = await _load(ctx)
-	level.get_node("SwoopBotLast").queue_free()
-	var heart: Node = level.get_node("HealthPickupSwing")
-	var lucy: Sister = await _place(ctx, level, 2, Vector2(2762, -406))
-	lucy.get_health().take_damage(1)
-	var grapple: GrappleAbility = lucy.get_node("Grapple")
-	ctx.press_key(KEY_D)
-	ctx.press_key(KEY_SPACE)
-	await ctx.physics_frames(16)
-	ctx.press_key(KEY_L)
-	await ctx.physics_frames(2)
-	ctx.check(grapple.is_attached(), "The rope should catch the point from the small roof")
-	for i in 200:
-		await ctx.physics_frames(1)
-		if grapple.is_attached() and lucy.velocity.x > 60.0 and lucy.velocity.y < -20.0 and lucy.global_position.x > grapple.get_anchor().x + 36.0:
-			ctx.release_key(KEY_L)
-		if not is_instance_valid(heart) or lucy.global_position.y > -330.0:
-			break
-	ctx.check(not is_instance_valid(heart), "Swinging and letting go should carry her to the heart (she is at %s)" % lucy.global_position)

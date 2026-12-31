@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ending_story.tscn" id="11_ending"]
 [ext_resource type="PackedScene" path="res://scenes/ui/credits_screen.tscn" id="12_credits"]
 [ext_resource type="PackedScene" path="res://scenes/levels/hush_room.tscn" id="13_hush_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sky_room.tscn" id="14_sky_room"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -23,7 +24,8 @@ ending_scene = ExtResource("11_ending")
 credits_scene = ExtResource("12_credits")
 stages = Array[ExtResource("5_info")]([ExtResource("6_cliffs"), ExtResource("7_harbor"), ExtResource("8_city"), ExtResource("10_tower")])
 practice_rooms = Dictionary[String, PackedScene]({
-"hush": ExtResource("13_hush_room")
+"hush": ExtResource("13_hush_room"),
+"sky": ExtResource("14_sky_room")
 })
 
 [node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

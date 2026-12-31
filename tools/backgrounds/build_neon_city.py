@@ -8,6 +8,9 @@ the empty top row. Writes assets/backgrounds/neon_city/sky.png: the pack's two
 skylines side by side, so the stars repeat less often, with a taller top and
 bottom to fill the screen. Don't edit those two by hand; change this script
 and run it again. The sunrise sky and the sun, for the ending, are made here too.
+So are the vehicles of the sky run, assets/props/neon_city/vehicles/: the pack's,
+turned to fly right, without their writing, under a flat rack to stand on. The
+rack is each picture's top row.
 """
 
 import sys
@@ -20,6 +23,7 @@ from build_sprites import decode_png, encode_png  # noqa: E402
 
 TILES = ROOT / "assets" / "tiles" / "neon_city"
 SKY = ROOT / "assets" / "backgrounds" / "neon_city"
+VEHICLES = ROOT / "assets" / "props" / "neon_city" / "vehicles"
 TILE = 16
 EXTRA_SKY = 32  # rows added above the skyline
 EXTRA_GROUND = 48  # and below it, so gaps between roofs never show its end
@@ -119,6 +123,47 @@ def build_sun() -> Image:
     return sun
 
 
+# For each vehicle, in the pack picture's own pixels: where the rack goes (left,
+# right, top), and the writing to paint over: a box and the spot whose color
+# hides it.
+RACKS = {"truck": (40, 248, 12), "police": (46, 142, 3), "drone": (6, 54, 17)}
+WRITING = {
+    "truck": [
+        ((178, 54, 195, 64), (174, 60)),  # a number
+        ((115, 52, 131, 57), (112, 55)),
+        ((107, 80, 137, 88), (106, 78)),
+        ((149, 64, 158, 75), (152, 62)),
+        ((235, 19, 246, 25), (233, 22)),
+    ],
+    "police": [((61, 41, 82, 48), (59, 44))],
+    "drone": [],
+}
+
+
+def build_vehicle(name: str) -> Image:
+    pack = decode_png((VEHICLES / f"pack_{name}.png").read_bytes())
+    for (left, top, right, bottom), spot in WRITING[name]:
+        for y in range(top, bottom):
+            for x in range(left, right):
+                pack.set(x, y, pack.get(*spot))
+    first, last, top = RACKS[name]
+    out = Image.blank(pack.width, pack.height - top)
+    for y in range(out.height):
+        for x in range(pack.width):
+            out.set(pack.width - 1 - x, y, pack.get(x, y + top))
+    first, last = pack.width - last, pack.width - first
+    # Posts from the rack down to the roof, then the rack itself.
+    for x in [*range(first + 4, last - 4, 24), last - 5]:
+        roof = next((y for y in range(4, out.height) if out.get(x, y)[3]), 0)
+        for y in range(4, roof):
+            out.set(x, y, TEAL)
+            out.set(x + 1, y, DARK)
+    for y, color in enumerate((EDGE, BRIGHT, TEAL, BLACK)):
+        for x in range(first, last):
+            out.set(x, y, color)
+    return out
+
+
 def main() -> None:
     sky = build_sky()
     pictures = {
@@ -126,6 +171,7 @@ def main() -> None:
         SKY / "sky.png": sky,
         SKY / "sky_sunrise.png": build_sunrise(sky),
         SKY / "sun.png": build_sun(),
+        **{VEHICLES / f"{name}.png": build_vehicle(name) for name in RACKS},
     }
     for path, image in pictures.items():
         path.write_bytes(encode_png(image))

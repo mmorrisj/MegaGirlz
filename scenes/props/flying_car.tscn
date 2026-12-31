@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/flying_vehicle.gd" id="vehicle"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+[ext_resource type="Texture2D" path="res://assets/props/neon_city/vehicles/police.png" id="picture"]
+
+[node name="FlyingCar" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("vehicle")
+rack_width = 96.0
+sway = 4.0
+period = 2.4
+
+[node name="Picture" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(-69, 0)
+texture = ExtResource("picture")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+one_way_collision = true
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")
