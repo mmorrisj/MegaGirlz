@@ -168,7 +168,7 @@ One per stage, each with a pressure of its own. Each gets its own design.
 
 | Stage | Idea |
 |---|---|
-| Sunset Harbor | Cargo belt: the floor drags her back toward a crusher |
+| Sunset Harbor | Cargo belt: the floor drags her back toward a crusher (designed in 2026-12-31-cargo-belt-design.md) |
 | First search | Searchlights: silence them and cross before they wake |
 | Second search | Collapsing bridge: each part needs another sister |
 | Where Dr. Vale is kept | Lockdown: doors closing ahead of her |
