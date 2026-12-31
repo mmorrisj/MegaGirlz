@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="music"]
 [ext_resource type="Resource" path="res://assets/audio/music/title.tres" id="song"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="options"]
+[ext_resource type="PackedScene" path="res://scenes/ui/confirm_menu.tscn" id="confirm"]
 [ext_resource type="Script" path="res://scripts/systems/shake_camera.gd" id="camera"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rooftop.tscn" id="rooftop"]
 [ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="logo"]
@@ -61,6 +62,12 @@ pixel_scale = 2
 [node name="OptionsMenu" parent="." instance=ExtResource("options")]
 position = Vector2(374, 172)
 
+[node name="NewGameMenu" parent="." instance=ExtResource("confirm")]
+position = Vector2(404, 172)
+
+[node name="Detail" parent="NewGameMenu" index="1"]
+text = "CLEARS ALL PROGRESS"
+
 [node name="Hint" type="Node2D" parent="."]
 position = Vector2(404, 243)
 script = ExtResource("label")
@@ -74,3 +81,5 @@ environment = ExtResource("glow")
 volume_db = -4.0
 script = ExtResource("music")
 song = ExtResource("song")
+
+[editable path="NewGameMenu"]

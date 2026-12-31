@@ -2,7 +2,8 @@ class_name TitleScreen
 extends Node2D
 ## The title: the sisters on a skyscraper at sunset, their hair in the wind,
 ## with the game's name, a stripe for each sister in her color, and a START /
-## OPTIONS / QUIT menu for player 1.
+## OPTIONS / QUIT menu for player 1. With progress saved there is a NEW GAME
+## too, which asks before it clears it.
 ##
 ## When the game starts it opens like an old console game: the camera climbs
 ## the skyscraper as the music builds, and the name lands on the beat the
@@ -11,11 +12,15 @@ extends Node2D
 
 signal start_requested
 signal quit_requested
+## NEW GAME was chosen and confirmed.
+signal new_game_requested
 
 ## Whether to play the opening. Set it before adding the screen to the tree.
 @export var play_opening: bool = false
 ## Whether Hush stands with the others. Set it before adding the screen too.
 @export var with_hush: bool = false
+## Whether there is progress to clear. Set it before adding the screen too.
+@export var has_progress: bool = false
 @export_group("Opening")
 ## How far below the roof the camera starts, in pixels.
 @export var climb_height: float = 1040.0
@@ -37,13 +42,26 @@ var _elapsed: float = 0.0
 @onready var _menu: PixelMenu = $Menu
 @onready var _hint: PixelLabel = $Hint
 @onready var _options: OptionsMenu = $OptionsMenu
+@onready var _new_game: ConfirmMenu = $NewGameMenu
 @onready var _music: MusicPlayer = $Music
+
+
+## Before the menu is ready, which is when it builds its rows.
+func _enter_tree() -> void:
+	if not has_progress:
+		return
+	var menu: PixelMenu = $Menu
+	menu.options = ["START", "NEW GAME", "OPTIONS", "QUIT"]
+	# Room for the fourth row above the hint.
+	menu.position.y -= 22
 
 
 func _ready() -> void:
 	_menu.input = PlayerManager.get_input(0)
 	_menu.chosen.connect(_on_chosen)
-	_options.closed.connect(_show_options.bind(false))
+	_options.closed.connect(_show_menu.bind(true))
+	_new_game.closed.connect(_show_menu.bind(true))
+	_new_game.confirmed.connect(new_game_requested.emit)
 	_flash.hide()
 	($Rooftop as Rooftop).with_hush = with_hush
 	if play_opening:
@@ -120,18 +138,20 @@ func _end_opening() -> void:
 
 
 func _on_chosen(index: int) -> void:
-	match index:
-		0:
+	match _menu.options[index]:
+		"START":
 			start_requested.emit()
-		1:
-			_show_options(true)
-		_:
+		"NEW GAME":
+			_show_menu(false)
+			_new_game.open(_menu.input)
+		"OPTIONS":
+			_show_menu(false)
+			_options.open(_menu.input)
+		"QUIT":
 			quit_requested.emit()
 
 
-## Swaps between the menu and the options, which take the same place.
-func _show_options(is_open: bool) -> void:
-	_menu.visible = not is_open
-	_hint.visible = not is_open
-	if is_open:
-		_options.open(_menu.input)
+## The options and the NEW GAME question take the menu's place.
+func _show_menu(is_shown: bool) -> void:
+	_menu.visible = is_shown
+	_hint.visible = is_shown

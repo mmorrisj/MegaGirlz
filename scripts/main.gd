@@ -63,11 +63,23 @@ func show_title() -> void:
 	var title: TitleScreen = title_scene.instantiate()
 	title.play_opening = play_opening
 	title.with_hush = stages.any(func(info: StageInfo) -> bool: return info.needs_whole_heart and cleared.has(info.id))
+	title.has_progress = not cleared.is_empty()
 	play_opening = false
 	# Deferred: the request comes from inside the screen being replaced.
 	title.start_requested.connect(show_stage_select, CONNECT_DEFERRED)
+	title.new_game_requested.connect(start_over, CONNECT_DEFERRED)
 	title.quit_requested.connect(get_tree().quit, CONNECT_DEFERRED)
 	_show(title, false)
+
+
+## Forgets every cleared stage and begins as the very first time did. The
+## volume is not progress, so it stays.
+func start_over() -> void:
+	cleared.clear()
+	Progress.save_cleared(cleared)
+	stage = null
+	play_opening = true
+	show_story()
 
 
 ## The stages to offer: all but the final one until the Heart is whole. Worked
