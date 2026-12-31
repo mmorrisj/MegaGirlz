@@ -38,9 +38,13 @@ func test_the_cargo_belt_can_be_practiced(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)
 	ctx.check(main.start_practice("belt"), "There should be a room called belt")
-	await ctx.physics_frames(30)
-	var party: Party = main.current.get_node("Party")
-	ctx.check(absf(party.get_active().global_position.x - 1990.0) < 10.0 and party.get_active().is_on_floor(), "She should stand in front of the hall (at %s)" % party.get_active().global_position)
+	# Long enough for any robot near the start to have hit her.
+	await ctx.physics_frames(600)
+	var room: CargoRoom = main.current.get_node("CargoRoom1")
+	var sister: Sister = (main.current.get_node("Party") as Party).get_active()
+	ctx.check(absf(sister.global_position.x - 2136.0) < 10.0 and sister.is_on_floor(), "She should stand on the hall's first ledge (at %s)" % sister.global_position)
+	ctx.check(sister.get_health().health == sister.get_health().max_health, "Nothing should hurt her while she waits there")
+	ctx.check((room.get_node("RepairPost") as RepairPost).is_lit(), "She should come back there too")
 
 
 func test_any_other_name_is_ignored(ctx: TestContext) -> void:
