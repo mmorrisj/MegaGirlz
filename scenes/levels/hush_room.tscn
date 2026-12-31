@@ -11,7 +11,7 @@
 position = Vector2(80, 220)
 
 [node name="Party" parent="." node_paths=PackedStringArray("members")]
-members = [NodePath("../Gigi"), NodePath("../Evie"), NodePath("../Lucy"), NodePath("../Hush")]
+members = [NodePath("../Hush"), NodePath("../Gigi"), NodePath("../Evie"), NodePath("../Lucy")]
 
 [node name="TurretBot" parent="." instance=ExtResource("3_turret")]
 position = Vector2(440, 234)

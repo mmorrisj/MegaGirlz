@@ -22,6 +22,9 @@ extends Node
 @export var play_opening: bool = true
 ## The stages on offer, in stage select order.
 @export var stages: Array[StageInfo] = []
+## Rooms for trying things out, by the name that opens them on the website:
+## add ?room=<name> to its address. Nothing in the game leads there.
+@export var practice_rooms: Dictionary[String, PackedScene] = {}
 
 var current: Node = null
 ## The stage played last, which RESTART STAGE starts again.
@@ -37,7 +40,9 @@ func _ready() -> void:
 	cleared = Progress.load_cleared()
 	_pause_menu.restart_requested.connect(func() -> void: start_stage(stage))
 	_pause_menu.quit_requested.connect(show_title)
-	if play_opening:
+	if start_practice(_get_requested_room()):
+		pass
+	elif play_opening:
 		show_story()
 	else:
 		show_title()
@@ -45,6 +50,25 @@ func _ready() -> void:
 	for info in stages:
 		if info.song:
 			info.song.prepare()
+
+
+## The ?room= part of the web page's address, or empty.
+func _get_requested_room() -> String:
+	if not OS.has_feature("web"):
+		return ""
+	var room: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('room')", true)
+	return room if room is String else ""
+
+
+## Starts a practice room. False if there is none by that name.
+func start_practice(room_name: String) -> bool:
+	if not practice_rooms.has(room_name):
+		return false
+	play_opening = false  # Quitting it goes straight to the menu.
+	var info := StageInfo.new()
+	info.scene = practice_rooms[room_name]
+	start_stage(info)
+	return true
 
 
 func show_story() -> void:
