@@ -151,7 +151,7 @@ func test_the_hearts_can_be_reached(ctx: TestContext) -> void:
 
 func test_the_traffic_runs_with_the_run(ctx: TestContext) -> void:
 	var pilot: SkyPilot = await SkyPilot.enter(ctx, 1)
-	var traffic: SkyTraffic = pilot.level.get_node("Background/SkyTraffic")
+	var traffic: SkyTraffic = pilot.level.get_node("SkyTraffic")
 	var bikes: Array[int] = [0]
 	traffic.passed.connect(func() -> void: bikes[0] += 1)
 	var buildings: Parallax2D = pilot.level.get_node("Background/Buildings")

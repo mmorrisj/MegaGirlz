@@ -120,22 +120,22 @@ position = Vector2(0, 28)
 texture = ExtResource("near_buildings")
 centered = false
 
-[node name="SkyTraffic" type="Node2D" parent="Background" node_paths=PackedStringArray("layers")]
+[node name="SkyTraffic" type="Node2D" parent="." node_paths=PackedStringArray("layers")]
 script = ExtResource("sky_traffic")
-layers = [NodePath("../Skyline"), NodePath("../Buildings")]
+layers = [NodePath("../Background/Skyline"), NodePath("../Background/Buildings")]
 layer_speeds = Array[float]([35.0, 130.0])
 
-[node name="BikeRed" type="Sprite2D" parent="Background/SkyTraffic"]
+[node name="BikeRed" type="Sprite2D" parent="SkyTraffic"]
 modulate = Color(0.26, 0.26, 0.4, 1)
 position = Vector2(0, -500)
 texture = ExtResource("bike_red")
 
-[node name="BikeYellow" type="Sprite2D" parent="Background/SkyTraffic"]
+[node name="BikeYellow" type="Sprite2D" parent="SkyTraffic"]
 modulate = Color(0.26, 0.26, 0.4, 1)
 position = Vector2(0, -462)
 texture = ExtResource("bike_yellow")
 
-[node name="Engine" type="Node" parent="Background/SkyTraffic"]
+[node name="Engine" type="Node" parent="SkyTraffic"]
 script = ExtResource("sfx")
 recipe = ExtResource("sfx_engine")
 volume_db = -4.0
@@ -659,10 +659,10 @@ song = ExtResource("song")
 
 [connection signal="cleared" from="." to="ClearSound" method="play"]
 [connection signal="fight_started" from="BossArena" to="BossArena/GateSound" method="play"]
-[connection signal="started" from="SkyRun1" to="Background/SkyTraffic" method="start"]
-[connection signal="stopped" from="SkyRun1" to="Background/SkyTraffic" method="stop"]
+[connection signal="started" from="SkyRun1" to="SkyTraffic" method="start"]
+[connection signal="stopped" from="SkyRun1" to="SkyTraffic" method="stop"]
 [connection signal="warned" from="SkyRun1" to="SkyRun1/Alarm" method="play"]
-[connection signal="started" from="SkyRun2" to="Background/SkyTraffic" method="start"]
-[connection signal="stopped" from="SkyRun2" to="Background/SkyTraffic" method="stop"]
+[connection signal="started" from="SkyRun2" to="SkyTraffic" method="start"]
+[connection signal="stopped" from="SkyRun2" to="SkyTraffic" method="stop"]
 [connection signal="warned" from="SkyRun2" to="SkyRun2/Alarm" method="play"]
-[connection signal="passed" from="Background/SkyTraffic" to="Background/SkyTraffic/Engine" method="play"]
+[connection signal="passed" from="SkyTraffic" to="SkyTraffic/Engine" method="play"]
