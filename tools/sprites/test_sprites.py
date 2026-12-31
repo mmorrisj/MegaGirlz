@@ -78,7 +78,7 @@ class PoseArtTest(unittest.TestCase):
         ]
 
     def test_throw_has_no_sword_slash(self) -> None:
-        image = decode_png((self.CHARACTERS / "evie/body/throw.png").read_bytes())
+        image = decode_png((self.CHARACTERS / "evie/body/star_throw.png").read_bytes())
         slash = [p for p in image.pixels if p[3] and p[:3] in self.SLASH_COLORS]
         self.assertEqual(
             slash, [], "Evie throws shuriken; her throw must not show a slash arc"
@@ -104,8 +104,11 @@ class PoseArtTest(unittest.TestCase):
 
     def test_evie_is_whole_in_every_throw_frame(self) -> None:
         """No body part may float free, as when a frame loses part of a leg."""
-        for pose in ("throw", "throw_up", "throw_diagonal"):
-            for index, frame in enumerate(self.frames(self.CHARACTERS / f"evie/body/{pose}.png")):
+        for pose in ("star_throw",):
+            frames = self.frames(self.CHARACTERS / f"evie/body/{pose}.png")
+            self.assertEqual(len(frames), 7, "three releases and four poses of the twirl")
+            for index, frame in enumerate(frames):
+                self.assertEqual(max(y for _, y in frame), 95, f"{pose} frame {index} should stand on the ground")
                 left = set(frame)
                 pieces = 0
                 while left:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmqokjft7ynr6"
-path="res://.godot/imported/throw.png-2c31c84d6a8aa64582819e0bd47310b0.ctex"
+uid="uid://ovha7f47cmfn"
+path="res://.godot/imported/star_throw.png-1499372500b177238a9aea7dc1fb1134.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/hush/body/throw.png"
-dest_files=["res://.godot/imported/throw.png-2c31c84d6a8aa64582819e0bd47310b0.ctex"]
+source_file="res://assets/characters/evie/bangs/star_throw.png"
+dest_files=["res://.godot/imported/star_throw.png-1499372500b177238a9aea7dc1fb1134.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://37613pxtirot"
-path="res://.godot/imported/throw.png-71e7777cb2480ab1f57c0801d423b8db.ctex"
+uid="uid://b0bsl225vo61a"
+path="res://.godot/imported/star_throw.png-3d0cf328c7f73b95db4610f636612aa5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/evie/bangs/throw.png"
-dest_files=["res://.godot/imported/throw.png-71e7777cb2480ab1f57c0801d423b8db.ctex"]
+source_file="res://assets/characters/gadgets/cannon_arm/glow/star_throw.png"
+dest_files=["res://.godot/imported/star_throw.png-3d0cf328c7f73b95db4610f636612aa5.ctex"]
 
 [params]
 
