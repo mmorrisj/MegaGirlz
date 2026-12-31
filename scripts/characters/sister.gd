@@ -218,6 +218,7 @@ func remove_ability(ability: SisterAbility) -> void:
 ## arrival beam (a respawn or a hand-over after a knock-out).
 func arrive_at(at: Vector2, invulnerable_time: float) -> void:
 	global_position = at
+	_jump_there.call_deferred()
 	velocity = Vector2.ZERO
 	_stun_left = 0.0
 	_launch_speed = 0.0
@@ -227,6 +228,18 @@ func arrive_at(at: Vector2, invulnerable_time: float) -> void:
 		ability.cancel()
 	_hurtbox.make_invulnerable(invulnerable_time)
 	swapped_in.emit()
+
+
+## Tells the physics server she is here now. Left alone it moves a character
+## only in its next step, and for that step she would still be where she was,
+## or where she left the stage: old checkpoints, spikes and boss doors would
+## notice her. Making the body static for a moment moves it at once. Deferred,
+## since Godot refuses this inside a physics callback.
+func _jump_there() -> void:
+	var body: RID = get_rid()
+	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_STATIC)
+	PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM, global_transform)
+	PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_KINEMATIC)
 
 
 ## True for a moment after a hit, while she can't act.
@@ -370,6 +383,7 @@ func perform_jump(height_scale: float) -> void:
 ## Steps in where `other` stands, keeping her motion so swaps work mid-jump.
 func take_over_from(other: Sister) -> void:
 	global_position = other.global_position
+	_jump_there.call_deferred()
 	velocity = other.velocity
 	_set_facing(other.facing)
 	_is_rising_from_jump = other._is_rising_from_jump
