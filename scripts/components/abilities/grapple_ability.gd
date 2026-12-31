@@ -183,6 +183,7 @@ func _attach(point: GrapplePoint) -> void:
 	_length = maxf(body.global_position.distance_to(_anchor), min_length)
 	_throw_left = throw_time
 	body.cancel_other_abilities(self)
+	body.leave_belt()
 	_rope.visible = true
 	_update_rope()
 	_spawn_spark(_anchor)

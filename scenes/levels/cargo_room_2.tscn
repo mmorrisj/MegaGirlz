@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/cargo_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/props/conveyor_belt.tscn" id="belt"]
+[ext_resource type="PackedScene" path="res://scenes/props/cargo_press.tscn" id="press"]
+[ext_resource type="PackedScene" path="res://scenes/props/steel_block.tscn" id="steel"]
+[ext_resource type="PackedScene" path="res://scenes/props/repair_post.tscn" id="post"]
+[ext_resource type="Texture2D" path="res://assets/props/cargo_hall/hall.png" id="hall"]
+[ext_resource type="Texture2D" path="res://assets/props/cargo_hall/flap.png" id="flap"]
+[ext_resource type="PackedScene" path="res://scenes/levels/cargo_room_2_try.tscn" id="try"]
+
+[node name="CargoRoom2" type="Node2D" node_paths=PackedStringArray("press", "start")]
+script = ExtResource("room")
+press = NodePath("Press")
+start = NodePath("Start")
+obstacles = ExtResource("try")
+
+[node name="Hall" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("hall")
+centered = false
+
+[node name="Belt" parent="." instance=ExtResource("belt")]
+position = Vector2(0, 240)
+length = 432
+
+[node name="Press" parent="." instance=ExtResource("press")]
+position = Vector2(0, 240)
+
+[node name="RepairPost" parent="." instance=ExtResource("post")]
+position = Vector2(56, 160)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(82, 140)
+
+[node name="Ledge" parent="." instance=ExtResource("steel")]
+position = Vector2(0, 160)
+size = Vector2(96, 16)
+
+[node name="WayOut" parent="." instance=ExtResource("steel")]
+position = Vector2(416, 192)
+size = Vector2(64, 64)

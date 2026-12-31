@@ -34,6 +34,15 @@ func test_the_sky_run_can_be_practiced_without_saving(ctx: TestContext) -> void:
 	ctx.check(main.cleared.is_empty() and Progress.load_cleared().is_empty(), "and save nothing")
 
 
+func test_the_cargo_belt_can_be_practiced(ctx: TestContext) -> void:
+	var main: Main = ctx.load_game()
+	await ctx.physics_frames(3)
+	ctx.check(main.start_practice("belt"), "There should be a room called belt")
+	await ctx.physics_frames(30)
+	var party: Party = main.current.get_node("Party")
+	ctx.check(absf(party.get_active().global_position.x - 1990.0) < 10.0 and party.get_active().is_on_floor(), "She should stand in front of the hall (at %s)" % party.get_active().global_position)
+
+
 func test_any_other_name_is_ignored(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)

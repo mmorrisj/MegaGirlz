@@ -16,10 +16,10 @@ func _is_solid(level: Node2D, from: Vector2, to: Vector2) -> bool:
 	return not level.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
-## Runs right, jumping only at edges and walls. True if the boss room's
-## checkpoint is reached; from there on it is solid deck.
-func _run_to_the_boss(ctx: TestContext, level: Node, sister: Sister) -> bool:
-	var checkpoint: Checkpoint = level.get_node("CheckpointPier")
+## Runs right, jumping only at edges and walls. True if the cargo hall's
+## repair post is reached (test_cargo_hall.gd goes on from there).
+func _run_to_the_hall(ctx: TestContext, level: Node, sister: Sister) -> bool:
+	var checkpoint: Checkpoint = level.get_node("CargoRoom1/RepairPost")
 	var jump_left: int = 0
 	ctx.press_key(KEY_D)
 	for i in 1300:
@@ -53,8 +53,8 @@ func test_each_sister_can_cross_with_the_shared_jump(ctx: TestContext) -> void:
 			await ctx.tap_key(KEY_E)
 			await ctx.physics_frames(20)
 		var sister: Sister = (level.get_node("Party") as Party).get_active()
-		var arrived: bool = await _run_to_the_boss(ctx, level, sister)
-		ctx.check(arrived, "%s should reach the boss room by running and jumping (got to x %.0f)" % [sister.name, sister.global_position.x])
+		var arrived: bool = await _run_to_the_hall(ctx, level, sister)
+		ctx.check(arrived, "%s should reach the cargo hall by running and jumping (got to x %.0f)" % [sister.name, sister.global_position.x])
 		ctx.check(sister.get_health().health == sister.get_health().max_health, "%s should not fall in on the way" % sister.name)
 
 
@@ -66,7 +66,7 @@ func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
 	level.finish_delay = 0.4
 	var gigi: Sister = level.get_node("Gigi")
 	ctx.check(not level.get_node("ClearBanner").visible, "No banner before the door")
-	gigi.global_position = Vector2(2612, 184)
+	gigi.global_position = Vector2(3572, 184)
 	await ctx.tap_key(KEY_D, 20)
 	ctx.check(counts[0] == 1 and level.get_node("ClearBanner").visible, "Walking in should show Stage clear")
 	ctx.check(gigi.get_hurtbox().is_invulnerable(), "Nothing should hurt her once it's won")
@@ -203,7 +203,7 @@ func test_the_front_water_moves_and_has_no_gaps(ctx: TestContext) -> void:
 	var level: Node = await _load(ctx)
 	var water: TileMapLayer = level.get_node("WaterFront")
 	ctx.check(not water.collision_enabled and water.z_index > 0, "She should sink behind the water, not land on it")
-	for x in 167:
+	for x in 227:
 		var cell := Vector2i(x, 16)
 		var source := water.tile_set.get_source(water.get_cell_source_id(cell)) as TileSetAtlasSource
 		var frames: int = source.get_tile_animation_frames_count(water.get_cell_atlas_coords(cell)) if source else 0

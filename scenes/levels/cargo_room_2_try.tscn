@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/slide_duct.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/props/energy_barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://scripts/props/sister_mark.gd" id="mark"]
+
+[node name="CargoRoom2Try" type="Node2D"]
+
+[node name="Gate" parent="." instance=ExtResource("gate")]
+position = Vector2(208, 208)
+size = Vector2(32, 280)
+plate_color = Color(0.3, 0.05, 0.42, 1)
+edge_color = Color(0.57, 0.25, 0.95, 1)
+
+[node name="LowMark" type="Node2D" parent="Gate"]
+position = Vector2(0, -16)
+script = ExtResource("mark")
+who = 1
+
+[node name="Barrier" parent="." instance=ExtResource("barrier")]
+position = Vector2(336, 240)
+height = 312.0

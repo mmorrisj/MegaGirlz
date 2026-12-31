@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/cargo_press.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/container_land.tres" id="crunch"]
+
+[node name="CargoPress" type="Node2D"]
+texture_repeat = 2
+script = ExtResource("script")
+
+[node name="CaughtSound" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("crunch")
+
+[connection signal="caught" from="." to="CaughtSound" method="play"]
