@@ -3,6 +3,8 @@
 Browsers keep files they have already fetched, so a data file that is always
 called index.pck goes on being the old game after a release. This renames it
 to index.<hash of its contents>.pck and points index.html at the new name.
+A browser may go on using a saved index.html for a while, which asks for a file
+the release took away; the page then fetches itself anew and reloads, once.
 The engine (index.wasm, 40 MB) keeps its name: it only changes with Godot.
 
 Usage: python tools/fingerprint_web.py build/web
@@ -17,6 +19,33 @@ import re
 from pathlib import Path
 
 CONFIG = re.compile(r"(const GODOT_CONFIG = )(\{.*\})(;)")
+
+# Remembers the missing file's name, so a file that is really gone still ends
+# in the engine's error message rather than in reloading for ever.
+RELOAD = """<script>
+/* This saved page asks for an older release: get the new page, once. */
+(() => {
+	const load = window.fetch;
+	const isFirstTime = (name) => {
+		try {
+			if (sessionStorage.getItem('missing') === name) return false;
+			sessionStorage.setItem('missing', name);
+			return true;
+		} catch (error) {
+			return false;
+		}
+	};
+	window.fetch = async (...request) => {
+		const response = await load(...request);
+		const name = String(request[0]);
+		if (response.status !== 404 || !name.endsWith('.pck') || !isFirstTime(name)) return response;
+		await load(location.href, { cache: 'reload' });
+		location.reload();
+		return new Promise(() => {});
+	};
+})();
+</script>
+"""
 
 
 def fingerprint(folder: Path) -> Path:
@@ -34,7 +63,10 @@ def fingerprint(folder: Path) -> Path:
     # The loading bar looks sizes up by file name.
     config["fileSizes"][renamed.name] = config["fileSizes"].pop(pack.name)
     line = match[1] + json.dumps(config, separators=(",", ":")) + match[3]
-    page.write_text(html[: match.start()] + line + html[match.end() :], encoding="utf-8")
+    html = html[: match.start()] + line + html[match.end() :]
+    if "</head>" not in html:
+        raise ValueError(f"{page} has no </head> to put the reload script before")
+    page.write_text(html.replace("</head>", RELOAD + "</head>", 1), encoding="utf-8")
     pack.rename(renamed)
     return renamed
 
