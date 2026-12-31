@@ -169,8 +169,10 @@ still crossing the floor when it starts. Between her lines means a jump over
 the level star. The short wave runs 64 px to each side. Her pictures have a
 source file of their own (`assets/enemies/hush/hush.aseprite`), started from
 the sisters' body, so her hair and mask are real layers. The quiet room is the
-top of the climb, and its repair post is the fight's checkpoint. When her mask
-falls, the great machine around the Heart lights up, then Stage clear.
+top of the climb, and its repair post is the fight's checkpoint. It lights as
+soon as she stands on the top floor, so a step back into the shaft doesn't cost
+the climb. When her mask falls, the great machine around the Heart lights up,
+then Stage clear.
 
 ## The end of the fight
 
