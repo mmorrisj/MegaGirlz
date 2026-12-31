@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/conveyor_belt.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+
+[node name="ConveyorBelt" type="StaticBody2D"]
+texture_repeat = 2
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")

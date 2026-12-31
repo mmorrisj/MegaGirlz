@@ -114,6 +114,8 @@ var _stun_left: float = 0.0
 var _launch_speed: float = 0.0
 ## Extra horizontal speed from a push (see push_back), fading to 0.
 var _push_speed: float = 0.0
+## Speed of the belt she stands on or jumped off, or 0. See ConveyorBelt.
+var _belt_speed: float = 0.0
 ## Seconds since the current slash started, or -1 when not attacking.
 var _attack_time: float = -1.0
 ## This sister's abilities (SisterAbility children), in child order, and
@@ -187,7 +189,15 @@ func _physics_process(delta: float) -> void:
 func _move_and_report_landing() -> void:
 	var was_on_floor: bool = is_on_floor()
 	var fall_speed: float = velocity.y
+	# On the ground Godot carries her along. In the air she keeps the belt's
+	# speed until she lands, so hopping doesn't beat it.
+	var pull: float = 0.0 if was_on_floor else _belt_speed
+	velocity.x += pull
 	move_and_slide()
+	if pull != 0.0:
+		velocity.x = 0.0 if is_on_wall() else velocity.x - pull
+	if is_on_floor():
+		_belt_speed = ConveyorBelt.speed_under(self)
 	if is_on_floor() and not was_on_floor:
 		landed.emit(fall_speed)
 
@@ -224,6 +234,7 @@ func arrive_at(at: Vector2, invulnerable_time: float) -> void:
 	_stun_left = 0.0
 	_launch_speed = 0.0
 	_push_speed = 0.0
+	_belt_speed = 0.0
 	_end_attack()
 	for ability in _abilities:
 		ability.cancel()
@@ -344,6 +355,11 @@ func carry_momentum(speed_x: float) -> void:
 	_launch_speed = speed_x
 
 
+## Lets go of the pull of a belt she jumped off, e.g. as her rope catches.
+func leave_belt() -> void:
+	_belt_speed = 0.0
+
+
 ## Pushes her back from where she faces, on top of her own movement.
 func push_back(speed: float) -> void:
 	_push_speed = -facing * speed
@@ -386,6 +402,7 @@ func take_over_from(other: Sister) -> void:
 	global_position = other.global_position
 	_jump_there.call_deferred()
 	velocity = other.velocity
+	_belt_speed = other._belt_speed
 	_set_facing(other.facing)
 	_is_rising_from_jump = other._is_rising_from_jump
 	_coyote_timer = other._coyote_timer

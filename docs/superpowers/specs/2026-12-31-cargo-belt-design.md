@@ -1,6 +1,6 @@
 # The cargo belt: Sunset Harbor's timed part
 
-Status: proposed. The maintainer asked for a timed obstacle in every stage and
+Status: approved 2026-12-31. Step 1 (belts, rooms 1 and 2) is built. The maintainer asked for a timed obstacle in every stage and
 liked the time pressure most of all. The cargo belt was one idea on the sky
 run's list. Everything else here is a proposal.
 
@@ -90,7 +90,8 @@ An optional heart lies in room 1, close to the press, and in room 3, over the wa
   is what stops hopping from beating the belt.
 - **The press, or the water,** costs 1 health and puts her back on the ledge of
   that room, with everything in place again.
-- **Repair posts** stand before room 1 and between rooms 2 and 3. They mend
+- **Repair posts** stand at the start of each room (the plan was every second one,
+  but room 2 needs two sisters, so a knocked-out one must never be out of reach). They mend
   health and bring back a knocked-out sister, so nobody gets stuck.
 - **A belt shows its way** with arrows that move at its speed: teal ahead, red
   back. The arrows' shape says it too, so color is never the only sign.

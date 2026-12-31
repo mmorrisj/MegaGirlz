@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/belt_crate.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+[ext_resource type="Texture2D" path="res://assets/props/cargo_hall/crate.png" id="picture"]
+
+[sub_resource type="RectangleShape2D" id="box"]
+size = Vector2(24, 24)
+
+[node name="BeltCrate" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("box")
+
+[node name="Picture" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+texture = ExtResource("picture")
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")
