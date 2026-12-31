@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/flying_truck.tscn" id="truck"]
+[ext_resource type="PackedScene" path="res://scenes/props/flying_car.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://scenes/props/cargo_drone.tscn" id="drone"]
+
+[node name="SkyRunLeg1" type="Node2D"]
+
+[node name="FlyingTruck1" parent="." instance=ExtResource("truck")]
+position = Vector2(3066, -352)
+
+[node name="FlyingCar1" parent="." instance=ExtResource("car")]
+position = Vector2(3268, -384)
+phase = 0.3
+
+[node name="FlyingTruck2" parent="." instance=ExtResource("truck")]
+position = Vector2(3478, -360)
+phase = 0.5
+
+[node name="CargoDrone1" parent="." instance=ExtResource("drone")]
+position = Vector2(3668, -384)
+
+[node name="CargoDrone2" parent="." instance=ExtResource("drone")]
+position = Vector2(3780, -368)
+phase = 0.5
+
+[node name="FlyingTruck3" parent="." instance=ExtResource("truck")]
+position = Vector2(3932, -376)
+phase = 0.2

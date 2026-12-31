@@ -1,6 +1,6 @@
 # The sky run: Neon City's timed part
 
-Status: proposed. The maintainer's idea: "the time pressure components of the
+Status: approved; step 1 (the run itself) is built. The maintainer's idea: "the time pressure components of the
 game are the most compelling, and think every stage should have some sort of
 obstacle, one that has you working in the sky and cant fall while the screen
 pans left to right". Everything else here is a proposal.
@@ -45,11 +45,11 @@ traffic, with nothing below, gives it a big moment of its own.
 ## Approaches: where it goes
 
 1. **In place of the second half of the skyline (proposed).** The stage gets
-   about four screens longer. The rooftops after the halfway checkpoint, with a
+   about five and a half screens longer (four was my first guess). The rooftops after the halfway checkpoint, with a
    swoop bot, a patrol bot, a turret and Lucy's heart, make way for it. Lucy's
    heart moves into the run.
 2. Between the skyline and the boss. Nothing is lost, but the stage gets about
-   six screens longer, and its last stretch would drag.
+   seven screens longer, and its last stretch would drag.
 3. A stage of its own. More work, and Neon City stays without a timed part.
 
 ## What the player meets
@@ -142,6 +142,13 @@ one anyone can reach in leg 2.
    and the final speed.
 
 A playtest between the two decides the speed: tests can't judge a rush.
+
+As built, step 1: with plain hops only, 60 px a second left far too much time,
+so the screen moves at 90. A clean run takes about 9 s a leg and the screen
+about 14. The sisters' places will take time, so step 2 sets the speed again.
+A full jump lands on the next drone, not past it: they are narrow, so they
+stand about 60 px apart. Lucy's old heart is gone until step 2 brings it back.
+The bikes, the faster buildings and the new sounds come in step 2 as well.
 
 ## Left to the builder
 

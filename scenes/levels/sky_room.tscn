@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/neon_city.tscn" id="1_city"]
+
+[node name="SkyRoom" instance=ExtResource("1_city")]
+
+[node name="Gigi" parent="."]
+position = Vector2(2720, -388)
+
+[node name="Evie" parent="."]
+position = Vector2(2720, -388)
+
+[node name="Lucy" parent="."]
+position = Vector2(2720, -388)

@@ -4,7 +4,7 @@
 - **Source:** https://opengameart.org/content/warped-city (downloaded December 2026)
 - **License:** public domain: free for any use, personal or commercial; credit not required. CC0 on its page. See `public-license.txt` (copied unchanged from the pack).
 
-Files used from the pack's `ENVIRONMENT` folder:
+Files used from the pack's `ENVIRONMENT` folder, unless the path says otherwise:
 
 | Pack path | Repo path |
 |---|---|
@@ -16,5 +16,7 @@ Files used from the pack's `ENVIRONMENT` folder:
 | `props/banner-neon/banner-neon-1.png` to `-4.png` | `assets/props/neon_city/sign_neon_1.png` to `_4.png` |
 | `props/banner-arrow.png`, `banner-open.png`, `hotel-sign.png` | `assets/props/neon_city/sign_arrow.png`, `sign_open.png`, `sign_hotel.png` |
 | `props/antenna.png`, `control-box-1.png` | `assets/props/neon_city/antenna.png`, `control_box.png` |
+| `SPRITES/vehicles/v-truck.png`, `v-police.png`, `SPRITES/misc/drone/drone-1.png` | `assets/props/neon_city/vehicles/pack_truck.png`, `pack_police.png`, `pack_drone.png` |
+| (made from the vehicles above) | `assets/props/neon_city/vehicles/truck.png`, `police.png`, `drone.png`: turned round, without their writing, with a rack to stand on, written by the same script |
 
 Not used: the signs that resemble real brands, and the pack's music, which has its own license and requires credit.

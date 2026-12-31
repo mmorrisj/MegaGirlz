@@ -4,7 +4,7 @@ extends RefCounted
 
 const LEVEL: String = "res://scenes/levels/neon_city.tscn"
 const ROOF_Y: float = -368.0
-const MIDDLE: float = 3664.0
+const MIDDLE: float = 6288.0
 
 const State := NeonBillboard.State
 
@@ -65,7 +65,7 @@ func test_walking_in_starts_the_fight_and_seals_the_room(ctx: TestContext) -> vo
 	var boss: NeonBillboard = level.get_node("NeonBillboard")
 	var arena: BossArena = level.get_node("BossArena")
 	gigi.get_hurtbox().make_invulnerable(100.0)
-	gigi.global_position = Vector2(3440, ROOF_Y - 22.0)
+	gigi.global_position = Vector2(6064, ROOF_Y - 22.0)
 	await ctx.physics_frames(10)
 	ctx.check(boss.state == State.DORMANT and boss.get_lit_screen() == null, "It should sleep, dark, until the fight")
 	for screen in boss.get_screens():
@@ -82,13 +82,13 @@ func test_walking_in_starts_the_fight_and_seals_the_room(ctx: TestContext) -> vo
 	var room: CameraRoom = level.get_node("RoomCamera/BillboardArena")
 	ctx.check(room.camera_right - room.camera_left == 480 and (level.get_node("RoomCamera") as RoomCamera).current_room == room, "The fight should be one fixed screen")
 	await ctx.tap_key(KEY_A, 60)
-	ctx.check(gigi.global_position.x > 3472.0, "The left gate should hold her in")
+	ctx.check(gigi.global_position.x > 6096.0, "The left gate should hold her in")
 	await ctx.tap_key(KEY_D, 200)
-	ctx.check(gigi.global_position.x < 3856.0 and not level.get_node("StageDoor").is_used, "The right gate should keep her from the door")
+	ctx.check(gigi.global_position.x < 6480.0 and not level.get_node("StageDoor").is_used, "The right gate should keep her from the door")
 
 
 func test_the_beam_follows_her_then_locks(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3560.0)
+	var setup: Array = await _at(ctx, 6184.0)
 	var sister: Sister = setup[1]
 	var boss: NeonBillboard = setup[2]
 	boss.start_fight()
@@ -114,7 +114,7 @@ func test_the_beam_follows_her_then_locks(ctx: TestContext) -> void:
 func test_the_bolt_hurts_but_stepping_aside_works(ctx: TestContext) -> void:
 	for angry in [false, true]:
 		for runs in [false, true]:
-			var setup: Array = await _at(ctx, 3560.0, 0, true)
+			var setup: Array = await _at(ctx, 6184.0, 0, true)
 			var boss: NeonBillboard = setup[2]
 			if angry:
 				boss.get_health().take_damage(boss.get_health().max_health / 2)
@@ -131,7 +131,7 @@ func test_the_bolt_hurts_but_stepping_aside_works(ctx: TestContext) -> void:
 
 func test_the_wave_can_be_jumped_or_waited_out_on_a_sign(ctx: TestContext) -> void:
 	for way: String in ["stand", "jump", "sign"]:
-		var setup: Array = await _at(ctx, 3604.0 if way == "sign" else 3510.0, 0, true)
+		var setup: Array = await _at(ctx, 6228.0 if way == "sign" else 6134.0, 0, true)
 		var level: Node = setup[0]
 		var sister: Sister = setup[1]
 		var boss: NeonBillboard = setup[2]
@@ -210,7 +210,7 @@ func test_dark_screens_ignore_hits_and_touching_one_is_safe(ctx: TestContext) ->
 
 
 func test_gigi_rising_slash_stops_the_bolt(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3540.0)
+	var setup: Array = await _at(ctx, 6164.0)
 	var boss: NeonBillboard = setup[2]
 	var struck: Array[int] = [0]
 	boss.struck.connect(func() -> void: struck[0] += 1)
@@ -228,7 +228,7 @@ func test_gigi_rising_slash_stops_the_bolt(ctx: TestContext) -> void:
 
 
 func test_evie_star_stops_the_bolt(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3544.0, 1)
+	var setup: Array = await _at(ctx, 6168.0, 1)
 	var boss: NeonBillboard = setup[2]
 	boss.start_fight()
 	await _until(ctx, boss, State.AIM)
@@ -273,7 +273,7 @@ func test_weaknesses_only_count_at_their_moment(ctx: TestContext) -> void:
 
 
 func test_beating_it_opens_the_way_to_the_door(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3740.0)
+	var setup: Array = await _at(ctx, 6364.0)
 	var level: Node = setup[0]
 	var boss: NeonBillboard = setup[2]
 	var arena: BossArena = setup[3]
@@ -292,12 +292,12 @@ func test_beating_it_opens_the_way_to_the_door(ctx: TestContext) -> void:
 
 
 func test_team_wipe_resets_the_fight(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3416.0)
+	var setup: Array = await _at(ctx, 6040.0)
 	var level: Node = setup[0]
 	var gigi: Sister = setup[1]
 	var boss: NeonBillboard = setup[2]
 	var arena: BossArena = setup[3]
-	gigi.global_position.x = 3528.0
+	gigi.global_position.x = 6152.0
 	await ctx.physics_frames(5)
 	arena._on_trigger_body_entered(gigi)
 	_start_at_wave(boss)
@@ -306,7 +306,7 @@ func test_team_wipe_resets_the_fight(ctx: TestContext) -> void:
 	(level.get_node("Party") as Party).respawn_team()
 	await ctx.physics_frames(5)
 	ctx.check(arena.state == BossArena.State.WAITING and not arena.get_node("LeftGate").is_closed(), "A wipe should reopen the room")
-	ctx.check(absf(gigi.global_position.x - 3416.0) < 10.0, "The team should be back at the checkpoint outside (x %.0f)" % gigi.global_position.x)
+	ctx.check(absf(gigi.global_position.x - 6040.0) < 10.0, "The team should be back at the checkpoint outside (x %.0f)" % gigi.global_position.x)
 	ctx.check(boss.state == State.DORMANT and boss.get_lit_screen() == null, "It should be asleep and dark")
 	for screen in boss.get_screens():
 		ctx.check(is_equal_approx(screen.position.y, 0.0), "with every screen back up")

@@ -139,6 +139,9 @@ func start_stage(info: StageInfo) -> void:
 
 
 func _on_stage_finished() -> void:
+	if not stages.has(stage):
+		show_title()  # Practice is not progress.
+		return
 	var is_first_time: bool = not cleared.has(stage.id)
 	if is_first_time:
 		cleared.append(stage.id)
