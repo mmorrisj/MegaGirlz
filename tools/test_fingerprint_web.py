@@ -10,10 +10,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fingerprint_web import CONFIG, fingerprint  # noqa: E402
+from fingerprint_web import CONFIG, RELOAD, fingerprint  # noqa: E402
 
 PAGE = (
-    "<script>\nconst GODOT_CONFIG = "
+    "<head>\n</head>\n<script>\nconst GODOT_CONFIG = "
     '{"args":[],"executable":"index","fileSizes":{"index.pck":3,"index.wasm":9}};\n'
     "const engine = new Engine(GODOT_CONFIG);\n</script>\n"
 )
@@ -44,6 +44,19 @@ class FingerprintTest(unittest.TestCase):
         first, same, other = (fingerprint(self.build(pack)).name for pack in (b"one", b"one", b"two"))
         self.assertEqual(first, same)
         self.assertNotEqual(first, other)
+
+    def test_the_page_can_replace_itself(self) -> None:
+        folder = self.build(b"new")
+        fingerprint(folder)
+        html = (folder / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count(RELOAD), 1)
+        self.assertLess(html.index(RELOAD), html.index("</head>"), "it must be there before the engine loads")
+
+    def test_a_page_without_a_head_stops_the_release(self) -> None:
+        folder = self.build(b"new", page=PAGE.replace("</head>", ""))
+        with self.assertRaises(ValueError):
+            fingerprint(folder)
+        self.assertTrue((folder / "index.pck").exists())
 
     def test_an_unknown_page_stops_the_release(self) -> None:
         folder = self.build(b"new", page="<html></html>")
