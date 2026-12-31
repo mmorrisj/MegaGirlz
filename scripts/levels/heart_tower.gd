@@ -25,6 +25,9 @@ signal cleared
 @export var ending_song: ChiptuneSong = preload("res://assets/audio/music/ending.tres")
 @export var room_camera: RoomCamera
 @export var rising_dark: RisingDark
+## Lights as soon as she is up, so a step back into the shaft doesn't cost
+## the climb.
+@export var top_post: Checkpoint
 ## How far below the current room's screen she has fallen out.
 @export var fall_margin: float = 38.0
 ## Seconds the sparks fly, the Heart takes to light, everyone looks at it, and
@@ -45,6 +48,7 @@ func _ready() -> void:
 	boss.defeated.connect(_on_boss_defeated)
 	boss.unmasked.connect(_on_boss_unmasked)
 	rising_dark.caught.connect(party.fall_into_pit)
+	rising_dark.escaped.connect(_on_climb_escaped)
 	# In the order they are needed. The way up leaves time for all three.
 	for song: ChiptuneSong in [climb_song, hush_song, ending_song]:
 		song.prepare()
@@ -80,6 +84,10 @@ func _pick_song() -> ChiptuneSong:
 	if arena.state == BossArena.State.CLEARED or rising_dark.has_escaped():
 		return null
 	return climb_song if rising_dark.is_climbing() else _stage_song
+
+
+func _on_climb_escaped() -> void:
+	top_post.reach(party.get_active())
 
 
 func _on_boss_defeated() -> void:

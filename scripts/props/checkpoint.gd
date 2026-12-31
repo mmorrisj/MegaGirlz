@@ -32,6 +32,11 @@ func get_respawn_position() -> Vector2:
 	return global_position + Vector2(0, -20)
 
 
+## Counts as `sister` touching it, for a level that saves without her doing so.
+func reach(sister: Sister) -> void:
+	reached.emit(self, sister)
+
+
 func set_lit(lit: bool, color: Color) -> void:
 	_lit = lit
 	_lit_color = color
@@ -41,7 +46,7 @@ func set_lit(lit: bool, color: Color) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	var sister := body as Sister
 	if sister:
-		reached.emit(self, sister)
+		reach(sister)
 
 
 func _draw() -> void:
