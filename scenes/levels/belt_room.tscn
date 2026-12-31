@@ -5,10 +5,10 @@
 [node name="BeltRoom" instance=ExtResource("1_harbor")]
 
 [node name="Gigi" parent="."]
-position = Vector2(1990, 172)
+position = Vector2(2136, 140)
 
 [node name="Evie" parent="."]
-position = Vector2(1990, 172)
+position = Vector2(2136, 140)
 
 [node name="Lucy" parent="."]
-position = Vector2(1990, 172)
+position = Vector2(2136, 140)
