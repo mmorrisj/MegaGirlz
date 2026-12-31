@@ -69,3 +69,22 @@ func test_there_is_room_to_aim_at_the_switch(ctx: TestContext) -> void:
 		lock._open = false
 		lock.monitorable = true
 	ctx.check(hits >= 5, "She should have at least two tiles to throw from (%d spots of 6 px)" % hits)
+
+
+## In her room and in the climb: the gate says whose it is, and the line ends
+## at the gate and at the switch.
+func test_the_gate_shows_its_switch(ctx: TestContext) -> void:
+	for path: String in ["res://scenes/levels/heart_tower.tscn", "res://scenes/levels/rising_dark_obstacles.tscn"]:
+		var level: Node = ctx.load_room(path)
+		await ctx.physics_frames(5)
+		var star: StarSwitch = level.get_node("Switch")
+		var gate: ArenaGate = level.get_node("SwitchGate")
+		var mark: SisterMark = gate.get_node("SwitchMark")
+		ctx.check(gate.is_closed() and mark.is_visible_in_tree() and mark.who == SisterMark.Who.EVIE, "The gate should carry Evie's star")
+		var line: PackedVector2Array = star.get_line()
+		ctx.check(star.to_global(line[0]).distance_to(gate.global_position - Vector2(0, gate.height)) < 1.0, "The line should start at the gate")
+		ctx.check(line[line.size() - 1].length() <= star.size.y / 2.0, "and end at the switch")
+		star.get_node("Lock").receive_hit(1, star.global_position, &"shuriken")
+		await ctx.physics_frames(3)
+		ctx.check(not gate.is_closed() and not mark.is_visible_in_tree(), "Once it opens, its star should go with it")
+		await ctx.reset()
