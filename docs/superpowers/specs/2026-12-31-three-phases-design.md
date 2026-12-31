@@ -23,7 +23,8 @@ part, and gives the player someone to lose before the real ending.
 
 ## Not now
 
-- Changes to the three first stages or The Heart, or playing as Hush in them.
+- Playing as Hush in the first four stages. (The maintainer has since asked for a
+  timed part in every stage: see the sky run design, 2026-12-31.)
 - Choices, several endings, voices, or online play.
 - Rocket pack and rocket board. They stay on hold (see the gadgets design).
 - Comic-like story scenes: more detailed pixel-art pictures that play out the
