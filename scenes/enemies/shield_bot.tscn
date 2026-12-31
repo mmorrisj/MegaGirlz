@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://assets/audio/sfx/shield_shove.tres" id="sfx_shove"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="sfx_enemy_hit"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/explosion.tres" id="sfx_explosion"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 12)
@@ -130,6 +131,10 @@ recipe = ExtResource("sfx_break")
 [node name="Shove" type="Node" parent="Sounds"]
 script = ExtResource("sfx_player")
 recipe = ExtResource("sfx_shove")
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")
+head_y = -20.0
 
 [connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=3]
 [connection signal="destroyed" from="." to="Sounds/Explode" method="play"]

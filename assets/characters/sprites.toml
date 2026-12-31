@@ -8,7 +8,8 @@
 # on "base braid", so a sheet can leave it out. Each sister's own art lives on a layer named after her.
 
 # A sheet exports every animation tag unless it lists the ones it needs in
-# "tags".
+# "tags", or names the ones to leave out in "skip_tags" ("silence" is Hush's own
+# pose; the glows and the cannon arm are drawn over her in it).
 
 source = "sisters.aseprite"
 
@@ -16,21 +17,25 @@ source = "sisters.aseprite"
 name = "Original pack look (the default sprite)"
 dir = "sister_base"
 layers = ["body", "base hair", "base braid", "sword"]
+skip_tags = ["silence"]
 
 [[sheet]]
 name = "Lucy"
 dir = "lucy/body"
 layers = ["body", "sword", "lucy"]
+skip_tags = ["silence"]
 
 [[sheet]]
 name = "Gigi"
 dir = "gigi/body"
 layers = ["body", "sword", "gigi"]
+skip_tags = ["silence"]
 
 [[sheet]]
 name = "Evie"
 dir = "evie/body"
 layers = ["body", "base hair", "base braid", "evie"]
+skip_tags = ["silence"]
 
 [[sheet]]
 name = "Evie without her front braid (the title screen draws it in the wind)"
@@ -39,9 +44,15 @@ layers = ["body", "base hair", "evie"]
 tags = ["idle"]
 
 [[sheet]]
+name = "Hush, once she joins the team (the boss has her own file)"
+dir = "hush/body"
+layers = ["hush back", "body", "sword", "hush"]
+
+[[sheet]]
 name = "Evie's bangs (drawn over her body by a SpriteOverlay)"
 dir = "evie/bangs"
 layers = ["evie bangs"]
+skip_tags = ["silence"]
 
 [[sheet]]
 name = "Sword slash glow (emissive overlay)"

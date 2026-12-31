@@ -21,7 +21,7 @@ import struct
 import sys
 import tomllib
 import zlib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,6 +44,7 @@ class Sheet:
     directory: Path
     layers: list[str]
     tags: list[str] | None = None  # None: every tag in the source
+    skip_tags: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -56,7 +57,7 @@ def load_recipe(path: Path) -> Recipe:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     base = path.parent
     sheets = [
-        Sheet(s["name"], base / s["dir"], list(s["layers"]), s.get("tags"))
+        Sheet(s["name"], base / s["dir"], list(s["layers"]), s.get("tags"), s.get("skip_tags", []))
         for s in data["sheet"]
     ]
     return Recipe(base / data["source"], sheets)
@@ -171,11 +172,13 @@ def build(recipe: Recipe, check: bool) -> list[Path]:
     stale: list[Path] = []
     known = {tag.name for tag in sprite.tags}
     for sheet in recipe.sheets:
-        unknown = set(sheet.tags or []) - known
+        unknown = (set(sheet.tags or []) | set(sheet.skip_tags)) - known
         if unknown:
             raise ValueError(f"{sheet.name}: no such tag: {', '.join(sorted(unknown))}")
         for tag in sprite.tags:
             if sheet.tags is not None and tag.name not in sheet.tags:
+                continue
+            if tag.name in sheet.skip_tags:
                 continue
             image = strip(sprite, sheet.layers, tag.from_frame, tag.to_frame)
             path = sheet.directory / f"{tag.name}.png"

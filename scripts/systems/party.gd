@@ -9,7 +9,7 @@ extends Node
 ## are down, the team respawns at full health at the last Checkpoint
 ## reached (or where the active sister started).
 ##
-## Place this node after the sisters so they are ready before it is.
+## Place this node after the sisters, so that it can start with the level.
 
 signal swapped(from: Sister, to: Sister)
 signal member_down(sister: Sister)
@@ -37,6 +37,11 @@ var _checkpoint: Checkpoint = null
 
 
 func _ready() -> void:
+	for sister in members:
+		# A sister added in an inherited scene gets ready after this node,
+		# wherever she is placed.
+		if not sister.is_node_ready():
+			await sister.ready
 	_input = PlayerManager.get_input(player_index)
 	for i in members.size():
 		members[i].set_active(i == _active_index)

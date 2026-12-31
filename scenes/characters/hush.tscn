@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/sister.tscn" id="1_sister"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/hush/hush_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/components/abilities/silence_ability.gd" id="3_silence"]
+
+[node name="Hush" instance=ExtResource("1_sister")]
+signature_color = Color(0.486, 0.322, 0.808, 1)
+hair_color = Color(0.627, 0.698, 0.831, 1)
+skin_color = Color(0.871, 0.831, 0.91, 1)
+skin_shade_color = Color(0.651, 0.596, 0.745, 1)
+body_frames = ExtResource("2_frames")
+
+[node name="Silence" type="Node" parent="."]
+script = ExtResource("3_silence")

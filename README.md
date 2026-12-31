@@ -77,7 +77,7 @@ Purchased assets are **not** redistributable. Before committing any art or audio
 
 ## Sister sprites
 
-All three sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash and rising_slash (Gigi), slide, throw, throw_up and throw_diagonal (Evie), rope_throw and swing (Lucy), and air_slash (Gigi and Lucy), whose blade follows the trail that `SlashArc` draws. `smash` reuses frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
+All the sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash and rising_slash (Gigi), slide, throw, throw_up and throw_diagonal (Evie), rope_throw and swing (Lucy), and air_slash (Gigi and Lucy), whose blade follows the trail that `SlashArc` draws. `smash` reuses frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
 
 | Layer | Used by | What it holds |
 |---|---|---|
@@ -85,6 +85,7 @@ All three sisters come from one layered source file, `assets/characters/sisters.
 | `base hair` | Evie | The pack's original braid (Gigi and Lucy have their own hair) |
 | `sword` | Gigi, Lucy | The blade (Evie throws shuriken instead) |
 | `lucy`, `gigi`, `evie` | that sister | Her own hair and other edits (Lucy: short bob) |
+| `hush`, `hush back` | Hush, as a sister | Her hair in front of and behind her body, for when she joins the team (so far only in her practice room; the boss has her own file). `silence` (a finger to her lips, eyes closed) is her own pose |
 | `evie bangs` | Evie | Exported separately, drawn over her body by a `SpriteOverlay` |
 | `slash glow` | sword users | Emissive overlay for the slash |
 | `robot glow` | everyone | Emissive overlay: visor across the eyes and a chest core, white in the file and tinted with each sister's signature color in game |
@@ -174,7 +175,7 @@ CREDITS.md
 
 1. Install Godot 4.7 or newer (stable, standard build, not .NET).
 2. Clone the repo and open `project.godot` in Godot.
-3. Press F5 to run. The entry scene is `scenes/levels/magic_cliffs.tscn`, a horizontal scrolling stage with parallax layers. `scenes/levels/test_room.tscn` is a single-screen room for testing mechanics (open it and press F6).
+3. Press F5 to run. The entry scene is `scenes/levels/magic_cliffs.tscn`, a horizontal scrolling stage with parallax layers. `scenes/levels/test_room.tscn` is a single-screen room for testing mechanics (open it and press F6). `scenes/levels/hush_room.tscn` is the same room with Hush as a fourth sister: press Q once for her, then L or Shift for her silence, which stops small robots, shots and moving ledges within 64 px for 2 seconds (`SilenceAbility`; whatever can be stopped has a `Stoppable` child).
 
 Prototype controls (keyboard): move **A/D** or **arrows**, jump **Space/K/Z** (hold for a higher jump), attack **J/X** (Gigi and Lucy: sword slash, which plants her feet until it ends or she jumps or uses her ability, and an overhead slash in the air; Gigi, holding **up** (W or the up arrow) on the ground: a rising slash that leaps blade first for double damage, safe on the way up, but open on the way down if she misses; Evie: throws shuriken, up to 3 in flight, straight up while holding **up** and diagonally while holding up and a side), ability **Shift/L** (Gigi: dash, once per jump in the air; it's an attack too, hitting what she dashes through; Evie: slide, low and under gaps; Lucy: hold in mid-air to swing on her rope from a glowing grapple point (it glows brighter and pulses when she can catch it, and until she first grapples a hint at the bottom of the screen names the button), left/right to pump, let go to fly off; Magic Cliffs has five points, starting with a practice one over the safe ground at the start. Lucy's double jump is a second jump press in mid-air, and attacking after it smashes down), gadget **I/C** (uses what the active sister has picked up, e.g. the cannon arm in the Magic Cliffs cave), swap sister **E/O** (next) and **Q/U** (previous), pause **Esc/Enter**; in menus, **W/S** or **up/down** move and jump chooses. Controller (the first one connected works alongside the keyboard, and is picked up when plugged in mid-game): left stick or D-pad move, A jump, X attack, B ability, Y gadget, RB/LB swap, Start pause (Xbox names; the same positions on other pads).
 
