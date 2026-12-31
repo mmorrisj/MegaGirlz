@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oabn7fhaehxr"
-path="res://.godot/imported/throw_up.png-cffe9886f6bddf7cff4030ca5d184b57.ctex"
+uid="uid://bebwyjfsq5ycv"
+path="res://.godot/imported/star_throw.png-4f25faf4d709967e6d7fb8333dc218ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/gigi/body/throw_up.png"
-dest_files=["res://.godot/imported/throw_up.png-cffe9886f6bddf7cff4030ca5d184b57.ctex"]
+source_file="res://assets/characters/sister_base/robot_glow/star_throw.png"
+dest_files=["res://.godot/imported/star_throw.png-4f25faf4d709967e6d7fb8333dc218ba.ctex"]
 
 [params]
 

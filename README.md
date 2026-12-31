@@ -77,7 +77,7 @@ Purchased assets are **not** redistributable. Before committing any art or audio
 
 ## Sister sprites
 
-All the sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash and rising_slash (Gigi), slide, throw, throw_up and throw_diagonal (Evie), rope_throw and swing (Lucy), and air_slash (Gigi and Lucy), whose blade follows the trail that `SlashArc` draws. `smash` reuses frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
+All the sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash and rising_slash (Gigi), slide and star_throw (Evie: three releases, then the twirl they share), rope_throw and swing (Lucy), and air_slash (Gigi and Lucy), whose blade follows the trail that `SlashArc` draws. `smash` reuses frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
 
 | Layer | Used by | What it holds |
 |---|---|---|

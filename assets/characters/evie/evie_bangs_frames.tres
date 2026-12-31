@@ -8,14 +8,40 @@
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/jump.png" id="6_tvf6g"]
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/dash.png" id="pose_dash"]
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/slide.png" id="pose_slide"]
-[ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/throw.png" id="pose_throw"]
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/swing.png" id="pose_swing"]
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/rope_throw.png" id="pose_rope_throw"]
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/air_slash.png" id="pose_air_slash"]
-[ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/throw_diagonal.png" id="pose_throw_diagonal"]
-[ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/throw_up.png" id="pose_throw_up"]
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/rising_slash.png" id="pose_rising_slash"]
 [ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/cannon_fire.png" id="pose_cannon_fire"]
+[ext_resource type="Texture2D" path="res://assets/characters/evie/bangs/star_throw.png" id="pose_star_throw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_throw_0"]
+atlas = ExtResource("pose_star_throw")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_throw_1"]
+atlas = ExtResource("pose_star_throw")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_throw_2"]
+atlas = ExtResource("pose_star_throw")
+region = Rect2(256, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_throw_3"]
+atlas = ExtResource("pose_star_throw")
+region = Rect2(384, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_throw_4"]
+atlas = ExtResource("pose_star_throw")
+region = Rect2(512, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_throw_5"]
+atlas = ExtResource("pose_star_throw")
+region = Rect2(640, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_star_throw_6"]
+atlas = ExtResource("pose_star_throw")
+region = Rect2(768, 0, 128, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xwit0"]
 atlas = ExtResource("1_8jpwn")
@@ -145,18 +171,6 @@ region = Rect2(0, 0, 128, 96)
 atlas = ExtResource("pose_slide")
 region = Rect2(128, 0, 128, 96)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_throw_0"]
-atlas = ExtResource("pose_throw")
-region = Rect2(0, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_throw_1"]
-atlas = ExtResource("pose_throw")
-region = Rect2(128, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_throw_2"]
-atlas = ExtResource("pose_throw")
-region = Rect2(256, 0, 128, 96)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_swing_0"]
 atlas = ExtResource("pose_swing")
 region = Rect2(0, 0, 128, 96)
@@ -179,22 +193,6 @@ region = Rect2(0, 0, 128, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rising_slash_1"]
 atlas = ExtResource("pose_rising_slash")
-region = Rect2(128, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_throw_up_0"]
-atlas = ExtResource("pose_throw_up")
-region = Rect2(0, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_throw_up_1"]
-atlas = ExtResource("pose_throw_up")
-region = Rect2(128, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_throw_diagonal_0"]
-atlas = ExtResource("pose_throw_diagonal")
-region = Rect2(0, 0, 128, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_throw_diagonal_1"]
-atlas = ExtResource("pose_throw_diagonal")
 region = Rect2(128, 0, 128, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_air_slash_0"]
@@ -379,17 +377,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_throw_0")
+"texture": SubResource("AtlasTexture_star_throw_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_throw_1")
+"texture": SubResource("AtlasTexture_star_throw_3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_throw_2")
+"texture": SubResource("AtlasTexture_star_throw_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_star_throw_5")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_star_throw_6")
 }],
-"loop": 0,
+"loop": false,
 "name": &"throw",
-"speed": 15.0
+"speed": 16.667
 }, {
 "frames": [{
 "duration": 1.0,
@@ -426,25 +430,43 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_throw_up_0")
+"texture": SubResource("AtlasTexture_star_throw_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_throw_up_1")
+"texture": SubResource("AtlasTexture_star_throw_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_star_throw_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_star_throw_5")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_star_throw_6")
 }],
-"loop": 0,
+"loop": false,
 "name": &"throw_up",
-"speed": 10.0
+"speed": 16.667
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_throw_diagonal_0")
+"texture": SubResource("AtlasTexture_star_throw_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_throw_diagonal_1")
+"texture": SubResource("AtlasTexture_star_throw_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_star_throw_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_star_throw_5")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_star_throw_6")
 }],
-"loop": 0,
+"loop": false,
 "name": &"throw_diagonal",
-"speed": 10.0
+"speed": 16.667
 }, {
 "frames": [{
 "duration": 1.0,

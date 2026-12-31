@@ -9,7 +9,9 @@
 
 # A sheet exports every animation tag unless it lists the ones it needs in
 # "tags", or names the ones to leave out in "skip_tags" ("silence" is Hush's own
-# pose; the glows and the cannon arm are drawn over her in it).
+# pose; the glows and the cannon arm are drawn over her in it). "star_throw" is
+# Evie's: the level, diagonal and upward release, then the four poses of the twirl
+# that follows. No sheet uses the older "throw", "throw_up" and "throw_diagonal".
 
 source = "sisters.aseprite"
 
@@ -17,25 +19,25 @@ source = "sisters.aseprite"
 name = "Original pack look (the default sprite)"
 dir = "sister_base"
 layers = ["body", "base hair", "base braid", "sword"]
-skip_tags = ["silence"]
+skip_tags = ["silence", "star_throw", "throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Lucy"
 dir = "lucy/body"
 layers = ["body", "sword", "lucy"]
-skip_tags = ["silence"]
+skip_tags = ["silence", "star_throw", "throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Gigi"
 dir = "gigi/body"
 layers = ["body", "sword", "gigi"]
-skip_tags = ["silence"]
+skip_tags = ["silence", "star_throw", "throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Evie"
 dir = "evie/body"
 layers = ["body", "base hair", "base braid", "evie"]
-skip_tags = ["silence"]
+skip_tags = ["silence", "throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Evie without her front braid (the title screen draws it in the wind)"
@@ -47,29 +49,34 @@ tags = ["idle"]
 name = "Hush, once she joins the team (the boss has her own file)"
 dir = "hush/body"
 layers = ["hush back", "body", "sword", "hush"]
+skip_tags = ["star_throw", "throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Evie's bangs (drawn over her body by a SpriteOverlay)"
 dir = "evie/bangs"
 layers = ["evie bangs"]
-skip_tags = ["silence"]
+skip_tags = ["silence", "throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Sword slash glow (emissive overlay)"
 dir = "sister_base/slash_glow"
 layers = ["slash glow"]
+skip_tags = ["throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Robot glow: visor and chest core (emissive overlay, tinted per sister)"
 dir = "sister_base/robot_glow"
 layers = ["robot glow"]
+skip_tags = ["throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Cannon arm (gadget, drawn over any sister by a SpriteOverlay)"
 dir = "gadgets/cannon_arm/steel"
 layers = ["cannon arm"]
+skip_tags = ["throw", "throw_up", "throw_diagonal"]
 
 [[sheet]]
 name = "Cannon arm glow (emissive overlay, tinted per sister)"
 dir = "gadgets/cannon_arm/glow"
 layers = ["cannon arm glow"]
+skip_tags = ["throw", "throw_up", "throw_diagonal"]

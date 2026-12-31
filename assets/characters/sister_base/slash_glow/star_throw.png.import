@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqkmjoclgpbwq"
-path="res://.godot/imported/throw_diagonal.png-8af50904fbad379963da826237361007.ctex"
+uid="uid://bnrbhvqjtftih"
+path="res://.godot/imported/star_throw.png-4b5db868b7fec36d8268728354eec9c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/gigi/body/throw_diagonal.png"
-dest_files=["res://.godot/imported/throw_diagonal.png-8af50904fbad379963da826237361007.ctex"]
+source_file="res://assets/characters/sister_base/slash_glow/star_throw.png"
+dest_files=["res://.godot/imported/star_throw.png-4b5db868b7fec36d8268728354eec9c4.ctex"]
 
 [params]
 

@@ -123,3 +123,70 @@ func test_angled_throws_share_the_limit_of_three(ctx: TestContext) -> void:
 	ctx.press_key(KEY_W)
 	await ctx.tap_key(KEY_J)
 	ctx.check(_stars(room).size() == 1, "An angled star should count toward the limit, got %d" % _stars(room).size())
+
+
+func test_she_twirls_on_after_the_star_has_left(ctx: TestContext) -> void:
+	for upward in [false, true]:
+		var room: Node = ctx.load_room()
+		var evie: Sister = await _swap_to_evie(ctx, room)
+		if upward:
+			ctx.press_key(KEY_W)
+		await ctx.tap_key(KEY_X)
+		ctx.check(_stars(room).size() == 1, "The star should leave at once")
+		var pose: StringName = &"throw_up" if upward else &"throw"
+		var last_frame: int = 0
+		var pose_ticks: int = 0
+		var attack_ticks: int = 0
+		for i in 40:
+			await ctx.physics_frames(1)
+			if evie.is_attacking():
+				attack_ticks += 1
+			if evie.get_sprite().animation == pose:
+				pose_ticks += 1
+				last_frame = maxi(last_frame, evie.get_sprite().frame)
+		if upward:
+			ctx.release_key(KEY_W)
+		ctx.check(attack_ticks <= 13, "She should be free to throw again as soon as before (%d ticks)" % attack_ticks)
+		ctx.check(last_frame == 4 and pose_ticks > 15 and pose_ticks < 25, "%s should play to its end in a third of a second (frame %d, %d ticks)" % [pose, last_frame, pose_ticks])
+		ctx.check(evie.get_sprite().animation == &"idle", "and she should stand again after it")
+
+
+func test_whatever_she_does_next_cuts_the_twirl_short(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	var evie: Sister = await _swap_to_evie(ctx, room)
+	var sprite: AnimatedSprite2D = evie.get_sprite()
+	await ctx.tap_key(KEY_X)
+	await ctx.physics_frames(12)
+	ctx.check(sprite.animation == &"throw" and sprite.frame >= 3, "She should be turning (frame %d)" % sprite.frame)
+	await ctx.tap_key(KEY_X)
+	ctx.check(_stars(room).size() == 2 and sprite.frame == 0, "Another throw should start over at once")
+	await ctx.physics_frames(12)
+	ctx.press_key(KEY_A)
+	await ctx.physics_frames(2)
+	ctx.check(sprite.animation == &"run", "Running should end it, or she would slide along on one toe (%s)" % sprite.animation)
+	ctx.release_key(KEY_A)
+	await ctx.physics_frames(30)
+	await ctx.tap_key(KEY_X)
+	await ctx.physics_frames(12)
+	await ctx.tap_key(KEY_E)
+	await ctx.physics_frames(20)
+	await ctx.tap_key(KEY_Q)
+	await ctx.physics_frames(2)
+	ctx.check((room.get_node("Party") as Party).get_active() == evie and sprite.animation == &"idle", "Swapped back in she should not finish an old spin (%s)" % sprite.animation)
+
+
+func test_everything_drawn_over_her_follows_the_twirl(ctx: TestContext) -> void:
+	var room: Node = ctx.load_room()
+	var evie: Sister = await _swap_to_evie(ctx, room)
+	var overlays: Array[SpriteFrames] = [
+		load("res://assets/characters/gadgets/cannon_arm/steel_frames.tres"),
+		load("res://assets/characters/gadgets/cannon_arm/glow_frames.tres"),
+		evie.hairstyle_frames,
+		(evie.get_node("SquashPivot/Visual/RobotGlow") as AnimatedSprite2D).sprite_frames,
+	]
+	var body: SpriteFrames = evie.get_sprite().sprite_frames
+	for pose: StringName in [&"throw", &"throw_up", &"throw_diagonal"]:
+		for frames in overlays:
+			ctx.check(frames.get_frame_count(pose) == body.get_frame_count(pose), "%s should have as many frames in %s" % [pose, frames.resource_path])
+			for i in body.get_frame_count(pose):
+				ctx.check((frames.get_frame_texture(pose, i) as AtlasTexture).region == (body.get_frame_texture(pose, i) as AtlasTexture).region, "%s frame %d should show the same pose in %s" % [pose, i, frames.resource_path])

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca3eo013vs1v"
-path="res://.godot/imported/throw_diagonal.png-3eba293f609c71a9d8e7e9d44174280d.ctex"
+uid="uid://da4pm3m3aj1i7"
+path="res://.godot/imported/star_throw.png-245af97cc6197f4bf445d2d9f25d5186.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/gadgets/cannon_arm/steel/throw_diagonal.png"
-dest_files=["res://.godot/imported/throw_diagonal.png-3eba293f609c71a9d8e7e9d44174280d.ctex"]
+source_file="res://assets/characters/evie/body/star_throw.png"
+dest_files=["res://.godot/imported/star_throw.png-245af97cc6197f4bf445d2d9f25d5186.ctex"]
 
 [params]
 
