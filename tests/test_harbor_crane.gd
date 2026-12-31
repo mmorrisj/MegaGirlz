@@ -31,7 +31,7 @@ func _until(ctx: TestContext, crane: HarborCrane, state: HarborCrane.State, fram
 
 
 func test_walking_in_starts_the_fight_and_seals_the_room(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3140.0)
+	var setup: Array = await _at(ctx, 4100.0)
 	var gigi: Sister = setup[1]
 	var crane: HarborCrane = setup[2]
 	var arena: BossArena = setup[3]
@@ -50,18 +50,18 @@ func test_walking_in_starts_the_fight_and_seals_the_room(ctx: TestContext) -> vo
 	var room: CameraRoom = setup[0].get_node("RoomCamera/CraneArena")
 	ctx.check(room.camera_right - room.camera_left == 480, "The fight should be one fixed screen")
 	await ctx.tap_key(KEY_A, 60)
-	ctx.check(gigi.global_position.x > 3168.0, "The left gate should hold her in")
+	ctx.check(gigi.global_position.x > 4128.0, "The left gate should hold her in")
 	await ctx.tap_key(KEY_D, 200)
-	ctx.check(gigi.global_position.x < 3552.0 and not setup[0].get_node("StageDoor").is_used, "The right gate should keep her from the door")
+	ctx.check(gigi.global_position.x < 4512.0 and not setup[0].get_node("StageDoor").is_used, "The right gate should keep her from the door")
 
 
 func test_it_warns_then_slams_where_it_stopped(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3290.0)
+	var setup: Array = await _at(ctx, 4250.0)
 	var crane: HarborCrane = setup[2]
 	crane.start_fight()
 	ctx.check(await _until(ctx, crane, HarborCrane.State.WARN), "It should warn")
 	var x: float = crane.global_position.x
-	ctx.check(absf(x - 3290.0) < 6.0, "It should stop above her (at %.0f)" % x)
+	ctx.check(absf(x - 4250.0) < 6.0, "It should stop above her (at %.0f)" % x)
 	ctx.check(crane.get_node("Visual/Beam").visible, "A beam should show where it will land")
 	ctx.check(not crane.get_node("Claw/Hitbox").monitoring, "The warning itself should not hurt")
 	var frames: int = 0
@@ -78,7 +78,7 @@ func test_it_warns_then_slams_where_it_stopped(ctx: TestContext) -> void:
 
 func test_the_slam_hurts_but_running_clear_works(ctx: TestContext) -> void:
 	for runs in [false, true]:
-		var setup: Array = await _at(ctx, 3290.0, 0, true)
+		var setup: Array = await _at(ctx, 4250.0, 0, true)
 		var gigi: Sister = setup[1]
 		var crane: HarborCrane = setup[2]
 		crane.start_fight()
@@ -95,7 +95,7 @@ func test_the_slam_hurts_but_running_clear_works(ctx: TestContext) -> void:
 
 func test_it_fetches_a_container_and_drops_it_on_her(ctx: TestContext) -> void:
 	for runs in [false, true]:
-		var setup: Array = await _at(ctx, 3290.0, 0, true)
+		var setup: Array = await _at(ctx, 4250.0, 0, true)
 		var gigi: Sister = setup[1]
 		var crane: HarborCrane = setup[2]
 		var landed: Array[int] = [0]
@@ -103,7 +103,7 @@ func test_it_fetches_a_container_and_drops_it_on_her(ctx: TestContext) -> void:
 		crane.start_fight()
 		crane._fetch()
 		ctx.check(await _until(ctx, crane, HarborCrane.State.CARRY), "It should come back with a container")
-		ctx.check(absf(crane.global_position.x - 3392.0) > 240.0 + 24.0, "picked up out of sight (at %.0f)" % crane.global_position.x)
+		ctx.check(absf(crane.global_position.x - 4352.0) > 240.0 + 24.0, "picked up out of sight (at %.0f)" % crane.global_position.x)
 		ctx.check(crane.get_node("Visual/Beam").visible, "with a beam under it")
 		ctx.check(await _until(ctx, crane, HarborCrane.State.DROP_WARN), "It should stop above her")
 		ctx.check(absf(crane.global_position.x - gigi.global_position.x) < 6.0, "right above her")
@@ -123,7 +123,7 @@ func test_it_fetches_a_container_and_drops_it_on_her(ctx: TestContext) -> void:
 
 func test_it_alternates_and_gets_angry_at_half_health(ctx: TestContext) -> void:
 	for angry in [false, true]:
-		var setup: Array = await _at(ctx, 3290.0)
+		var setup: Array = await _at(ctx, 4250.0)
 		var crane: HarborCrane = setup[2]
 		var log: Array[String] = []
 		crane.slammed.connect(func() -> void: log.append("slam"))
@@ -143,7 +143,7 @@ func test_it_alternates_and_gets_angry_at_half_health(ctx: TestContext) -> void:
 
 ## The claw stuck in the deck for a long time, right of the sister.
 func _stuck(ctx: TestContext, swaps: int, gap: float) -> Array:
-	var setup: Array = await _at(ctx, 3360.0 - gap, swaps)
+	var setup: Array = await _at(ctx, 4320.0 - gap, swaps)
 	var crane: HarborCrane = setup[2]
 	crane.start_fight()
 	crane._slam()
@@ -197,14 +197,14 @@ func test_lucy_smash_shakes_the_stuck_claw_loose(ctx: TestContext) -> void:
 
 
 func test_evie_star_makes_it_drop_the_container_early(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3320.0, 1)
+	var setup: Array = await _at(ctx, 4280.0, 1)
 	var crane: HarborCrane = setup[2]
 	var health: HealthComponent = crane.get_health()
 	crane.start_fight()
 	crane._fetch()
 	await _until(ctx, crane, HarborCrane.State.CARRY)
 	crane.carry_speed = 0.0
-	crane.global_position.x = 3320.0 + 50.0
+	crane.global_position.x = 4280.0 + 50.0
 	await ctx.tap_key(KEY_D)
 	ctx.press_key(KEY_W)
 	ctx.press_key(KEY_D)
@@ -222,7 +222,7 @@ func test_evie_star_makes_it_drop_the_container_early(ctx: TestContext) -> void:
 
 func test_lucy_can_catch_both_gantry_points(ctx: TestContext) -> void:
 	for name in ["GrapplePointGantryLeft", "GrapplePointGantryRight"]:
-		var x: float = 3240.0 if name.ends_with("Left") else 3416.0
+		var x: float = 4200.0 if name.ends_with("Left") else 4376.0
 		var setup: Array = await _at(ctx, x, 2)
 		var grapple: GrappleAbility = setup[1].get_node("Grapple")
 		await ctx.tap_key(KEY_D)
@@ -236,7 +236,7 @@ func test_lucy_can_catch_both_gantry_points(ctx: TestContext) -> void:
 
 
 func test_beating_it_opens_the_way_to_the_door(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3260.0)
+	var setup: Array = await _at(ctx, 4220.0)
 	var level: Node = setup[0]
 	var crane: HarborCrane = setup[2]
 	var arena: BossArena = setup[3]
@@ -255,13 +255,13 @@ func test_beating_it_opens_the_way_to_the_door(ctx: TestContext) -> void:
 
 
 func test_team_wipe_resets_the_fight(ctx: TestContext) -> void:
-	var setup: Array = await _at(ctx, 3096.0)
+	var setup: Array = await _at(ctx, 4056.0)
 	var level: Node = setup[0]
 	var gigi: Sister = setup[1]
 	var crane: HarborCrane = setup[2]
 	var arena: BossArena = setup[3]
 	var home: Vector2 = crane.global_position
-	gigi.global_position.x = 3224.0
+	gigi.global_position.x = 4184.0
 	await ctx.physics_frames(5)
 	ctx.check(arena.state == BossArena.State.FIGHTING, "The fight should be on")
 	crane.get_health().take_damage(5)
@@ -270,6 +270,6 @@ func test_team_wipe_resets_the_fight(ctx: TestContext) -> void:
 	(level.get_node("Party") as Party).respawn_team()
 	await ctx.physics_frames(5)
 	ctx.check(arena.state == BossArena.State.WAITING and not arena.get_node("LeftGate").is_closed(), "A wipe should reopen the room")
-	ctx.check(absf(gigi.global_position.x - 3096.0) < 10.0, "The team should be back at the pier's checkpoint")
+	ctx.check(absf(gigi.global_position.x - 4056.0) < 10.0, "The team should be back at the pier's checkpoint")
 	ctx.check(crane.state == HarborCrane.State.DORMANT and crane.global_position == home, "The crane should be back asleep where it started")
 	ctx.check(crane.get_health().health == crane.get_health().max_health and not is_instance_valid(crane.get_container()), "at full health, without its container")

@@ -44,6 +44,14 @@ func get_stream() -> AudioStreamWAV:
 	return _stream
 
 
+## The same sound over and over, for something that keeps running.
+func get_loop() -> AudioStreamWAV:
+	var loop: AudioStreamWAV = get_stream().duplicate()
+	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	loop.loop_end = loop.data.size() / 2
+	return loop
+
+
 func synthesize() -> AudioStreamWAV:
 	var count: int = maxi(int(duration * MIX_RATE), 1)
 	var data := PackedByteArray()

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/props/cargo_press.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
 [ext_resource type="Resource" path="res://assets/audio/sfx/container_land.tres" id="crunch"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/press_thud.tres" id="thud"]
 
 [node name="CargoPress" type="Node2D"]
 texture_repeat = 2
@@ -12,4 +13,10 @@ script = ExtResource("script")
 script = ExtResource("sfx_player")
 recipe = ExtResource("crunch")
 
+[node name="ThudSound" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("thud")
+pitch_jitter = 0.0
+
+[connection signal="struck" from="." to="ThudSound" method="play"]
 [connection signal="caught" from="." to="CaughtSound" method="play"]

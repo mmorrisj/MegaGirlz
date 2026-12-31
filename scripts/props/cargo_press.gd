@@ -6,6 +6,8 @@ extends Node2D
 
 ## The active sister is under it.
 signal caught
+## It hits the belt while she is in its room.
+signal struck
 
 const PICTURE: Texture2D = preload("res://assets/props/cargo_hall/press.png")
 
@@ -28,8 +30,20 @@ func has(sister: Sister) -> bool:
 	return at.x < size.x and at.x > -16.0 and at.y < 0.0 and at.y > -size.y
 
 
+## Stops for good, and catches nobody any more.
+func stand_still() -> void:
+	set_physics_process(false)
+
+
+func _is_heard() -> bool:
+	return party.get_active().global_position.x > global_position.x and party.get_active().global_position.x < global_position.x + 480.0
+
+
 func _physics_process(delta: float) -> void:
+	var strokes: int = int(_time / stroke_time + 0.5)
 	_time += delta
+	if int(_time / stroke_time + 0.5) > strokes and _is_heard():
+		struck.emit()
 	var depth: int = int((0.5 - 0.5 * cos(_time * TAU / stroke_time)) * (size.y - PICTURE.get_height()))
 	if depth != _drawn:
 		_drawn = depth

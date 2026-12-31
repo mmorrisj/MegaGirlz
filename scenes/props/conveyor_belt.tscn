@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/props/conveyor_belt.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/belt_turn.tres" id="chime"]
 
 [node name="ConveyorBelt" type="StaticBody2D"]
 texture_repeat = 2
@@ -12,3 +14,11 @@ script = ExtResource("script")
 
 [node name="Stoppable" type="Node" parent="."]
 script = ExtResource("stoppable")
+
+[node name="TurnSound" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("chime")
+pitch_jitter = 0.0
+
+[connection signal="turned" from="." to="TurnSound" method="play"]
+[connection signal="warned" from="." to="TurnSound" method="play"]
