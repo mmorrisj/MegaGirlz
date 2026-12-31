@@ -3,35 +3,74 @@
 [ext_resource type="PackedScene" path="res://scenes/props/flying_truck.tscn" id="truck"]
 [ext_resource type="PackedScene" path="res://scenes/props/flying_car.tscn" id="car"]
 [ext_resource type="PackedScene" path="res://scenes/props/cargo_drone.tscn" id="drone"]
+[ext_resource type="PackedScene" path="res://scenes/props/drone_crane.tscn" id="crane"]
+[ext_resource type="PackedScene" path="res://scenes/props/energy_barrier.tscn" id="barrier"]
+[ext_resource type="PackedScene" path="res://scenes/props/health_pickup.tscn" id="heart"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="label"]
+[ext_resource type="PackedScene" path="res://scenes/props/star_switch.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://scenes/props/neon_sign.tscn" id="sign"]
 
 [node name="SkyRunLeg2" type="Node2D"]
 
 [node name="CargoDrone1" parent="." instance=ExtResource("drone")]
 position = Vector2(4595, -376)
 
-[node name="CargoDrone2" parent="." instance=ExtResource("drone")]
-position = Vector2(4705, -388)
-phase = 0.5
+[node name="Heart" parent="." instance=ExtResource("heart")]
+position = Vector2(4655, -476)
 
 [node name="FlyingCar1" parent="." instance=ExtResource("car")]
-position = Vector2(4806, -384)
+position = Vector2(4715, -384)
 phase = 0.1
 
-[node name="FlyingTruck1" parent="." instance=ExtResource("truck")]
-position = Vector2(4988, -352)
-phase = 0.6
+[node name="Sign1" parent="." instance=ExtResource("sign")]
+position = Vector2(4845, -388)
+text = "SKY"
+waits_for_switch = true
 
-[node name="CargoDrone3" parent="." instance=ExtResource("drone")]
-position = Vector2(5175, -376)
-phase = 0.25
+[node name="Sign2" parent="." instance=ExtResource("sign")]
+position = Vector2(4950, -380)
+text = "WAY"
+waits_for_switch = true
 
-[node name="CargoDrone4" parent="." instance=ExtResource("drone")]
-position = Vector2(5285, -388)
-phase = 0.75
+[node name="Switch" parent="." node_paths=PackedStringArray("signs") instance=ExtResource("switch")]
+position = Vector2(4757, -498)
+signs = [NodePath("../Sign1"), NodePath("../Sign2")]
+size = Vector2(64, 40)
+
+[node name="MarkEvie" type="Node2D" parent="."]
+position = Vector2(4757, -530)
+script = ExtResource("label")
+text = "EVIE"
+pixel_scale = 1
+color = Color(2.1, 0.7, 1.7, 1)
 
 [node name="FlyingCar2" parent="." instance=ExtResource("car")]
-position = Vector2(5386, -392)
+position = Vector2(5097, -388)
 phase = 0.4
 
-[node name="FlyingTruck2" parent="." instance=ExtResource("truck")]
-position = Vector2(5574, -360)
+[node name="MarkLucy" type="Node2D" parent="."]
+position = Vector2(5124, -454)
+script = ExtResource("label")
+text = "LUCY"
+pixel_scale = 1
+color = Color(1.6, 0.8, 0.1, 1)
+
+[node name="Crane1" parent="." instance=ExtResource("crane")]
+position = Vector2(5234, -528)
+
+[node name="Crane2" parent="." instance=ExtResource("crane")]
+position = Vector2(5362, -532)
+
+[node name="FlyingTruck1" parent="." instance=ExtResource("truck")]
+position = Vector2(5572, -346)
+
+[node name="Barrier" parent="FlyingTruck1" instance=ExtResource("barrier")]
+position = Vector2(40, 0)
+height = 300.0
+
+[node name="MarkGigi" type="Node2D" parent="FlyingTruck1"]
+position = Vector2(16, -64)
+script = ExtResource("label")
+text = "GIGI"
+pixel_scale = 1
+color = Color(0.4, 1.8, 2, 1)

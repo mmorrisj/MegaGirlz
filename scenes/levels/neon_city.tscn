@@ -49,6 +49,11 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/sky_run_leg_2.tscn" id="leg_2"]
 [ext_resource type="PackedScene" path="res://scenes/props/repair_post.tscn" id="repair_post"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="pixel_label"]
+[ext_resource type="Script" path="res://scripts/levels/sky_traffic.gd" id="sky_traffic"]
+[ext_resource type="Texture2D" path="res://assets/props/neon_city/vehicles/bike_red.png" id="bike_red"]
+[ext_resource type="Texture2D" path="res://assets/props/neon_city/vehicles/bike_yellow.png" id="bike_yellow"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/engine_pass.tres" id="sfx_engine"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/edge_warn.tres" id="sfx_edge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_trigger"]
 size = Vector2(16, 280)
@@ -114,6 +119,26 @@ repeat_times = 3
 position = Vector2(0, 28)
 texture = ExtResource("near_buildings")
 centered = false
+
+[node name="SkyTraffic" type="Node2D" parent="." node_paths=PackedStringArray("layers")]
+script = ExtResource("sky_traffic")
+layers = [NodePath("../Background/Skyline"), NodePath("../Background/Buildings")]
+layer_speeds = Array[float]([35.0, 130.0])
+
+[node name="BikeRed" type="Sprite2D" parent="SkyTraffic"]
+modulate = Color(0.26, 0.26, 0.4, 1)
+position = Vector2(0, -500)
+texture = ExtResource("bike_red")
+
+[node name="BikeYellow" type="Sprite2D" parent="SkyTraffic"]
+modulate = Color(0.26, 0.26, 0.4, 1)
+position = Vector2(0, -462)
+texture = ExtResource("bike_yellow")
+
+[node name="Engine" type="Node" parent="SkyTraffic"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_engine")
+volume_db = -4.0
 
 [node name="Decor" type="TileMapLayer" parent="."]
 modulate = Color(0.55, 0.55, 0.62, 1)
@@ -408,6 +433,10 @@ color = Color(0.5, 2, 2, 1)
 [node name="RunSign" type="CanvasLayer" parent="SkyRun1"]
 visible = false
 
+[node name="Alarm" type="Node" parent="SkyRun1"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_edge")
+
 [node name="Label" type="Node2D" parent="SkyRun1/RunSign"]
 position = Vector2(240, 60)
 script = ExtResource("pixel_label")
@@ -448,6 +477,10 @@ color = Color(0.5, 2, 2, 1)
 
 [node name="RunSign" type="CanvasLayer" parent="SkyRun2"]
 visible = false
+
+[node name="Alarm" type="Node" parent="SkyRun2"]
+script = ExtResource("sfx")
+recipe = ExtResource("sfx_edge")
 
 [node name="Label" type="Node2D" parent="SkyRun2/RunSign"]
 position = Vector2(240, 60)
@@ -626,3 +659,10 @@ song = ExtResource("song")
 
 [connection signal="cleared" from="." to="ClearSound" method="play"]
 [connection signal="fight_started" from="BossArena" to="BossArena/GateSound" method="play"]
+[connection signal="started" from="SkyRun1" to="SkyTraffic" method="start"]
+[connection signal="stopped" from="SkyRun1" to="SkyTraffic" method="stop"]
+[connection signal="warned" from="SkyRun1" to="SkyRun1/Alarm" method="play"]
+[connection signal="started" from="SkyRun2" to="SkyTraffic" method="start"]
+[connection signal="stopped" from="SkyRun2" to="SkyTraffic" method="stop"]
+[connection signal="warned" from="SkyRun2" to="SkyRun2/Alarm" method="play"]
+[connection signal="passed" from="SkyTraffic" to="SkyTraffic/Engine" method="play"]

@@ -1,6 +1,6 @@
 # The sky run: Neon City's timed part
 
-Status: approved; step 1 (the run itself) is built. The maintainer's idea: "the time pressure components of the
+Status: approved and built. The maintainer's idea: "the time pressure components of the
 game are the most compelling, and think every stage should have some sort of
 obstacle, one that has you working in the sky and cant fall while the screen
 pans left to right". Everything else here is a proposal.
@@ -149,6 +149,13 @@ about 14. The sisters' places will take time, so step 2 sets the speed again.
 A full jump lands on the next drone, not past it: they are narrow, so they
 stand about 60 px apart. Lucy's old heart is gone until step 2 brings it back.
 The bikes, the faster buildings and the new sounds come in step 2 as well.
+
+As built, step 2: the speed stayed at 90. A run without a mistake takes about 9 s
+a leg, the screen about 14, so a player has some 5 s to think and swap. Leg 2 has
+two drones and a truck fewer than in step 1; the signs and the second gap took
+their place. The switch is big enough to hit from anywhere on the car, straight up
+or at an angle. The swings work wherever she lets go past a crane, and her second
+jump is spare. Lucy's heart needs that jump; the one in leg 2 is a full jump high.
 
 ## Left to the builder
 

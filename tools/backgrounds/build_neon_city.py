@@ -10,7 +10,7 @@ bottom to fill the screen. Don't edit those two by hand; change this script
 and run it again. The sunrise sky and the sun, for the ending, are made here too.
 So are the vehicles of the sky run, assets/props/neon_city/vehicles/: the pack's,
 turned to fly right, without their writing, under a flat rack to stand on. The
-rack is each picture's top row.
+rack is each picture's top row. The bikes only pass by, so they have no rack.
 """
 
 import sys
@@ -137,15 +137,32 @@ WRITING = {
     ],
     "police": [((61, 41, 82, 48), (59, 44))],
     "drone": [],
+    "bike_red": [((6, 48, 15, 55), (16, 47)), ((35, 16, 48, 29), (33, 22))],
+    "bike_yellow": [],
 }
+BIKES = ("bike_red", "bike_yellow")
 
 
-def build_vehicle(name: str) -> Image:
+def without_writing(name: str) -> Image:
     pack = decode_png((VEHICLES / f"pack_{name}.png").read_bytes())
     for (left, top, right, bottom), spot in WRITING[name]:
         for y in range(top, bottom):
             for x in range(left, right):
                 pack.set(x, y, pack.get(*spot))
+    return pack
+
+
+def build_bike(name: str) -> Image:
+    pack = without_writing(name)
+    out = Image.blank(pack.width, pack.height)
+    for y in range(pack.height):
+        for x in range(pack.width):
+            out.set(pack.width - 1 - x, y, pack.get(x, y))
+    return out
+
+
+def build_vehicle(name: str) -> Image:
+    pack = without_writing(name)
     first, last, top = RACKS[name]
     out = Image.blank(pack.width, pack.height - top)
     for y in range(out.height):
@@ -172,6 +189,7 @@ def main() -> None:
         SKY / "sky_sunrise.png": build_sunrise(sky),
         SKY / "sun.png": build_sun(),
         **{VEHICLES / f"{name}.png": build_vehicle(name) for name in RACKS},
+        **{VEHICLES / f"{name}.png": build_bike(name) for name in BIKES},
     }
     for path, image in pictures.items():
         path.write_bytes(encode_png(image))
