@@ -294,3 +294,15 @@ func test_evie_slides_under_the_shelf(ctx: TestContext) -> void:
 		ctx.check(pilot.who().global_position.x > AvalanchePilot.column(20.5), "%s should get past the shelf (at %s)" % [pilot.who().name, pilot.who().global_position])
 		await ctx.reset()
 	ctx.check(times[1] < times[0], "Evie's slide should be quicker than going over it (%d and %d frames)" % [times[1], times[0]])
+
+
+## Whoever jumps over the cracked floor finds no other way down on the left:
+## only the cracks lead on, to Evie's slab.
+func test_nobody_drops_past_the_second_slab(ctx: TestContext) -> void:
+	var pilot: AvalanchePilot = await _start(ctx)
+	for index in 3:
+		await _place(pilot, index, 9.0, 83.0)
+		ctx.press_key(KEY_A)
+		await ctx.physics_frames(120)
+		ctx.release_key(KEY_A)
+		ctx.check(pilot.who().global_position.y < 83.0 * 16.0, "%s should find no way down there (at %s)" % [pilot.who().name, pilot.who().global_position])

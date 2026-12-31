@@ -36,8 +36,9 @@ const CONTAINER_SCENE: PackedScene = preload("res://scenes/projectiles/crane_con
 const SHOCKWAVE_SCENE: PackedScene = preload("res://scenes/vfx/shockwave.tscn")
 
 @export_group("Rail")
-## How far from where it was placed it may stop, to each side.
-@export var rail_reach: float = 160.0
+## How far from where it was placed it may stop, to each side. Far enough that
+## the claw reaches a sister pressed against a gate.
+@export var rail_reach: float = 176.0
 ## How far it drives to be out of sight.
 @export var off_screen_reach: float = 300.0
 ## Distance from the cab down to the deck.

@@ -273,3 +273,67 @@ func test_team_wipe_resets_the_fight(ctx: TestContext) -> void:
 	ctx.check(absf(gigi.global_position.x - 4056.0) < 10.0, "The team should be back at the pier's checkpoint")
 	ctx.check(crane.state == HarborCrane.State.DORMANT and crane.global_position == home, "The crane should be back asleep where it started")
 	ctx.check(crane.get_health().health == crane.get_health().max_health and not is_instance_valid(crane.get_container()), "at full health, without its container")
+
+
+## In the arena, with the fight on and both gates shut.
+func _until_sealed(ctx: TestContext, swaps: int = 0, hurtable: bool = false) -> Array:
+	var setup: Array = await _at(ctx, 4184.0, swaps, hurtable)
+	var arena: BossArena = setup[3]
+	for i in 200:
+		if arena.state == BossArena.State.FIGHTING:
+			break
+		await ctx.physics_frames(1)
+	await ctx.physics_frames(2)
+	ctx.check(arena.get_node("LeftGate").is_closed() and arena.get_node("RightGate").is_closed(), "Setup: the gates should be shut")
+	return setup
+
+
+## Pressed against either gate she is still under the claw and the containers.
+func _check_corner_is_not_safe(ctx: TestContext, key: Key) -> void:
+	var setup: Array = await _until_sealed(ctx, 0, true)
+	var gigi: Sister = setup[1]
+	var crane: HarborCrane = setup[2]
+	ctx.press_key(key)
+	await ctx.physics_frames(170)
+	ctx.release_key(key)
+	var corner: Vector2 = gigi.global_position
+	var hits: Array[int] = [0]
+	gigi.get_health().damaged.connect(func(_amount: int, _left: int) -> void: hits[0] += 1)
+	for attack: Signal in [crane.container_landed, crane.slammed]:
+		gigi.get_health().restore()
+		gigi.global_position = corner
+		gigi.velocity = Vector2.ZERO
+		hits[0] = 0
+		var done: Array[bool] = [false]
+		var mark := func(_what: Variant = null) -> void: done[0] = true
+		attack.connect(mark)
+		for i in 900:
+			await ctx.physics_frames(1)
+			if done[0]:
+				break
+		await ctx.physics_frames(3)
+		ctx.check(done[0] and hits[0] == 1, "%s should hit her in the corner at %s (%d hits, crane at %.0f)" % [attack.get_name(), corner, hits[0], crane.global_position.x])
+
+
+func test_the_left_corner_is_not_safe(ctx: TestContext) -> void:
+	await _check_corner_is_not_safe(ctx, KEY_A)
+
+
+func test_the_right_corner_is_not_safe(ctx: TestContext) -> void:
+	await _check_corner_is_not_safe(ctx, KEY_D)
+
+
+## However high Lucy's rope throws her, the closed gates keep her in.
+func test_nobody_swings_over_the_gates(ctx: TestContext) -> void:
+	var setup: Array = await _until_sealed(ctx, 2)
+	var lucy: Sister = setup[1]
+	var arena: BossArena = setup[3]
+	var left: float = arena.get_node("LeftGate").global_position.x
+	var right: float = arena.get_node("RightGate").global_position.x
+	for side: int in [-1, 1]:
+		lucy.global_position = Vector2(left + 24.0 if side < 0 else right - 24.0, -40.0)
+		lucy.velocity = Vector2(side * 300.0, -200.0)
+		ctx.press_key(KEY_A if side < 0 else KEY_D)
+		await ctx.physics_frames(60)
+		ctx.release_key(KEY_A if side < 0 else KEY_D)
+		ctx.check(lucy.global_position.x > left and lucy.global_position.x < right, "The gate should stop her high up too (x %.0f)" % lucy.global_position.x)
