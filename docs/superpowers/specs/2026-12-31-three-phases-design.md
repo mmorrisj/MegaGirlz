@@ -1,6 +1,6 @@
 # Three phases: Hush, Dr. Vale, and the last robot
 
-Status: proposed 2026-12-31. Chosen by the maintainer: the three phases, Hush
+Status: approved 2026-12-31. Chosen by the maintainer: the three phases, Hush
 joining the team, her sacrifice with the full power of the Heart, Dr. Vale
 rebuilding her, all four on the roof in the credits, and that Hush is
 playable. Everything marked *(proposed)* is ours to change.
@@ -26,6 +26,10 @@ part, and gives the player someone to lose before the real ending.
 - Changes to the three first stages or The Heart, or playing as Hush in them.
 - Choices, several endings, voices, or online play.
 - Rocket pack and rocket board. They stay on hold (see the gadgets design).
+- Comic-like story scenes: more detailed pixel-art pictures that play out the
+  story panel by panel. The maintainer wants to consider these; they get a
+  design of their own later. Until then, story moments are written so that a
+  scene can take their place.
 
 ## What would make it a failure
 
