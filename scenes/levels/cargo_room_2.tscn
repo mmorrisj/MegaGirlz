@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" path="res://assets/props/cargo_hall/flap.png" id="flap"]
 [ext_resource type="PackedScene" path="res://scenes/levels/cargo_room_2_try.tscn" id="try"]
 
-[node name="CargoRoom2" type="Node2D" node_paths=PackedStringArray("press", "start")]
+[node name="CargoRoom2" type="Node2D" node_paths=PackedStringArray("press", "start", "belts")]
 script = ExtResource("room")
 press = NodePath("Press")
 start = NodePath("Start")
+belts = [NodePath("Belt")]
 obstacles = ExtResource("try")
 
 [node name="Hall" type="Sprite2D" parent="."]
@@ -39,4 +40,8 @@ size = Vector2(96, 16)
 
 [node name="WayOut" parent="." instance=ExtResource("steel")]
 position = Vector2(416, 192)
-size = Vector2(64, 64)
+size = Vector2(48, 64)
+
+[node name="Step" parent="." instance=ExtResource("steel")]
+position = Vector2(464, 160)
+size = Vector2(16, 96)

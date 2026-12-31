@@ -8,7 +8,7 @@ const EVIE: int = 1
 const LUCY: int = 2
 
 
-## The harbor with a sister standing at the start of room 1 or 2.
+## The harbor with a sister standing at the start of a room.
 func _enter(ctx: TestContext, number: int, who: int) -> CargoRoom:
 	var level: Node = ctx.load_room(LEVEL)
 	await ctx.physics_frames(10)
@@ -271,13 +271,16 @@ func test_the_rooms_lead_into_each_other_and_to_the_pier(ctx: TestContext) -> vo
 	ctx.release_key(KEY_D)
 	var second: CargoRoom = level.get_node("CargoRoom2")
 	ctx.check((second.get_node("RepairPost") as RepairPost).is_lit(), "The second room's post should light as she walks in (at %.0f)" % _x(second))
-	_party(room).get_active().global_position = second.global_position + Vector2(440, 170)
-	await ctx.physics_frames(5)
-	ctx.press_key(KEY_D)
-	await ctx.physics_frames(80)
-	ctx.release_key(KEY_D)
-	ctx.check((level.get_node("CheckpointPier") as Checkpoint).is_lit(), "and the pier's as she leaves the hall (at %.0f)" % _x(second))
-	ctx.check(level.get_node("RoomCamera").current_room.name == "Pier", "with the screen on the pier")
+	for pair in [[second, "CargoRoom3/RepairPost", "CargoHall3"], [level.get_node("CargoRoom3"), "CargoRoom4/RepairPost", "CargoHall4"], [level.get_node("CargoRoom4"), "CheckpointPier", "Pier"]]:
+		var from: CargoRoom = pair[0]
+		_party(room).get_active().global_position = from.global_position + Vector2(450, 100)
+		await ctx.physics_frames(30)
+		ctx.press_key(KEY_D)
+		await ctx.tap_key(KEY_SPACE, 12)
+		await ctx.physics_frames(55 if pair[2] == "Pier" else 100)
+		ctx.release_key(KEY_D)
+		ctx.check((level.get_node(NodePath(pair[1])) as Checkpoint).is_lit(), "%s should light as she walks in (at %.0f)" % [pair[1], _x(room)])
+		ctx.check(level.get_node("RoomCamera").current_room.name == pair[2], "with the screen on %s" % pair[2])
 
 
 func test_silence_stops_a_belt_and_its_crates(ctx: TestContext) -> void:
@@ -298,8 +301,269 @@ func test_silence_stops_a_belt_and_its_crates(ctx: TestContext) -> void:
 func test_the_hall_stands_still_on_screen(ctx: TestContext) -> void:
 	var room: CargoRoom = await _enter(ctx, 1, GIGI)
 	var camera: Camera2D = room.get_parent().get_node("Camera2D")
-	for number in [1, 2]:
+	for number in [1, 2, 3, 4]:
 		var here: CargoRoom = room.get_parent().get_node("CargoRoom%d" % number)
 		var limits: CameraRoom = room.get_parent().get_node("RoomCamera/CargoHall%d" % number)
 		ctx.check(limits.camera_right - limits.camera_left == 480 and limits.camera_left == int(here.global_position.x), "Room %d should be one screen" % number)
 	ctx.check(camera.limit_left == 2080 and camera.limit_right == 2560, "The camera should hold still on the first")
+
+
+## Lucy, off the belt: jumps, catches the hook when it glows, and lets go on
+## the way up past it. True if she lands past `x`.
+func _swing_to(ctx: TestContext, room: CargoRoom, x: float) -> bool:
+	var lucy: Sister = _party(room).get_active()
+	var hook: GrapplePoint = room.get_node("Hook")
+	var rope: GrappleAbility = lucy.get_node("Grapple")
+	var full: int = _health(room)
+	ctx.press_key(KEY_D)
+	ctx.press_key(KEY_SPACE)
+	await ctx.physics_frames(12)
+	for i in 30:
+		if hook.is_highlighted():
+			break
+		await ctx.physics_frames(1)
+	ctx.press_key(KEY_L)
+	await ctx.physics_frames(2)
+	ctx.release_key(KEY_SPACE)
+	var caught: bool = rope.is_attached()
+	for i in 150:
+		await ctx.physics_frames(1)
+		if not rope.is_attached() or (lucy.velocity.x > 40.0 and lucy.velocity.y < -20.0 and lucy.global_position.x > hook.global_position.x + 20.0):
+			break
+	ctx.release_key(KEY_L)
+	await ctx.physics_frames(4)
+	ctx.press_key(KEY_SPACE)
+	for i in 90:
+		await ctx.physics_frames(1)
+		if _health(room) < full or (lucy.is_on_floor() and _x(room) > x):
+			break
+	ctx.release_key(KEY_SPACE)
+	ctx.release_key(KEY_D)
+	return caught and lucy.is_on_floor() and _x(room) > x and _health(room) == full
+
+
+func _belt(room: CargoRoom) -> ConveyorBelt:
+	return room.get_node("Belt")
+
+
+## Evie, from the ledge.
+func _hit_the_switch(ctx: TestContext, room: CargoRoom) -> void:
+	await ctx.tap_key(KEY_J)
+	for i in 40:
+		if _belt(room).is_turned():
+			return
+		await ctx.physics_frames(1)
+
+
+func test_evie_then_lucy_cross_the_third_room(ctx: TestContext) -> void:
+	# How long she takes over the swap, in frames.
+	for slow in [0, 90, 150]:
+		var room: CargoRoom = await _enter(ctx, 3, EVIE)
+		await _hit_the_switch(ctx, room)
+		ctx.check(_belt(room).is_turned(), "Her star should turn the belt round from the ledge")
+		await ctx.physics_frames(slow)
+		await ctx.tap_key(KEY_E)
+		ctx.check(await _run_to(ctx, room, 268.0), "The belt should take Lucy under the wall and on to its end")
+		var spare: float = _belt(room)._turned_left
+		ctx.check(await _swing_to(ctx, room, 432.0), "The hook should take her across the water (got to %.0f)" % _x(room))
+		print("     room 3, %d frames late: %.1f s in hand" % [slow, spare])
+
+
+func test_nobody_gets_through_the_third_room_without_the_switch(ctx: TestContext) -> void:
+	for who in 3:
+		var room: CargoRoom = await _enter(ctx, 3, who)
+		_try_everything(ctx)
+		var best: float = 0.0
+		for i in 420:
+			await ctx.physics_frames(1)
+			best = maxf(best, _x(room))
+		ctx.check(best < 250.0, "Sister %d should not get near the water (got to %.0f)" % [who, best])
+		await _let_go(ctx)
+	# Lucy at her best: past the wall, both jumps, and the rope held ready.
+	for wait in [4, 10, 16, 22]:
+		var room: CargoRoom = await _enter(ctx, 3, LUCY)
+		var rope: GrappleAbility = _party(room).get_active().get_node("Grapple")
+		_party(room).get_active().global_position = room.global_position + Vector2(200, 219)
+		ctx.press_key(KEY_D)
+		await ctx.tap_key(KEY_SPACE, 2 + wait)
+		await ctx.tap_key(KEY_SPACE, wait)
+		var caught: bool = false
+		for i in 60:
+			await ctx.tap_key(KEY_L)
+			caught = caught or rope.is_attached()
+		ctx.release_key(KEY_D)
+		ctx.check(not caught, "The hook should be out of her reach until the belt turns")
+
+
+func test_only_lucy_gets_over_the_water(ctx: TestContext) -> void:
+	for who in [GIGI, EVIE]:
+		var room: CargoRoom = await _enter(ctx, 3, who)
+		_belt(room).turned_time = 60.0
+		_belt(room).turn()
+		_try_everything(ctx)
+		var landed: bool = false
+		for i in 420:
+			await ctx.physics_frames(1)
+			landed = landed or (_x(room) > 420.0 and _party(room).get_active().is_on_floor())
+		ctx.check(not landed, "Sister %d should not get to the way out" % who)
+		await _let_go(ctx)
+
+
+func test_the_belt_warns_and_turns_back_and_can_be_turned_again(ctx: TestContext) -> void:
+	var room: CargoRoom = await _enter(ctx, 3, EVIE)
+	var belt: ConveyorBelt = _belt(room)
+	var warned: Array[int] = []
+	belt.warned.connect(func() -> void: warned.append(Engine.get_physics_frames()))
+	await _hit_the_switch(ctx, room)
+	var from: int = Engine.get_physics_frames()
+	while belt.is_turned() and Engine.get_physics_frames() - from < 400:
+		await ctx.physics_frames(1)
+	var turned: int = Engine.get_physics_frames() - from
+	ctx.check(absi(turned - 300) < 5 and is_equal_approx(belt.speed, -230.0), "It should run ahead for 5 seconds (%d frames)" % turned)
+	ctx.check(warned.size() == 1 and absi(warned[0] - from - 240) < 5, "and warn once, a second before")
+	await ctx.physics_frames(5)
+	await _hit_the_switch(ctx, room)
+	ctx.check(belt.is_turned(), "Another star should turn it again")
+	# Too late: she stands on the belt as it turns back.
+	var full: int = _health(room)
+	belt._turned_left = 0.3
+	_party(room).get_active().global_position = room.global_position + Vector2(200, 220)
+	await ctx.physics_frames(120)
+	ctx.check(_health(room) == full - 1 and not belt.is_turned(), "Whoever is on it then should end in the press")
+
+
+func test_the_water_costs_one_and_starts_the_room_over(ctx: TestContext) -> void:
+	for number in [3, 4]:
+		var room: CargoRoom = await _enter(ctx, number, LUCY)
+		var full: int = _health(room)
+		if number == 3:
+			_belt(room).turn()
+		else:
+			room.get_obstacles().get_node("Barrier")._break()
+		_party(room).get_active().global_position = room.global_position + Vector2(416 if number == 4 else 380, 190)
+		await ctx.physics_frames(60)
+		ctx.check(_health(room) == full - 1, "Room %d's water should cost 1 health" % number)
+		ctx.check(_party(room).get_active().global_position.distance_to(room.start.global_position) < 4.0, "and put her back on its ledge")
+		if number == 3:
+			ctx.check(not _belt(room).is_turned(), "with the belt running back again")
+			await ctx.tap_key(KEY_Q)
+			await ctx.physics_frames(15)
+			await _hit_the_switch(ctx, room)
+			ctx.check(_belt(room).is_turned(), "and the switch ready again")
+		else:
+			ctx.check((room.get_obstacles().get_node("Barrier") as EnergyBarrier).is_solid(), "with the wall lit again")
+
+
+func test_lucy_then_gigi_cross_the_last_room_and_it_all_stops(ctx: TestContext) -> void:
+	for late in [0, 300]:
+		var room: CargoRoom = await _enter(ctx, 4, LUCY)
+		var hall: CargoHall = room.get_parent().get_node("CargoHall")
+		ctx.check(await _run_to(ctx, room, 172.0), "She should get past the wall")
+		for i in late:
+			# Holding her place on it while it speeds up.
+			if _x(room) < 175.0:
+				ctx.press_key(KEY_D)
+			elif _x(room) > 180.0:
+				ctx.release_key(KEY_D)
+			await ctx.physics_frames(1)
+		print("     room 4: the belt runs at %.0f as she jumps" % _belt(room).speed)
+		ctx.check(await _swing_to(ctx, room, 272.0), "The hook should take her to the upper belt (got to %.0f)" % _x(room))
+		ctx.check(_party(room).get_active().global_position.y < 110.0, "She should stand on top")
+		await ctx.tap_key(KEY_E)
+		await ctx.physics_frames(30)
+		ctx.check(_x(room) < 320.0 and _party(room).get_active().is_on_floor(), "The wall of light should hold her there, unhurt")
+		var full: int = _health(room)
+		ctx.press_key(KEY_D)
+		await ctx.tap_key(KEY_L)
+		for i in 90:
+			await ctx.physics_frames(1)
+			if _x(room) > 445.0:
+				break
+		ctx.release_key(KEY_D)
+		await ctx.physics_frames(10)
+		ctx.check(_x(room) > 432.0 and _health(room) == full, "Gigi's dash should take her out (got to %.0f)" % _x(room))
+		ctx.check(hall.is_finished(), "and the hall should stop")
+		for number in [1, 2, 3, 4]:
+			var other: CargoRoom = room.get_parent().get_node("CargoRoom%d" % number)
+			ctx.check(is_zero_approx(_belt(other).get_speed()) and not other.is_humming(), "Room %d should stand still, silent" % number)
+
+
+func test_the_upper_belt_needs_lucy_and_its_wall_gigi(ctx: TestContext) -> void:
+	for who in [GIGI, EVIE]:
+		var room: CargoRoom = await _enter(ctx, 4, who)
+		_try_everything(ctx)
+		var top: float = 999.0
+		for i in 420:
+			await ctx.physics_frames(1)
+			if _x(room) > 180.0:
+				top = minf(top, _party(room).get_active().global_position.y)
+		ctx.check(top > 110.0, "Sister %d should not get up there (highest %.0f)" % [who, top])
+		await _let_go(ctx)
+	for who in [EVIE, LUCY]:
+		var room: CargoRoom = await _enter(ctx, 4, who)
+		_party(room).get_active().global_position = room.global_position + Vector2(285, 95)
+		_try_everything(ctx)
+		var best: float = 0.0
+		for i in 240:
+			await ctx.physics_frames(1)
+			best = maxf(best, _x(room))
+		ctx.check(best < 322.0, "The wall of light should stop sister %d (got to %.0f)" % [who, best])
+		await _let_go(ctx)
+
+
+func test_the_last_belt_waits_for_her_and_then_speeds_up(ctx: TestContext) -> void:
+	var room: CargoRoom = await _enter(ctx, 4, GIGI)
+	await ctx.physics_frames(120)
+	ctx.check(is_equal_approx(_belt(room).speed, -60.0), "While she stands on the ledge it should run slowly")
+	ctx.check(room.is_humming() and not (room.get_parent().get_node("CargoRoom1") as CargoRoom).is_humming(), "Only her own room should hum")
+	await _run_to(ctx, room, 175.0)
+	ctx.press_key(KEY_D)
+	await ctx.physics_frames(370)
+	ctx.check(is_equal_approx(_belt(room).speed, -120.0), "Once she is on it, it should get faster (%.0f)" % _belt(room).speed)
+	ctx.release_key(KEY_D)
+	await ctx.physics_frames(120)
+	ctx.check(is_equal_approx(_belt(room).speed, -60.0), "and start over after a miss (%.0f)" % _belt(room).speed)
+
+
+func test_the_hearts_are_a_detour_and_can_be_reached(ctx: TestContext) -> void:
+	var room: CargoRoom = await _enter(ctx, 1, GIGI)
+	var gigi: Sister = _party(room).get_active()
+	gigi.get_health().take_damage(1)
+	var hurt: int = _health(room)
+	ctx.press_key(KEY_D)
+	await ctx.physics_frames(45)
+	ctx.release_key(KEY_D)
+	for i in 90:
+		await ctx.physics_frames(1)
+		if _health(room) > hurt:
+			break
+	ctx.check(_health(room) == hurt + 1, "The belt should bring her to the heart before the press")
+	ctx.check(await _run_to(ctx, room, 200.0), "with time to run on")
+
+
+func test_a_low_swing_takes_the_heart_over_the_water(ctx: TestContext) -> void:
+	var room: CargoRoom = await _enter(ctx, 3, LUCY)
+	var lucy: Sister = _party(room).get_active()
+	lucy.get_health().take_damage(1)
+	var hurt: int = _health(room)
+	_belt(room).turn()
+	lucy.global_position = room.global_position + Vector2(210, 219)
+	ctx.press_key(KEY_D)
+	for i in 60:
+		if _x(room) >= 288.0:
+			break
+		await ctx.physics_frames(1)
+	await ctx.tap_key(KEY_SPACE, 4)
+	await ctx.physics_frames(10)
+	ctx.press_key(KEY_L)
+	for i in 100:
+		await ctx.physics_frames(1)
+		if _x(room) > 395.0 and lucy.velocity.y < -20.0:
+			break
+	ctx.release_key(KEY_L)
+	await ctx.physics_frames(4)
+	await ctx.tap_key(KEY_SPACE, 30)
+	await ctx.physics_frames(20)
+	ctx.release_key(KEY_D)
+	ctx.check(_health(room) == hurt + 1, "She should pick the heart up")
+	ctx.check(_x(room) > 420.0 and lucy.is_on_floor(), "and still get out (at %.0f)" % _x(room))

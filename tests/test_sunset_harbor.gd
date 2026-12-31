@@ -66,7 +66,7 @@ func test_the_door_clears_the_stage_once(ctx: TestContext) -> void:
 	level.finish_delay = 0.4
 	var gigi: Sister = level.get_node("Gigi")
 	ctx.check(not level.get_node("ClearBanner").visible, "No banner before the door")
-	gigi.global_position = Vector2(3572, 184)
+	gigi.global_position = Vector2(4532, 184)
 	await ctx.tap_key(KEY_D, 20)
 	ctx.check(counts[0] == 1 and level.get_node("ClearBanner").visible, "Walking in should show Stage clear")
 	ctx.check(gigi.get_hurtbox().is_invulnerable(), "Nothing should hurt her once it's won")

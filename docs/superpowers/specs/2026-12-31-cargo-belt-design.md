@@ -1,6 +1,6 @@
 # The cargo belt: Sunset Harbor's timed part
 
-Status: approved 2026-12-31. Step 1 (belts, rooms 1 and 2) is built. The maintainer asked for a timed obstacle in every stage and
+Status: approved 2026-12-31. Both steps are built; a playtest of the speeds is still to come. The maintainer asked for a timed obstacle in every stage and
 liked the time pressure most of all. The cargo belt was one idea on the sky
 run's list. Everything else here is a proposal.
 
@@ -95,7 +95,7 @@ An optional heart lies in room 1, close to the press, and in room 3, over the wa
   health and bring back a knocked-out sister, so nobody gets stuck.
 - **A belt shows its way** with arrows that move at its speed: teal ahead, red
   back. The arrows' shape says it too, so color is never the only sign.
-- **A belt that turns** blinks and chimes for a second first, never more than
+- **A belt that turns back** blinks and chimes for a second first, never more than
   three blinks a second.
 - **Nothing squeezes her.** Crates never ride in a room with a gate or a wall.
 - **Every jump against a belt** is short: at half her speed she gets only about
@@ -109,7 +109,7 @@ An optional heart lies in room 1, close to the press, and in room 3, over the wa
 |---|---|
 | She runs | 140 |
 | Rooms 1 and 2 | 70, back |
-| Room 3 | 170, back; 110, ahead |
+| Room 3 | 230, back; 110, ahead (170 was slow enough for Gigi to dash past the switch) |
 | Room 4, lower | 60, up to 120, back |
 | Room 4, upper | 90, ahead |
 
@@ -154,6 +154,16 @@ One setting per belt. A playtest decides them.
 2. **Rooms 3 and 4,** the hearts, the sounds and the final speeds.
 
 A playtest between the two decides the speeds.
+
+## What changed while building
+
+- In rooms 3 and 4 a wall hangs from the roof in front of the ledge, open below.
+  Without it Lucy could jump past the belt altogether. Evie's switch is on it.
+- A star turns the belt at once, with the chime. Only turning back is announced a
+  second before, because only that can surprise her.
+- In room 4 the lower belt ends at a machine housing, and the short hop to the way
+  out goes over water. Otherwise Lucy could get out from below, past Gigi's wall.
+- Room 4's belt starts to speed up when someone steps on it, not while she looks.
 
 ## Left to the builder
 

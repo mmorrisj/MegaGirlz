@@ -5,14 +5,16 @@
 [ext_resource type="PackedScene" path="res://scenes/props/cargo_press.tscn" id="press"]
 [ext_resource type="PackedScene" path="res://scenes/props/steel_block.tscn" id="steel"]
 [ext_resource type="PackedScene" path="res://scenes/props/repair_post.tscn" id="post"]
+[ext_resource type="PackedScene" path="res://scenes/props/health_pickup.tscn" id="heart"]
 [ext_resource type="Texture2D" path="res://assets/props/cargo_hall/hall.png" id="hall"]
 [ext_resource type="Texture2D" path="res://assets/props/cargo_hall/flap.png" id="flap"]
 [ext_resource type="Script" path="res://scripts/props/crate_chute.gd" id="chute"]
 
-[node name="CargoRoom1" type="Node2D" node_paths=PackedStringArray("press", "start", "chute")]
+[node name="CargoRoom1" type="Node2D" node_paths=PackedStringArray("press", "start", "belts", "chute")]
 script = ExtResource("room")
 press = NodePath("Press")
 start = NodePath("Start")
+belts = [NodePath("Belt")]
 chute = NodePath("Chute")
 
 [node name="Hall" type="Sprite2D" parent="."]
@@ -59,3 +61,6 @@ position = Vector2(424, 224)
 texture = ExtResource("flap")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 32)
+
+[node name="HealthPickup" parent="." instance=ExtResource("heart")]
+position = Vector2(104, 224)

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/energy_barrier.tscn" id="barrier"]
+
+[node name="CargoRoom4Try" type="Node2D"]
+
+[node name="Barrier" parent="." instance=ExtResource("barrier")]
+position = Vector2(320, 120)
+height = 192.0

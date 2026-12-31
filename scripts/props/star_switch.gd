@@ -1,7 +1,8 @@
 class_name StarSwitch
 extends Node2D
 ## A switch only Evie's shuriken sets off. It holds `gate` shut until then, or
-## keeps `signs` dark, or both.
+## keeps `signs` dark, or both. Or it turns `belt` round for a while, and
+## can be set off again once that runs back.
 ## Where it hangs decides the throw it takes, e.g. set into a wall's upper
 ## corner, only a diagonal one reaches it.
 ##
@@ -20,6 +21,8 @@ const DRIFT: float = 12.0
 @export var gate: ArenaGate
 ## Signs to stand on that it lights for good (NeonSign.waits_for_switch).
 @export var signs: Array[NeonSign] = []
+## A belt right under it, which it turns round (ConveyorBelt.turn).
+@export var belt: ConveyorBelt
 @export var size: Vector2 = Vector2(16, 28)
 @export var housing_color: Color = Color(0.2, 0.15, 0.32)
 
@@ -43,6 +46,9 @@ func _ready() -> void:
 	_gate_mark.name = "SwitchMark"
 	_gate_mark.who = _mark.who
 	_gate_mark.position = Vector2(0, -gate.height / 2.0) if gate else Vector2(0, -14)
+	if belt:
+		_gate_mark.position = belt.to_local(global_position) * Vector2(1, 0) + Vector2(0, ConveyorBelt.HEIGHT / 2.0)
+		belt.turned_back.connect(_on_turned_back)
 	# Later: it may still be adding its own children.
 	_get_target().add_child.call_deferred(_gate_mark)
 
@@ -61,6 +67,8 @@ func is_on() -> bool:
 
 
 func _get_target() -> Node2D:
+	if belt:
+		return belt
 	return gate if gate else signs[0]
 
 
@@ -69,15 +77,25 @@ func _on_opened() -> void:
 		gate.open()
 	for neon in signs:
 		neon.switch_on()
-	if not gate:
+	if belt:
+		belt.turn()
+	elif not gate:
 		_gate_mark.hide()
 	_mark.modulate = Color(0.4, 0.4, 0.4)
 	queue_redraw()
 	switched.emit()
 
 
+func _on_turned_back() -> void:
+	_lock.lock()
+	_mark.modulate = Color.WHITE
+	queue_redraw()
+
+
 ## From the top edge of what it works to this switch: along, then straight up or down.
 func get_line() -> PackedVector2Array:
+	if belt:
+		return PackedVector2Array([Vector2(0, belt.global_position.y - global_position.y), Vector2(0, size.y / 2.0)])
 	var top: Vector2 = to_local(_get_target().global_position - Vector2(0, gate.height if gate else 0.0)).round()
 	return PackedVector2Array([top, Vector2(0, top.y), Vector2(0, size.y / 2.0)])
 
