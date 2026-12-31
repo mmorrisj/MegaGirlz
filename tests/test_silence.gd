@@ -12,8 +12,6 @@ func _room(ctx: TestContext) -> Node:
 	for other in ["PatrolBot", "TurretBot", "SlidingLedge"]:
 		room.get_node(other).free()
 	await ctx.physics_frames(20)
-	await ctx.tap_key(KEY_Q)
-	await ctx.physics_frames(16)
 	return room
 
 
@@ -34,7 +32,7 @@ func test_hush_is_the_fourth_sister(ctx: TestContext) -> void:
 	var room: Node = await _room(ctx)
 	var party: Party = room.get_node("Party")
 	var hush: Sister = room.get_node("Hush")
-	ctx.check(party.get_active() == hush, "One swap back from Gigi should bring Hush")
+	ctx.check(party.get_active() == hush, "Her practice room should start with Hush")
 	ctx.check(hush.get_health().max_health == room.get_node("Gigi").get_health().max_health, "She should have as much health as the others")
 	var others: Array[Sister] = [room.get_node("Gigi"), room.get_node("Evie"), room.get_node("Lucy")]
 	for other in others:
@@ -43,7 +41,10 @@ func test_hush_is_the_fourth_sister(ctx: TestContext) -> void:
 	ctx.check(hush.is_attacking() and hush.attack_kind == Sister.AttackKind.GROUND, "She should slash with her sword")
 	await ctx.physics_frames(40)
 	await ctx.tap_key(KEY_E)
-	ctx.check(party.get_active() == room.get_node("Gigi"), "The next swap should bring Gigi back")
+	ctx.check(party.get_active() == room.get_node("Gigi"), "Swapping on should bring Gigi")
+	await ctx.physics_frames(16)
+	await ctx.tap_key(KEY_Q)
+	ctx.check(party.get_active() == hush, "Swapping back should bring Hush")
 
 
 func test_every_overlay_follows_her_poses(ctx: TestContext) -> void:
