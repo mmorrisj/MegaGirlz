@@ -286,7 +286,7 @@ shape = SubResource("RectangleShape2D_arena_trigger")
 position = Vector2(4128, 208)
 collision_mask = 0
 script = ExtResource("gate")
-height = 200.0
+height = 400.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BossArena/LeftGate"]
 
@@ -294,7 +294,7 @@ height = 200.0
 position = Vector2(4512, 208)
 collision_mask = 0
 script = ExtResource("gate")
-height = 200.0
+height = 400.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BossArena/RightGate"]
 

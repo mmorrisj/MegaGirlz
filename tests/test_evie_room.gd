@@ -88,3 +88,18 @@ func test_the_gate_shows_its_switch(ctx: TestContext) -> void:
 		await ctx.physics_frames(3)
 		ctx.check(not gate.is_closed() and not mark.is_visible_in_tree(), "Once it opens, its star should go with it")
 		await ctx.reset()
+
+
+## Everyone can climb back to the repair post, so nobody is stuck below when
+## Evie is down.
+func test_everyone_can_climb_back_to_the_post(ctx: TestContext) -> void:
+	var level: Node = await TowerRooms.enter(ctx, 0, Vector2(2640, 208))
+	for index in 3:
+		await TowerRooms.place(ctx, level, index, Vector2(2640, 208))
+		ctx.press_key(KEY_A)
+		for i in 6:
+			await ctx.tap_key(KEY_SPACE, 25)
+			await ctx.physics_frames(20)
+		ctx.release_key(KEY_A)
+		var sister: Sister = TowerRooms.who(level)
+		ctx.check(sister.global_position.y < 112.0 and sister.global_position.x < 2544.0, "%s should get back up to the post (at %s)" % [sister.name, sister.global_position])
