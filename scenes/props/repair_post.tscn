@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://assets/audio/sfx/repair.tres" id="ok"]
 
 [sub_resource type="RectangleShape2D" id="reach"]
-size = Vector2(16, 32)
+size = Vector2(16, 160)
 
 [node name="RepairPost" type="Area2D"]
 collision_layer = 0
@@ -14,7 +14,7 @@ monitorable = false
 script = ExtResource("script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -16)
+position = Vector2(0, -80)
 shape = SubResource("reach")
 
 [node name="Sounds" type="Node" parent="."]

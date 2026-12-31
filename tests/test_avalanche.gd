@@ -69,20 +69,22 @@ func test_the_way_down_starting_as_lucy(ctx: TestContext) -> void:
 	await _check_descent(ctx, 2)
 
 
-func test_standing_still_costs_a_health_and_starts_it_over(ctx: TestContext) -> void:
+func test_standing_still_gets_her_caught_and_starts_it_over(ctx: TestContext) -> void:
 	var setup: Array = await _enter(ctx, 0)
 	var party: Party = setup[1]
 	var avalanche: Avalanche = setup[2]
 	var gigi: Sister = party.get_active()
 	await _walk_in(ctx, avalanche)
-	var health: int = gigi.get_health().health
+	var hits: Array[int] = [0]
+	gigi.get_health().damaged.connect(func(_a: Variant, _b: Variant) -> void: hits[0] += 1)
 	for i in 1200:
 		await ctx.physics_frames(1)
 		if gigi.global_position.distance_to(START) < 30.0:
 			break
-	ctx.check(gigi.get_health().health == health - 1, "Being caught should cost 1 health (%d of %d left)" % [gigi.get_health().health, health])
+	ctx.check(hits[0] == 1, "Being caught should hurt once (%d hits)" % hits[0])
 	ctx.check(gigi.global_position.distance_to(START) < 30.0, "She should be back in front of the shaft (at %s)" % gigi.global_position)
 	await ctx.physics_frames(10)
+	ctx.check(gigi.get_health().health == gigi.get_health().max_health, "and the repair post should mend her")
 	ctx.check(not avalanche.is_running() and not avalanche.floor_piece.is_broken() and not avalanche.entry_door.is_closed(), "Everything should be back in place")
 	ctx.check(avalanche.room.camera_top == -30 and not avalanche.run_sign.visible, "with the screen back at the top")
 	await _walk_in(ctx, avalanche)

@@ -2,7 +2,8 @@ class_name Checkpoint
 extends Area2D
 ## A post with a lamp. When the active sister touches it, it becomes the
 ## team's respawn point and the lamp lights in her color. Place its origin on
-## the ground. Found through a group, so levels need no wiring.
+## the ground. It reaches up past a double jump, so nobody clears it by
+## accident. Found through a group, so levels need no wiring.
 
 const GROUP: StringName = &"checkpoints"
 

@@ -162,5 +162,8 @@ slides under a second slab. Each is marked with the sister's name, symbol and
 color. When any sister is knocked out, being caught once brings her back at the
 post, as for Lucy.
 
+As the post is a repair post, it also mends the 1 health that being caught
+costs: what she loses is the way down, not health.
+
 The maintainer's playtest then decides the speed. That is the one thing tests
 can't judge.
