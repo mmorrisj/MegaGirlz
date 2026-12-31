@@ -1,11 +1,12 @@
 class_name StarSwitch
 extends Node2D
-## A switch only Evie's shuriken sets off. It holds `gate` shut until then.
+## A switch only Evie's shuriken sets off. It holds `gate` shut until then, or
+## keeps `signs` dark, or both.
 ## Where it hangs decides the throw it takes, e.g. set into a wall's upper
 ## corner, only a diagonal one reaches it.
 ##
-## It ties the two together for the player: her mark on the gate, and a line of
-## light running from the gate to the switch.
+## It ties them together for the player: her mark on the gate (or the first
+## sign), and a line of light running from there to the switch.
 
 signal switched
 ## Something else hit it.
@@ -17,6 +18,8 @@ const GAP: float = 4.0
 const DRIFT: float = 12.0
 
 @export var gate: ArenaGate
+## Signs to stand on that it lights for good (NeonSign.waits_for_switch).
+@export var signs: Array[NeonSign] = []
 @export var size: Vector2 = Vector2(16, 28)
 @export var housing_color: Color = Color(0.2, 0.15, 0.32)
 
@@ -33,14 +36,15 @@ func _ready() -> void:
 	($Lock/CollisionShape2D as CollisionShape2D).shape = box
 	_lock.opened.connect(_on_opened)
 	_lock.refused.connect(resisted.emit)
-	# The gate opens itself as it gets ready, which may be after this.
-	gate.close.call_deferred()
+	if gate:
+		# The gate opens itself as it gets ready, which may be after this.
+		gate.close.call_deferred()
 	_gate_mark = SisterMark.new()
 	_gate_mark.name = "SwitchMark"
 	_gate_mark.who = _mark.who
-	_gate_mark.position = Vector2(0, -gate.height / 2.0)
-	# Later: the gate may still be adding its own children.
-	gate.add_child.call_deferred(_gate_mark)
+	_gate_mark.position = Vector2(0, -gate.height / 2.0) if gate else Vector2(0, -14)
+	# Later: it may still be adding its own children.
+	_get_target().add_child.call_deferred(_gate_mark)
 
 
 func _process(delta: float) -> void:
@@ -56,16 +60,25 @@ func is_on() -> bool:
 	return _lock.is_open()
 
 
+func _get_target() -> Node2D:
+	return gate if gate else signs[0]
+
+
 func _on_opened() -> void:
-	gate.open()
+	if gate:
+		gate.open()
+	for neon in signs:
+		neon.switch_on()
+	if not gate:
+		_gate_mark.hide()
 	_mark.modulate = Color(0.4, 0.4, 0.4)
 	queue_redraw()
 	switched.emit()
 
 
-## From the gate's top edge to this switch: along, then straight up or down.
+## From the top edge of what it works to this switch: along, then straight up or down.
 func get_line() -> PackedVector2Array:
-	var top: Vector2 = to_local(gate.global_position - Vector2(0, gate.height)).round()
+	var top: Vector2 = to_local(_get_target().global_position - Vector2(0, gate.height if gate else 0.0)).round()
 	return PackedVector2Array([top, Vector2(0, top.y), Vector2(0, size.y / 2.0)])
 
 

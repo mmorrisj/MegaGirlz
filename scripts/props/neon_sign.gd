@@ -4,7 +4,8 @@ extends StaticBody2D
 ## can be jumped up through; dark she falls through. It flickers just before
 ## it goes dark. Its origin is the middle of its top edge.
 ##
-## Place signs only over something safe to land on, never over a pit.
+## Place flickering signs only over something safe to land on, never over a pit.
+## With `waits_for_switch` on it stays dark until switch_on(), then lit for good.
 
 ## Emitted as it starts to flicker, if it is on screen (its buzz plays then).
 signal warned
@@ -17,6 +18,7 @@ const FLICKER_STEP: float = 1.0 / 6.0
 @export var text: String = "OPEN"
 ## Kept dimmer than the sisters and their attacks.
 @export var color: Color = Color(0.2, 1.25, 1.3)
+@export var waits_for_switch: bool = false
 @export_group("Timing")
 @export var lit_time: float = 2.0
 @export var dark_time: float = 1.2
@@ -29,6 +31,7 @@ var _time: float = 0.0
 var _lit: bool = false
 var _bright: bool = false
 var _warning: bool = false
+var _switched_on: bool = false
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _label: PixelLabel = $Label
@@ -50,8 +53,16 @@ func is_lit() -> bool:
 	return _lit
 
 
+## Lights a sign that waits for a switch.
+func switch_on() -> void:
+	_switched_on = true
+	_update()
+
+
 ## Seconds until it goes dark, or 0 if it is.
 func get_lit_time_left() -> float:
+	if waits_for_switch:
+		return INF if _lit else 0.0
 	return lit_time - _get_phase() if _lit else 0.0
 
 
@@ -71,6 +82,14 @@ func _get_phase() -> float:
 
 
 func _update() -> void:
+	if waits_for_switch:
+		_lit = _switched_on
+		# It may be lit by a star, in the middle of a physics step.
+		_shape.set_deferred(&"disabled", not _lit)
+		if _bright != _lit:
+			_bright = _lit
+			_show()
+		return
 	var phase: float = _get_phase()
 	_lit = phase < lit_time
 	_shape.disabled = not _lit

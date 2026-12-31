@@ -13,9 +13,9 @@ func _camera(pilot: SkyPilot) -> Camera2D:
 
 func test_the_whole_run_leads_to_the_boss(ctx: TestContext) -> void:
 	var pilot: SkyPilot = await SkyPilot.enter(ctx, 1)
-	var arrived: bool = await pilot.run_to(6050.0, 60.0)
+	var arrived: bool = await pilot.cross(1) and await pilot.cross(2) and await pilot.run_to(6050.0, 20.0)
 	ctx.check(arrived, "She should get from the last roof to the boss (at %s)" % pilot.who().global_position)
-	ctx.check(_is_whole(pilot.who()), "unhurt")
+	ctx.check(pilot.party.members.all(_is_whole), "unhurt")
 	ctx.check((pilot.level.get_node("CheckpointArena") as Checkpoint).is_lit(), "past the checkpoint in front of him")
 
 
@@ -50,11 +50,11 @@ func test_standing_still_gets_her_caught(ctx: TestContext) -> void:
 func test_a_fall_costs_the_leg_and_she_can_try_again(ctx: TestContext) -> void:
 	var pilot: SkyPilot = await SkyPilot.enter(ctx, 2)
 	var run: SkyRun = pilot.leg(2)
-	await pilot.run_to(4700.0, 10.0)
+	await pilot.run_to(4680.0, 10.0)
 	ctx.check(run.is_running(), "She should be on her way")
 	var hurt: Array[int] = [0]
 	pilot.who().get_health().damaged.connect(func(amount: int, _left: int) -> void: hurt[0] += amount)
-	pilot.who().global_position = Vector2(4722, -340)
+	pilot.who().global_position = Vector2(4640, -340)
 	for i in 120:
 		await ctx.physics_frames(1)
 		if not run.is_running():
@@ -62,7 +62,7 @@ func test_a_fall_costs_the_leg_and_she_can_try_again(ctx: TestContext) -> void:
 	await ctx.physics_frames(30)
 	ctx.check(hurt[0] == 1, "A fall should cost 1 health (%d)" % hurt[0])
 	ctx.check(absf(pilot.who().global_position.x - 4240.0) < 14.0, "and put her back on the barge (at %s)" % pilot.who().global_position)
-	ctx.check(await pilot.run_to(run.finish_x, 25.0), "From there she should make it")
+	ctx.check(await pilot.cross(2), "From there she should make it")
 
 
 func test_running_ahead_never_leaves_the_screen(ctx: TestContext) -> void:
@@ -74,7 +74,7 @@ func test_running_ahead_never_leaves_the_screen(ctx: TestContext) -> void:
 		if run.is_running():
 			furthest[0] = maxf(furthest[0], pilot.who().global_position.x - _camera(pilot).limit_left)
 	ctx.tree.physics_frame.connect(watch)
-	var arrived: bool = await pilot.run_to(run.finish_x, 25.0)
+	var arrived: bool = await pilot.cross(1)
 	ctx.tree.physics_frame.disconnect(watch)
 	ctx.check(arrived, "Nothing should stop her")
 	ctx.check(furthest[0] < 340.0, "The screen should keep up with her (%.0f px from its left edge)" % furthest[0])

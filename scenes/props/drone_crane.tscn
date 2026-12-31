@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/drone_crane.gd" id="crane"]
+[ext_resource type="Texture2D" path="res://assets/props/neon_city/vehicles/pack_drone.png" id="picture"]
+[ext_resource type="PackedScene" path="res://scenes/props/grapple_point.tscn" id="point"]
+
+[node name="DroneCrane" type="Node2D"]
+script = ExtResource("crane")
+
+[node name="Drone" type="Sprite2D" parent="."]
+modulate = Color(0.75, 0.75, 0.85, 1)
+position = Vector2(0, -39)
+flip_h = true
+texture = ExtResource("picture")
+
+[node name="Point" parent="." instance=ExtResource("point")]

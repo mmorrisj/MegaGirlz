@@ -17,6 +17,8 @@ Files used from the pack's `ENVIRONMENT` folder, unless the path says otherwise:
 | `props/banner-arrow.png`, `banner-open.png`, `hotel-sign.png` | `assets/props/neon_city/sign_arrow.png`, `sign_open.png`, `sign_hotel.png` |
 | `props/antenna.png`, `control-box-1.png` | `assets/props/neon_city/antenna.png`, `control_box.png` |
 | `SPRITES/vehicles/v-truck.png`, `v-police.png`, `SPRITES/misc/drone/drone-1.png` | `assets/props/neon_city/vehicles/pack_truck.png`, `pack_police.png`, `pack_drone.png` |
-| (made from the vehicles above) | `assets/props/neon_city/vehicles/truck.png`, `police.png`, `drone.png`: turned round, without their writing, with a rack to stand on, written by the same script |
+| `SPRITES/vehicles/v-red.png`, `v-yellow.png` | `assets/props/neon_city/vehicles/pack_bike_red.png`, `pack_bike_yellow.png` |
+| (made from the bikes above) | `assets/props/neon_city/vehicles/bike_red.png`, `bike_yellow.png`: turned round, without their writing, written by the same script |
+| (made from `v-truck`, `v-police` and `drone-1` above) | `assets/props/neon_city/vehicles/truck.png`, `police.png`, `drone.png`: turned round, without their writing, with a rack to stand on, written by the same script |
 
 Not used: the signs that resemble real brands, and the pack's music, which has its own license and requires credit.

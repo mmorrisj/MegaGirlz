@@ -15,6 +15,10 @@ signal started
 signal caught
 ## She stands on the far side.
 signal escaped
+## It is over, one way or the other.
+signal stopped
+## The left edge starts to glow behind her (its alarm plays then).
+signal warned
 
 enum State { WAITING, RUNNING, ESCAPED }
 
@@ -49,6 +53,8 @@ enum State { WAITING, RUNNING, ESCAPED }
 ## The edge starts to glow when she is this close to it.
 @export var warn_distance: float = 72.0
 @export var edge_color: Color = Color(2.2, 0.35, 0.4)
+## At least this many seconds between two alarms.
+@export var warn_gap: float = 1.2
 
 var _state: State = State.WAITING
 var _elapsed: float = 0.0
@@ -56,6 +62,8 @@ var _start_left: float = 0.0
 var _screen_width: float = 0.0
 var _left: float = 0.0
 var _props: Node2D = null
+var _in_danger: bool = false
+var _warned_at: float = -INF
 
 
 func _ready() -> void:
@@ -101,12 +109,15 @@ func _on_room_entered(entered: CameraRoom) -> void:
 func _start() -> void:
 	_state = State.RUNNING
 	_elapsed = 0.0
+	_in_danger = false
+	_warned_at = -INF
 	entry_gate.close()
 	run_sign.show()
 	started.emit()
 
 
 func _reset() -> void:
+	var was_running: bool = is_running()
 	_state = State.WAITING
 	_move_screen(_start_left)
 	entry_gate.open()
@@ -115,6 +126,8 @@ func _reset() -> void:
 	# Not in the middle of a physics step.
 	_renew_vehicles.call_deferred()
 	queue_redraw()
+	if was_running:
+		stopped.emit()
 
 
 func _renew_vehicles() -> void:
@@ -147,6 +160,7 @@ func _run(delta: float) -> void:
 	if _elapsed > start_delay:
 		left += speed * delta
 	_move_screen(minf(maxf(left, x - _screen_width * furthest_ahead), last_left))
+	_warn()
 	if x > finish_x and sister.is_on_floor():
 		_escape()
 	elif x < _left - 6.0:
@@ -158,7 +172,23 @@ func _escape() -> void:
 	exit_gate.close()
 	run_sign.hide()
 	queue_redraw()
+	stopped.emit()
 	escaped.emit()
+
+
+## From 0, far enough, to 1, at the left edge.
+func _get_danger() -> float:
+	if not is_running() or _elapsed < start_delay:
+		return 0.0
+	return 1.0 - clampf((party.get_active().global_position.x - _left) / warn_distance, 0.0, 1.0)
+
+
+func _warn() -> void:
+	var in_danger: bool = _get_danger() > 0.0
+	if in_danger and not _in_danger and _elapsed - _warned_at >= warn_gap:
+		_warned_at = _elapsed
+		warned.emit()
+	_in_danger = in_danger
 
 
 func _move_screen(left: float) -> void:
@@ -168,9 +198,7 @@ func _move_screen(left: float) -> void:
 
 
 func _draw() -> void:
-	if _state != State.RUNNING or _elapsed < start_delay:
-		return
-	var danger: float = 1.0 - clampf((party.get_active().global_position.x - _left) / warn_distance, 0.0, 1.0)
+	var danger: float = _get_danger()
 	if danger <= 0.0:
 		return
 	# Bands that fade out toward the middle, brighter the closer she is.
