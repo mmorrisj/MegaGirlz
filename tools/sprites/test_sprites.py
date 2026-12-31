@@ -118,8 +118,19 @@ class PoseArtTest(unittest.TestCase):
                         stack.extend(near)
                 self.assertEqual(pieces, 1, f"{pose} frame {index} is in {pieces} pieces")
 
+    def test_only_hush_has_the_silence_pose(self) -> None:
+        self.assertEqual(
+            sorted(p.parent.relative_to(self.CHARACTERS).as_posix() for p in self.CHARACTERS.rglob("silence.png")),
+            ["hush/body", "sister_base/robot_glow"],
+        )
+
+    def test_hush_has_every_pose_her_sisters_have(self) -> None:
+        poses = {p.name for p in (self.CHARACTERS / "sister_base").glob("*.png")}
+        hush = {p.name for p in (self.CHARACTERS / "hush/body").glob("*.png")}
+        self.assertEqual(poses - hush, set())
+
     def test_slide_lies_on_the_ground_and_stays_low(self) -> None:
-        for sheet in ("evie/body", "gigi/body", "lucy/body"):
+        for sheet in ("evie/body", "gigi/body", "lucy/body", "hush/body"):
             for frame in self.frames(self.CHARACTERS / sheet / "slide.png"):
                 ys = [y for _, y in frame]
                 self.assertEqual(max(ys), 95, f"{sheet}: slide should touch the ground")
@@ -209,6 +220,13 @@ class RecipeTagsTest(unittest.TestCase):
 
     def test_a_sheet_can_list_its_tags(self) -> None:
         self.assertEqual(self.build_with('tags = ["idle"]'), ["idle.png"])
+
+    def test_a_sheet_can_skip_a_tag(self) -> None:
+        self.assertEqual(self.build_with('skip_tags = ["run"]'), ["idle.png"])
+
+    def test_unknown_skipped_tag_is_an_error(self) -> None:
+        with self.assertRaises(ValueError):
+            self.build_with('skip_tags = ["rnu"]')
 
     def test_unknown_tag_is_an_error(self) -> None:
         with self.assertRaises(ValueError):

@@ -77,7 +77,7 @@ Purchased assets are **not** redistributable. Before committing any art or audio
 
 ## Sister sprites
 
-All three sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash and rising_slash (Gigi), slide, throw, throw_up and throw_diagonal (Evie), rope_throw and swing (Lucy), and air_slash (Gigi and Lucy), whose blade follows the trail that `SlashArc` draws. `smash` reuses frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
+All the sisters come from one layered source file, `assets/characters/sisters.aseprite`. Each animation is a tag: idle, run, jump, fall, attack, hurt, plus the ability poses dash and rising_slash (Gigi), slide, throw, throw_up and throw_diagonal (Evie), rope_throw and swing (Lucy), and air_slash (Gigi and Lucy), whose blade follows the trail that `SlashArc` draws. `smash` reuses frames from these tags; the `*_frames.tres` files map each Godot animation to its frames. `swing` isn't played on a clock: the game picks its frame from where the rope pulls her (0: point ahead, legs trailing; 1: overhead, knees forward; 2: point behind, arms reaching back), and `hand_offsets` on her `Grapple` says where the rope meets her hand in each. The layers, bottom to top:
 
 | Layer | Used by | What it holds |
 |---|---|---|
@@ -85,6 +85,7 @@ All three sisters come from one layered source file, `assets/characters/sisters.
 | `base hair` | Evie | The pack's original braid (Gigi and Lucy have their own hair) |
 | `sword` | Gigi, Lucy | The blade (Evie throws shuriken instead) |
 | `lucy`, `gigi`, `evie` | that sister | Her own hair and other edits (Lucy: short bob) |
+| `hush`, `hush back` | Hush, as a sister | Her hair in front of and behind her body, for when she joins the team (not in the game yet; the boss has her own file). `silence` (a finger to her lips, eyes closed) is her own pose |
 | `evie bangs` | Evie | Exported separately, drawn over her body by a `SpriteOverlay` |
 | `slash glow` | sword users | Emissive overlay for the slash |
 | `robot glow` | everyone | Emissive overlay: visor across the eyes and a chest core, white in the file and tinted with each sister's signature color in game |
