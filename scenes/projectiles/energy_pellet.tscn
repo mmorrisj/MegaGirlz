@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/projectiles/projectile.gd" id="1_projectile"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pellet"]
 size = Vector2(5, 5)
@@ -34,3 +35,6 @@ color = Color(3, 2.4, 2, 1)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 rect = Rect2(-3, -2, 6, 4)
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")

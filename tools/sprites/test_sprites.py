@@ -118,10 +118,10 @@ class PoseArtTest(unittest.TestCase):
                         stack.extend(near)
                 self.assertEqual(pieces, 1, f"{pose} frame {index} is in {pieces} pieces")
 
-    def test_only_hush_has_the_silence_pose(self) -> None:
+    def test_no_other_sister_has_the_silence_pose(self) -> None:
         self.assertEqual(
             sorted(p.parent.relative_to(self.CHARACTERS).as_posix() for p in self.CHARACTERS.rglob("silence.png")),
-            ["hush/body", "sister_base/robot_glow"],
+            ["gadgets/cannon_arm/glow", "gadgets/cannon_arm/steel", "hush/body", "sister_base/robot_glow", "sister_base/slash_glow"],
         )
 
     def test_hush_has_every_pose_her_sisters_have(self) -> None:

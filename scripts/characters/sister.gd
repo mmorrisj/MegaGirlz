@@ -2,7 +2,7 @@ class_name Sister
 extends CharacterBody2D
 ## A playable sister: run, jump, and fight with her weapon (sword or shuriken).
 ##
-## Shared by Gigi, Evie, and Lucy. Each sister's abilities are SisterAbility
+## Shared by Gigi, Evie, Lucy, and Hush. Each sister's abilities are SisterAbility
 ## child components (e.g. Gigi's dash), not subclasses; she can have several.
 ## Game-feel effects listen to this node's signals instead of living in this
 ## script.
@@ -32,6 +32,9 @@ enum AttackKind { GROUND, AIR, THROW }
 ## Lightest hair shade; darker shades are derived from it. The boots share
 ## the hair colors in the base sprite.
 @export var hair_color: Color = Color(1.0, 0.663, 0.224)
+## Her skin and its shade. The defaults are the base sprite's own.
+@export var skin_color: Color = Color(1.0, 0.694, 0.392)
+@export var skin_shade_color: Color = Color(0.843, 0.494, 0.294)
 ## Optional art drawn over the shared sprite to give this sister her own look
 ## (e.g. Evie's bangs). Must mirror the base sprite's animations and frames.
 @export var hairstyle_frames: SpriteFrames
@@ -137,9 +140,7 @@ func _ready() -> void:
 	_apply_palette()
 	_swap_beam.set_color(signature_color)
 	_slash_arc.set_color(signature_color)
-	var glow: Color = signature_color.lerp(Color.WHITE, 0.4) * robot_glow_brightness
-	glow.a = 1.0
-	_robot_glow.self_modulate = glow
+	set_glow_strength(1.0)
 	if body_frames:
 		_sprite.sprite_frames = body_frames
 	_hairstyle.sprite_frames = hairstyle_frames
@@ -397,6 +398,14 @@ func hold_still() -> void:
 	_sprite.speed_scale = 0.0
 
 
+## Dims her visor and chest core, e.g. while an ability recharges. 1.0 is
+## their full brightness.
+func set_glow_strength(strength: float) -> void:
+	var glow: Color = signature_color.lerp(Color.WHITE, 0.4) * robot_glow_brightness * strength
+	glow.a = 1.0
+	_robot_glow.self_modulate = glow
+
+
 func _apply_palette() -> void:
 	var palette := _sprite.material as ShaderMaterial
 	if palette == null:
@@ -406,6 +415,8 @@ func _apply_palette() -> void:
 	palette.set_shader_parameter(&"target_hair", hair_color)
 	palette.set_shader_parameter(&"target_hair_mid", hair_color.darkened(0.3))
 	palette.set_shader_parameter(&"target_hair_dark", hair_color.darkened(0.55))
+	palette.set_shader_parameter(&"target_skin", skin_color)
+	palette.set_shader_parameter(&"target_skin_shade", skin_shade_color)
 	palette.set_shader_parameter(&"target_slash", signature_color.lightened(0.45))
 
 

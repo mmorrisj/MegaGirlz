@@ -9,7 +9,7 @@
 
 # A sheet exports every animation tag unless it lists the ones it needs in
 # "tags", or names the ones to leave out in "skip_tags" ("silence" is Hush's own
-# pose, and only the robot glow follows her in it).
+# pose; the glows and the cannon arm are drawn over her in it).
 
 source = "sisters.aseprite"
 
@@ -58,7 +58,6 @@ skip_tags = ["silence"]
 name = "Sword slash glow (emissive overlay)"
 dir = "sister_base/slash_glow"
 layers = ["slash glow"]
-skip_tags = ["silence"]
 
 [[sheet]]
 name = "Robot glow: visor and chest core (emissive overlay, tinted per sister)"
@@ -69,10 +68,8 @@ layers = ["robot glow"]
 name = "Cannon arm (gadget, drawn over any sister by a SpriteOverlay)"
 dir = "gadgets/cannon_arm/steel"
 layers = ["cannon arm"]
-skip_tags = ["silence"]
 
 [[sheet]]
 name = "Cannon arm glow (emissive overlay, tinted per sister)"
 dir = "gadgets/cannon_arm/glow"
 layers = ["cannon arm glow"]
-skip_tags = ["silence"]

@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/gadgets/cannon_arm/steel/throw_up.png" id="pose_throw_up"]
 [ext_resource type="Texture2D" path="res://assets/characters/gadgets/cannon_arm/steel/rising_slash.png" id="pose_rising_slash"]
 [ext_resource type="Texture2D" path="res://assets/characters/gadgets/cannon_arm/steel/cannon_fire.png" id="pose_cannon_fire"]
+[ext_resource type="Texture2D" path="res://assets/characters/gadgets/cannon_arm/steel/silence.png" id="pose_silence"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulejp"]
 atlas = ExtResource("1_r0jh7")
@@ -216,6 +217,14 @@ region = Rect2(384, 0, 128, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_cannon_fire_0"]
 atlas = ExtResource("pose_cannon_fire")
 region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_silence_0"]
+atlas = ExtResource("pose_silence")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_silence_1"]
+atlas = ExtResource("pose_silence")
+region = Rect2(128, 0, 128, 96)
 
 [resource]
 animations = [{
@@ -453,4 +462,15 @@ animations = [{
 "loop": 0,
 "name": &"cannon_fire",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_silence_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_silence_1")
+}],
+"loop": 1,
+"name": &"silence",
+"speed": 6.0
 }]
