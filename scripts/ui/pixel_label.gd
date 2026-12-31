@@ -4,7 +4,7 @@ extends Node2D
 ## scale, so it stays crisp at the game's integer-scaled resolution. No font
 ## file means no font license to track. Centered on the node's position.
 ##
-## Covers A-Z, 0-9, space and ! . , - : > (lowercase is drawn as uppercase;
+## Covers A-Z, 0-9, space and ! ? . , - : > (lowercase is drawn as uppercase;
 ## other characters are left blank).
 
 const GLYPH_WIDTH: int = 5
@@ -46,6 +46,7 @@ const FONT: Dictionary = {
 	"7": ["#####", "....#", "...#.", "..#..", ".#...", ".#...", ".#..."],
 	"8": [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."],
 	"9": [".###.", "#...#", "#...#", ".####", "....#", "....#", ".###."],
+	"?": [".###.", "#...#", "....#", "...#.", "..#..", ".....", "..#.."],
 	"!": ["..#..", "..#..", "..#..", "..#..", "..#..", ".....", "..#.."],
 	".": [".....", ".....", ".....", ".....", ".....", ".....", "..#.."],
 	",": [".....", ".....", ".....", ".....", ".....", "..#..", ".#..."],
