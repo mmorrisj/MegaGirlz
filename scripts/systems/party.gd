@@ -17,6 +17,8 @@ signal team_respawned
 
 @export var members: Array[Sister] = []
 @export var player_index: int = 0
+## Who is on stage first: her place in `members`.
+@export var first_member: int = 0
 ## Minimum seconds between swaps, so mashing the button doesn't flicker.
 @export var swap_cooldown: float = 0.2
 ## How long a sister is safe after taking over from a knocked-out one.
@@ -42,6 +44,7 @@ func _ready() -> void:
 		# wherever she is placed.
 		if not sister.is_node_ready():
 			await sister.ready
+	_active_index = clampi(first_member, 0, members.size() - 1)
 	_input = PlayerManager.get_input(player_index)
 	for i in members.size():
 		members[i].set_active(i == _active_index)

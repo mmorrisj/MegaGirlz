@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/mad_lift.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+
+[node name="MadLift" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+one_way_collision = true
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")
