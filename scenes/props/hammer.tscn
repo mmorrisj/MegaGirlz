@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/hammer.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/container_land.tres" id="crunch"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/press_thud.tres" id="thud"]
+
+[node name="Hammer" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")
+
+[node name="CaughtSound" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("crunch")
+
+[node name="ThudSound" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("thud")
+volume_db = -10.0
+pitch_jitter = 0.0
+
+[connection signal="struck" from="." to="ThudSound" method="play"]
+[connection signal="caught" from="." to="CaughtSound" method="play"]

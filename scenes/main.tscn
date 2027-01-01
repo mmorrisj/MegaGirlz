@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/hush_room.tscn" id="13_hush_room"]
 [ext_resource type="PackedScene" path="res://scenes/levels/sky_room.tscn" id="14_sky_room"]
 [ext_resource type="PackedScene" path="res://scenes/levels/belt_room.tscn" id="15_belt_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/old_works.tscn" id="16_old_works"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -27,7 +28,8 @@ stages = Array[ExtResource("5_info")]([ExtResource("6_cliffs"), ExtResource("7_h
 practice_rooms = Dictionary[String, PackedScene]({
 "belt": ExtResource("15_belt_room"),
 "hush": ExtResource("13_hush_room"),
-"sky": ExtResource("14_sky_room")
+"sky": ExtResource("14_sky_room"),
+"works": ExtResource("16_old_works")
 })
 
 [node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

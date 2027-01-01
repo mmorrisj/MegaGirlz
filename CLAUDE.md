@@ -24,7 +24,7 @@ Side-scrolling, single-player 2D action platformer (Mega Man style) in **Godot 4
 - Hush's silence stops whatever has a `Stoppable` child: give one to every new small robot, enemy shot and moving ledge, never to a boss.
 - Use `@export` for tunable values so they can be adjusted in the editor.
 - Keep scenes and scripts paired by name: `scenes/enemies/patrol_bot.tscn` ↔ `scripts/enemies/patrol_bot.gd`.
-- Each sister is her own scene inheriting `scenes/characters/sister.tscn` (`gigi.tscn`, `evie.tscn`, `lucy.tscn`, and `hush.tscn`, so far only in `hush_room.tscn`): it sets her colors, look, weapon and abilities. They share `sister.gd`; give a sister her own script only for behavior the others don't have. Levels place these scenes and set only their position.
+- Each sister is her own scene inheriting `scenes/characters/sister.tscn` (`gigi.tscn`, `evie.tscn`, `lucy.tscn`, and `hush.tscn`, so far only in `hush_room.tscn` and `old_works.tscn`): it sets her colors, look, weapon and abilities. They share `sister.gd`; give a sister her own script only for behavior the others don't have. Levels place these scenes and set only their position.
 
 ## Input (keep co-op possible)
 
