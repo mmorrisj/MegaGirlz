@@ -193,7 +193,7 @@ position = Vector2(45, 188)
 position = Vector2(45, 188)
 
 [node name="PatrolBotYard" parent="." instance=ExtResource("patrol_bot")]
-position = Vector2(300, 202)
+position = Vector2(530, 202)
 
 [node name="TurretBotYard" parent="." instance=ExtResource("turret_bot")]
 position = Vector2(656, 150)
