@@ -1,8 +1,8 @@
 # Lucy alone: the Deep Vault
 
-Status: proposed 2027-01-01, waiting for approval. Chosen by the maintainer: a
+Status: approved 2027-01-01. Chosen by the maintainer: a
 full stage and a boss that only one sister can get through, and that the sister
-is Lucy. Everything else here is a proposal.
+is Lucy. The rest was proposed and approved as it stands.
 
 ![Hooks that tear loose, and the boss](pictures/deep_vault.png)
 
