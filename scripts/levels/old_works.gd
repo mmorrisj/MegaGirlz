@@ -1,10 +1,11 @@
 extends Node2D
 ## The Old Works, the first search for Dr. Vale: a yard at night, then halls
 ## full of machines that only Hush can stop. She is on the team here, and goes
-## first. So far it ends after her three rooms.
+## first. Three rooms are hers alone; in the next three she stops something and
+## a sister acts before it wakes. So far it ends there.
 ##
-## Being caught by a hammer costs 1 health and puts her back at the room's
-## repair post.
+## A hammer, the sliding light or a fall costs 1 health and puts her back at the
+## room's repair post.
 
 ## Emitted when the stage is over.
 signal finished
@@ -14,6 +15,8 @@ signal cleared
 @export var party: Party
 @export var door: StageDoor
 @export var music: MusicPlayer
+## Her middle is this low: she has fallen into a pit.
+@export var pit_y: float = 300.0
 ## Seconds between the door and the stage finishing.
 @export var finish_delay: float = 2.0
 
@@ -26,6 +29,13 @@ func _ready() -> void:
 		if hammer:
 			hammer.party = party
 			hammer.caught.connect(party.fall_into_pit)
+	($SlidingGate as SlidingGate).party = party
+	($SlidingGate as SlidingGate).caught.connect(party.fall_into_pit)
+
+
+func _physics_process(_delta: float) -> void:
+	if party.get_active().global_position.y > pit_y:
+		party.fall_into_pit()
 
 
 func _on_door_entered() -> void:
