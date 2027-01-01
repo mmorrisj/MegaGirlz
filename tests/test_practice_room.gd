@@ -47,6 +47,17 @@ func test_the_cargo_belt_can_be_practiced(ctx: TestContext) -> void:
 	ctx.check((room.get_node("RepairPost") as RepairPost).is_lit(), "She should come back there too")
 
 
+func test_the_rooms_for_two_can_be_practiced(ctx: TestContext) -> void:
+	var main: Main = ctx.load_game()
+	await ctx.physics_frames(3)
+	ctx.check(main.start_practice("pairs"), "There should be a room called pairs")
+	await ctx.physics_frames(300)
+	var party: Party = main.current.get_node("Party")
+	var hush: Sister = party.get_active()
+	ctx.check(hush.name == &"Hush" and absf(hush.global_position.x - 2456.0) < 10.0 and hush.is_on_floor(), "Hush should stand in front of the fan (at %s)" % hush.global_position)
+	ctx.check((main.current.get_node("RepairPostFan") as RepairPost).is_lit(), "She should come back there too")
+
+
 func test_any_other_name_is_ignored(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)

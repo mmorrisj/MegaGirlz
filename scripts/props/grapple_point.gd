@@ -39,7 +39,12 @@ const OUTER_ARC: int = 4
 @export var idle_pulse_speed: float = 0.6
 @export var pulse_speed: float = 3.0
 
+## Off: the rope goes right past it, e.g. while it moves too fast.
+var catchable: bool = true
+
 var _highlighted: bool = false
+## Lucy hangs from it.
+var _held: bool = false
 var _pulse_time: float = 0.0
 
 
@@ -49,6 +54,14 @@ func _ready() -> void:
 
 func is_highlighted() -> bool:
 	return _highlighted
+
+
+func is_held() -> bool:
+	return _held
+
+
+func set_held(held: bool) -> void:
+	_held = held
 
 
 func set_highlighted(highlighted: bool) -> void:

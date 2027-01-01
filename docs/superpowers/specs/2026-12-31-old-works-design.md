@@ -1,13 +1,17 @@
 # Phase 2 begins: the Old Works
 
-Status: approved 2027-01-01. Step 1 (the look, the yard gate and Hush's three
-rooms) is built. The three phases, Hush as a playable sister, and a timed part
+Status: approved 2027-01-01. Steps 1 and 2 (the look, the yard gate, Hush's
+three rooms and the three with a sister) are built. The three phases, Hush as a playable sister, and a timed part
 in every stage were chosen by the maintainer (see the three phases design).
 
 Found while building step 1: the lift lets nobody stand on it until it is
 stopped, and the press is two hammers that are never both up. The swoop bot in
 the third room never dives, and a hatch puts out another if it is destroyed, so
 the step can't be lost.
+
+Found while building step 2: the crane's motor stands at the edge, where the
+ring reaches it, and Lucy's weight keeps the hook still until she lets go. The
+sliding light can't be broken while it moves, and burns whoever it runs into.
 
 ![The yard at night, and a hall inside](pictures/old_works.png)
 

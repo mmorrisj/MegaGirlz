@@ -70,6 +70,8 @@ signal target_changed(point: GrapplePoint)
 @export var release_sound: SfxRecipe = preload("res://assets/audio/sfx/grapple_release.tres")
 
 var _attached: bool = false
+## The point she hangs from, or the last one.
+var _point: GrapplePoint = null
 var _anchor: Vector2 = Vector2.ZERO
 var _length: float = 0.0
 ## Seconds left in the rope-throw pose.
@@ -165,6 +167,8 @@ func _find_target() -> GrapplePoint:
 	var best_distance: float = max_range
 	for node in get_tree().get_nodes_in_group(GrapplePoint.GROUP):
 		var point := node as GrapplePoint
+		if not point.catchable:
+			continue
 		var offset: Vector2 = point.global_position - body.global_position
 		if offset.y > -min_height or offset.x * body.facing < -reach_behind:
 			continue
@@ -179,6 +183,8 @@ func _find_target() -> GrapplePoint:
 func _attach(point: GrapplePoint) -> void:
 	_set_highlight(null)
 	_attached = true
+	_point = point
+	_point.set_held(true)
 	_anchor = point.global_position
 	_length = maxf(body.global_position.distance_to(_anchor), min_length)
 	_throw_left = throw_time
@@ -270,5 +276,7 @@ func _detach() -> void:
 	if not _attached:
 		return
 	_attached = false
+	if is_instance_valid(_point):
+		_point.set_held(false)
 	_rope.visible = false
 	released.emit()

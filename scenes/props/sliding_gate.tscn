@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/sliding_gate.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+[ext_resource type="PackedScene" path="res://scenes/props/energy_barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/container_land.tres" id="burn"]
+
+[node name="SlidingGate" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")
+
+[node name="Barrier" parent="." instance=ExtResource("barrier")]
+process_mode = 1
+height = 224.0
+
+[node name="CaughtSound" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("burn")
+
+[connection signal="caught" from="." to="CaughtSound" method="play"]

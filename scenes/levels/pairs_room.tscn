@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/old_works.tscn" id="1_works"]
+
+[node name="PairsRoom" instance=ExtResource("1_works")]
+
+[node name="Gigi" parent="."]
+position = Vector2(2456, 188)
+
+[node name="Evie" parent="."]
+position = Vector2(2456, 188)
+
+[node name="Lucy" parent="."]
+position = Vector2(2456, 188)
+
+[node name="Hush" parent="."]
+position = Vector2(2456, 188)
