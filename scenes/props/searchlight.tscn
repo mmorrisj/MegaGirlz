@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/searchlight.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/components/stoppable.gd" id="stoppable"]
+
+[node name="Searchlight" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Stoppable" type="Node" parent="."]
+script = ExtResource("stoppable")

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/searchlight_yard.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/yard_alarm.tres" id="alarm"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/light_out.tres" id="out"]
+
+[node name="SearchlightYard" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Alarm" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("alarm")
+pitch_jitter = 0.0
+
+[node name="LampOut" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("out")
+
+[connection signal="seen" from="." to="Alarm" method="play"]
+[connection signal="lamp_out" from="." to="LampOut" method="play"]

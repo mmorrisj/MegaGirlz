@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/lifting_cover.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx_player"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/crane_warn.tres" id="warn"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/crane_winch.tres" id="winch"]
+
+[node name="LiftingCover" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Warn" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("warn")
+
+[node name="Winch" type="Node" parent="."]
+script = ExtResource("sfx_player")
+recipe = ExtResource("winch")
+
+[connection signal="warned" from="." to="Warn" method="play"]
+[connection signal="lifted" from="." to="Winch" method="play"]
