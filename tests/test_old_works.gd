@@ -91,6 +91,16 @@ func test_hush_leads_a_team_of_four(ctx: TestContext) -> void:
 	ctx.check(party.get_active() == party.members[HUSH], "and Q leads back to her")
 
 
+## Nobody is hurt at the start for taking her time.
+func test_it_is_safe_to_stand_at_the_start(ctx: TestContext) -> void:
+	ctx.tree.paused = false
+	var level: Node = await ctx.load_room(LEVEL)
+	var hush: Sister = _who(level)
+	await ctx.physics_frames(60 * 40)
+	ctx.check(hush.get_health().health == hush.get_health().max_health, "40 seconds should cost her nothing (%d left)" % hush.get_health().health)
+	ctx.check(_who(level) == hush, "and she should still be on stage")
+
+
 ## Stopped low, the lift carries her up when it wakes.
 func test_hush_rides_the_lift(ctx: TestContext) -> void:
 	var rides: int = 0
