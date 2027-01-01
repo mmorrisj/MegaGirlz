@@ -127,7 +127,7 @@ need one for the silence.
 |---|---|---|
 | 1 | The four there are now | Only the ending |
 | 2 | A first search | Learning Hush, alone and then with one sister at a time |
-| 2 | A second search | Obstacles that need two sisters together |
+| 2 | A second search | One sister alone: Lucy (approved 2027-01-01, see the Deep Vault design; before that, obstacles that need two sisters together) |
 | 2 | Where Dr. Vale is kept | All four, a boss, and Dr. Vale freed |
 | 3 | Dirge's own place | The exam for all four, then Dirge, then the Heart |
 
