@@ -1,7 +1,11 @@
 class_name SilenceRing
 extends Node2D
 ## The ring of Hush's silence: spreads out from where she called for it and
-## stops every Stoppable it reaches. Drawn in code; frees itself when done.
+## stops every Stoppable it reaches. Bosses don't stop, but one in the group
+## HEARS is told (hear_silence), for an attack silence calls off.
+## Drawn in code; frees itself when done.
+
+const HEARS: StringName = &"hears_silence"
 
 @export var reach: float = 64.0
 @export var stop_time: float = 2.0
@@ -28,6 +32,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _time > spread_time + delta:
 		return
+	get_tree().call_group(HEARS, &"hear_silence", global_position, get_radius())
 	for node in get_tree().get_nodes_in_group(Stoppable.GROUP):
 		var stoppable := node as Stoppable
 		if stoppable not in _done and stoppable.is_within(global_position, get_radius()):

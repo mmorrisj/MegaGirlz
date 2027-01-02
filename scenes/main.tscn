@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/old_works.tscn" id="16_old_works"]
 [ext_resource type="PackedScene" path="res://scenes/levels/pairs_room.tscn" id="17_pairs_room"]
 [ext_resource type="PackedScene" path="res://scenes/levels/lights_room.tscn" id="18_lights_room"]
+[ext_resource type="PackedScene" path="res://scenes/levels/watch_room.tscn" id="19_watch_room"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -33,6 +34,7 @@ practice_rooms = Dictionary[String, PackedScene]({
 "lights": ExtResource("18_lights_room"),
 "pairs": ExtResource("17_pairs_room"),
 "sky": ExtResource("14_sky_room"),
+"watch": ExtResource("19_watch_room"),
 "works": ExtResource("16_old_works")
 })
 

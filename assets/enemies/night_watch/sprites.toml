@@ -1,0 +1,28 @@
+# Which layers of night_watch.aseprite make up each exported sprite sheet.
+# Build with: python tools/sprites/build_sprites.py
+#
+# "body" is the robot itself. The others are drawn white and tinted in game:
+# the lens of its lamp, the batteries on its back (Evie's answer) and Dirge's
+# mark, which goes out when it is beaten.
+
+source = "night_watch.aseprite"
+
+[[sheet]]
+name = "Body"
+dir = "body"
+layers = ["body"]
+
+[[sheet]]
+name = "Lens of its lamp (tinted overlay)"
+dir = "lens"
+layers = ["lens"]
+
+[[sheet]]
+name = "Batteries on its back (tinted overlay)"
+dir = "batteries"
+layers = ["batteries"]
+
+[[sheet]]
+name = "Dirge's mark (tinted overlay)"
+dir = "mark"
+layers = ["mark"]

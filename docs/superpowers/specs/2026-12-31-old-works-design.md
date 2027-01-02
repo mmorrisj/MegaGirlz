@@ -1,7 +1,7 @@
 # Phase 2 begins: the Old Works
 
-Status: approved 2027-01-01. Steps 1 to 3 (the look, the yard gate, Hush's
-three rooms, the three with a sister and the searchlights) are built. The three
+Status: approved 2027-01-01. Steps 1 to 4 (the look, the yard gate, Hush's
+three rooms, the three with a sister, the searchlights and the Night Watch) are built. The three
 phases, Hush as a playable sister, and a timed part in every stage were chosen by the maintainer (see the three phases design).
 
 Found while building step 1: the lift lets nobody stand on it until it is

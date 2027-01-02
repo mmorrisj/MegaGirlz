@@ -10,7 +10,7 @@ signal lifted
 signal warned
 
 @export var size: Vector2 = Vector2(56, 54)
-## Seconds it stays once she is behind it.
+## Seconds it stays once she is behind it. 0: until something lifts it.
 @export var hold_time: float = 4.0
 @export var warn_time: float = 1.0
 ## Pixels per second, up and back down again.
@@ -33,7 +33,7 @@ var _hiding: bool = false
 
 
 func _ready() -> void:
-	_left = hold_time
+	restore()
 
 
 ## Does it hide a sister standing at `at` (her middle)?
@@ -44,6 +44,18 @@ func hides(at: Vector2) -> bool:
 
 func is_down() -> bool:
 	return _up <= 0.0 and _left > 0.0
+
+
+## Away with it, now.
+func lift() -> void:
+	if _left > 0.0:
+		_left = 0.0
+		lifted.emit()
+
+
+## Where it stands, in the level.
+func get_box() -> Rect2:
+	return Rect2(global_position - Vector2(size.x / 2.0, size.y), size)
 
 
 ## Seconds before it goes, all of them if nobody has been behind it.
@@ -60,7 +72,7 @@ func set_hiding(hiding: bool) -> void:
 ## Back down, as at first.
 func restore() -> void:
 	_used = false
-	_left = hold_time
+	_left = hold_time if hold_time > 0.0 else INF
 
 
 func _physics_process(delta: float) -> void:

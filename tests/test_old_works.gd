@@ -351,7 +351,7 @@ func test_the_link_leads_there_and_the_door_ends_it(ctx: TestContext) -> void:
 	ctx.check(main.start_practice("works"), "There should be a room called works")
 	await ctx.physics_frames(10)
 	var level: Node = main.current
-	await _place(ctx, level, HUSH, Vector2(5680, FLOOR))
+	await _place(ctx, level, HUSH, Vector2(6194, FLOOR))
 	ctx.press_key(KEY_D)
 	await ctx.physics_frames(180)
 	ctx.release_key(KEY_D)
