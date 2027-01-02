@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/night_watch.gd" id="night_watch"]
+[ext_resource type="Script" path="res://scripts/enemies/night_watch_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/enemies/watch_flare.gd" id="flare"]
+[ext_resource type="Script" path="res://scripts/props/searchlight.gd" id="lamp"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="flash"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_player.gd" id="sfx"]
+[ext_resource type="Script" path="res://scripts/components/sprite_overlay.gd" id="overlay"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/night_watch/body_frames.tres" id="f_body"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/night_watch/lens_frames.tres" id="f_lens"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/night_watch/batteries_frames.tres" id="f_batteries"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/night_watch/mark_frames.tres" id="f_mark"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/enemy_hit.tres" id="s_enemy_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/weak_hit.tres" id="s_weak_hit"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/watch_lock.tres" id="s_watch_lock"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/boss_leap.tres" id="s_boss_leap"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/boss_land.tres" id="s_boss_land"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/watch_swell.tres" id="s_watch_swell"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/watch_flare.tres" id="s_watch_flare"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/light_out.tres" id="s_light_out"]
+[ext_resource type="Resource" path="res://assets/audio/sfx/power_down.tres" id="s_power_down"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(44, 104)
+
+[sub_resource type="RectangleShape2D" id="contact"]
+size = Vector2(40, 76)
+
+[sub_resource type="RectangleShape2D" id="sight"]
+size = Vector2(1200, 400)
+
+[node name="NightWatch" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("night_watch")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+
+[node name="Body" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(8, -56)
+sprite_frames = ExtResource("f_body")
+animation = &"kneel"
+
+[node name="Lens" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(8, -56)
+sprite_frames = ExtResource("f_lens")
+animation = &"kneel"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Batteries" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(8, -56)
+sprite_frames = ExtResource("f_batteries")
+animation = &"kneel"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Mark" type="AnimatedSprite2D" parent="Visual" node_paths=PackedStringArray("source")]
+position = Vector2(8, -56)
+sprite_frames = ExtResource("f_mark")
+animation = &"kneel"
+script = ExtResource("overlay")
+source = NodePath("../Body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 24
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+invulnerable_time = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -52)
+shape = SubResource("body")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("hitbox")
+continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(0, -64)
+shape = SubResource("contact")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("health", "target")]
+script = ExtResource("flash")
+health = NodePath("../Health")
+target = NodePath("../Visual/Body")
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+position = Vector2(0, -150)
+shape = SubResource("sight")
+
+[node name="Lamp" type="Area2D" parent="."]
+position = Vector2(13, -98)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("lamp")
+housing = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lamp"]
+
+[node name="Flare" type="Node2D" parent="."]
+z_index = 10
+script = ExtResource("flare")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Hit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_enemy_hit")
+
+[node name="WeakHit" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_weak_hit")
+
+[node name="Lock" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_watch_lock")
+
+[node name="Charge" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_boss_leap")
+
+[node name="Crash" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_boss_land")
+
+[node name="Swell" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_watch_swell")
+
+[node name="Flare" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_watch_flare")
+
+[node name="LightOut" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_light_out")
+
+[node name="Beaten" type="Node" parent="Sounds"]
+script = ExtResource("sfx")
+recipe = ExtResource("s_power_down")
+
+[connection signal="weak_point_hit" from="." to="Sounds/WeakHit" method="play" unbinds=1]
+[connection signal="spotted" from="." to="Sounds/Lock" method="play"]
+[connection signal="charged" from="." to="Sounds/Charge" method="play"]
+[connection signal="crashed" from="." to="Sounds/Crash" method="play"]
+[connection signal="flare_started" from="." to="Sounds/Swell" method="play"]
+[connection signal="flared" from="." to="Sounds/Flare" method="play"]
+[connection signal="flare_silenced" from="." to="Sounds/LightOut" method="play"]
+[connection signal="defeated" from="." to="Sounds/Beaten" method="play"]
+[connection signal="hit" from="Hurtbox" to="Sounds/Hit" method="play" unbinds=3]

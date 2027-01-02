@@ -24,6 +24,8 @@ const HOUSING: Vector2 = Vector2(20, 14)
 ## The pole it stands on or hangs from, down (or up) to this far from it. 0: none.
 @export var pole: float = 0.0
 @export var pole_color: Color = Color(0.13, 0.17, 0.18)
+## Off for a lamp that is part of something else, e.g. the Night Watch's face.
+@export var housing: bool = true
 @export var housing_color: Color = Color(0.24, 0.31, 0.31)
 ## The light, and the light once it has seen her. Above 1.0 they glow.
 @export var light_color: Color = Color(1.9, 1.75, 1.1)
@@ -47,19 +49,34 @@ func _ready() -> void:
 	box.size = HOUSING
 	($CollisionShape2D as CollisionShape2D).shape = box
 	_time = start_at * period
-	var stoppable: Stoppable = $Stoppable
-	stoppable.stopped.connect(_set_silenced.bind(true))
-	stoppable.resumed.connect(_set_silenced.bind(false))
+	var stoppable: Stoppable = get_node_or_null(^"Stoppable")
+	if stoppable:
+		stoppable.stopped.connect(_set_silenced.bind(true))
+		stoppable.resumed.connect(_set_silenced.bind(false))
 
 
 func is_lit() -> bool:
 	return not _silenced and not _out
 
 
-## Out for good.
+## Out for good, unless someone calls light_up().
 func go_out() -> void:
 	_out = true
 	suspicion = 0.0
+	queue_redraw()
+
+
+func light_up() -> void:
+	_out = false
+	queue_redraw()
+
+
+## Sweeps from `from` to `to` and back, starting now. The same place twice: it
+## stays there.
+func sweep(from: Vector2, to: Vector2) -> void:
+	aim = from
+	aim_end = to
+	_time = 0.0
 	queue_redraw()
 
 
@@ -110,6 +127,8 @@ func _draw() -> void:
 	elif not _out:
 		# Where the light will be again when the silence ends.
 		_draw_edge(global_transform.affine_inverse() * get_beam(), Color(light_color, 0.12))
+	if not housing:
+		return
 	draw_rect(Rect2(-HOUSING / 2.0, HOUSING), housing_color)
 	draw_rect(Rect2(-HOUSING / 2.0, Vector2(HOUSING.x, 1)), housing_color.lightened(0.35))
 	var lens: Color = light_color.lerp(alarm_color, suspicion) if is_lit() else housing_color.darkened(0.6)

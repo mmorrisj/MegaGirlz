@@ -3,7 +3,8 @@ extends Node2D
 ## full of machines that only Hush can stop. She is on the team here, and goes
 ## first. Three rooms are hers alone; in the next three she stops something and
 ## a sister acts before it wakes. Then three yards to cross without being seen
-## (SearchlightYard). So far it ends there.
+## (SearchlightYard), and the robot that kept the works (NightWatch). So far it
+## ends there.
 ##
 ## A hammer, the sliding light or a fall costs 1 health and puts her back at the
 ## room's repair post.

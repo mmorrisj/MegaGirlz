@@ -69,6 +69,16 @@ func test_the_searchlights_can_be_practiced(ctx: TestContext) -> void:
 	ctx.check((main.current.get_node("RepairPostYard1") as RepairPost).is_lit(), "She should come back there too")
 
 
+func test_the_night_watch_can_be_practiced(ctx: TestContext) -> void:
+	var main: Main = ctx.load_game()
+	await ctx.physics_frames(3)
+	ctx.check(main.start_practice("watch"), "There should be a room called watch")
+	await ctx.physics_frames(60)
+	var hush: Sister = (main.current.get_node("Party") as Party).get_active()
+	ctx.check(hush.name == &"Hush" and absf(hush.global_position.x - 5380.0) < 4.0 and hush.is_on_floor(), "Hush should stand in front of the boss's hall (at %s)" % hush.global_position)
+	ctx.check((main.current.get_node("RepairPostWatch") as RepairPost).is_lit(), "She should come back there too")
+
+
 func test_any_other_name_is_ignored(ctx: TestContext) -> void:
 	var main: Main = ctx.load_game()
 	await ctx.physics_frames(3)

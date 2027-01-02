@@ -1,6 +1,12 @@
 # The Night Watch: the Old Works' boss
 
-Status: proposed 2027-01-01. Step 4 of the [Old Works](2026-12-31-old-works-design.md).
+Status: approved and built 2027-01-02. Step 4 of the [Old Works](2026-12-31-old-works-design.md).
+
+Found while building: it patrols across the hall rather than to and fro, so
+waiting behind a crate ends with being walked into. Hit in the back while it
+searches, it turns round to look, so nobody can follow it and go on hitting. It
+can be touched safely while it is dizzy and for half a second after. Beaten, it
+lifts both crates, so nothing hides it or the door its lamp points at.
 
 ![Searching, seen, the flare, and dizzy](pictures/night_watch.png)
 
