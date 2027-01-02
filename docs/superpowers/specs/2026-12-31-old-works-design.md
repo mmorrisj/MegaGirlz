@@ -137,7 +137,8 @@ After yard 3 the lamps go out by themselves, one after the other.
 **5. The boss: the Night Watch.** The robot that kept the works, still on duty,
 with Dirge's mark on it: one great lamp for a face. What it lights, it charges.
 Each sister has an answer, and for the first time silence cancels one of a
-boss's attacks. It gets a design of its own, like the other bosses.
+boss's attacks. It gets a design of its own, like the other bosses: see
+[the Night Watch](2027-01-01-night-watch-design.md).
 
 **6. Hush's room.** Quiet, no robots. The drawings on the wall, and a bench with
 a warm lamp. Then the stage's end.
